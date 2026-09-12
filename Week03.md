@@ -221,7 +221,7 @@ The joint guidance would correlate with `route.exe` being used means of obtainin
 
 **netuser**
 
-**netuser.exe** revealed the most directly useful reconnaissance information for planning lateral movement because it exposed the account names and with specific entries using the netuser command, groups are able to be found which can help when planning to gain lateral movement potentially from specific or group accounts. This information helps an attacker understand the actual usable names for accounts within the network.
+`netuser.exe` revealed the most directly useful reconnaissance information for planning lateral movement because it exposed the account names and with specific entries using the netuser command, groups are able to be found which can help when planning to gain lateral movement potentially from specific or group accounts. This information helps an attacker understand the actual usable names for accounts within the network.
 
 `systeminfo.exe` is an excellent secondary answer because it identifies the exact system version allowing for the usable exploits to be matched with those present on the current Windows version used.
 
