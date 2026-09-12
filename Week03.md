@@ -1,5 +1,8 @@
 # SEC 335 - Week 3 - 09/12/2026
 
+
+<h1> Task 1: LOLBin Identification and Documentation </h1>
+
 | Binary                    | Legitimate purpose                               | Abuse method                                                     | MITRE ATT&CK                                                             |
 | ------------------------- | ------------------------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | `cmd.exe`                 | Windows command interpreter                      | Execute commands, scripts and other utilities                    | **T1059.003 – Windows Command Shell**                                    |
