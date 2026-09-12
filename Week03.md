@@ -111,7 +111,24 @@ netstat -ano
 
 The advisory specifically says `netstat.exe` can enumerate TCP connections and listening ports. 
 
+<h2> 4 - tasklist.exe </h2>
+<img width="1296" height="916" alt="image" src="https://github.com/user-attachments/assets/aeb2b786-4cc5-44d2-9120-40c2bcb4244f" />
 
+### Command
+
+```cmd
+tasklist /v
+```
+
+### Explanation
+
+“tasklist /v” displays currently running processes along with detailed information such as image name, PID, session information, memory usage and user/session information. The output included processes with process IDs/PIDs. An attacker can use this information to identify security software, administrative applications, databases, remote-access software and other high-value processes.
+
+### ATT&CK
+
+**T1057 — Process Discovery**
+
+The LOTL guide maps `tasklist.exe` to process discovery, software discovery and service discovery. 
 
 
 
