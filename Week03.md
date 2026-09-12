@@ -57,5 +57,29 @@ The joint guide describes Windows LOTL as relying on native tools, services and 
 <h1> Task 2: Discovery and Reconnaissance LOLBin Execution </h1>
 <h2> 1 - Whoami </h2>
 <img width="1340" height="953" alt="image" src="https://github.com/user-attachments/assets/bfbe362d-11b0-4f1b-b4cd-1c68b159b22f" />
+### Command
+
+```cmd
+whoami /all
+```
+### What the attacker learns
+
+Look specifically at your output.
+
+Your paragraph should say something like:
+
+The “whoami /all” command revealed the identity and security context of the current account. The output showed the username and the SID. The Groups section showed membership for the account. The Privileges section showed available privileges. This information helps an attacker determine whether the compromised account has administrative privileges and what actions may be available without additional privilege escalation.
+
+### ATT&CK
+
+**T1033 — System Owner/User Discovery**
+
+The LOTL guide specifically identifies “whoami.exe” for user/group/privilege discovery.
+
+
+
+
+
+
 
 
