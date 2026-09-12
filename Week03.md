@@ -232,7 +232,7 @@ wmic process, particularly when executed from an unusual parent process or by a 
 WMIC provides access to WMI functionality through a native Microsoft utility and can perform system queries without requiring the attacker to introduce a custom executable. An attacker may prefer it when they want activity to resemble traditional Windows administration or when PowerShell monitoring is particularly mature. WMI also has its own ATT&CK technique, T1047, and can perform remote management operations. This command is also not a very common command to be using which would raise more questions when its being used on a low level user's account. 
 
 <h1> Task 3: Execution / Download / Defense Evasion </h1>
-<h2> 1- mshta.exe </2>
+<h2> 1 - mshta.exe </h2>
 <img width="928" height="544" alt="image" src="https://github.com/user-attachments/assets/3ee90362-1640-4f49-9a09-215249b54a55" />
 
 <img width="807" height="289" alt="image" src="https://github.com/user-attachments/assets/23a429fb-117d-4f4e-9058-ba01e459232c" />
