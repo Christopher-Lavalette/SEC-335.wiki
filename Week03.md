@@ -270,11 +270,42 @@ mshta.exe C:\temp\lolbin\demo.hta
 
 The joint guide explicitly maps `mshta.exe` to this sub-technique.
 
-<h2> 2- certutil.exe </2>
+<h2> 2- certutil.exe </h2>
 
 <img width="728" height="252" alt="image" src="https://github.com/user-attachments/assets/d1a84a10-eb33-4bf4-99aa-b9e67d7471fa" />
 
 <img width="914" height="394" alt="image" src="https://github.com/user-attachments/assets/0ba42ce6-4868-4cea-8bb8-aac4c4f14307" />
 
 <img width="891" height="483" alt="image" src="https://github.com/user-attachments/assets/64523ef0-3307-4246-b44d-94b4034859fe" />
+
+Create Document
+
+```cmd
+echo SEC335-LOLBIN-TEST > C:\temp\lolbin\original.txt
+```
+
+Encode it:
+
+```cmd
+certutil -encode C:\temp\lolbin\original.txt C:\temp\lolbin\encoded.txt
+```
+
+Decode it:
+
+```cmd
+certutil -decode C:\temp\lolbin\encoded.txt C:\temp\lolbin\decoded.txt
+```
+
+Verify:
+
+```cmd
+type C:\temp\lolbin\decoded.txt
+```
+### Explanation
+
+`certutil.exe` legitimately manages certificates but also contains functionality for manipulating encoded files. In the demonstration it encoded and decoded a harmless text file. An attacker can abuse this capability to transform or transfer data while using a legitimate Microsoft binary. The LOTL guidance specifically identifies `certutil.exe` as capable of file upload/download and obfuscation activity. 
+
+### ATT&CK
+
+**T1105 — Ingress Tool Transfer**
 
