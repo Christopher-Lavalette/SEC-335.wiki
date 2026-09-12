@@ -213,5 +213,5 @@ Route print
 
 **T1016 — System Network Configuration Discovery**
 
-The joint guidance describes route print as a means of obtaining network configuration and DNS information. 
+The joint guidance would correlate with 'route.exe' being used means of obtaining network configuration and DNS information. 
 
