@@ -207,7 +207,7 @@ Route print
 
 ### Explanation
 
-“Route print”  revealed the host's network configuration. The output showed IPv4 address, subnet mask, default gateway, DNS server, and DNS suffix`. An attacker could use these fields to determine the host's network segment, identify the gateway and DNS infrastructure, and establish information useful for subsequent network reconnaissance or lateral movement.
+“Route print”  revealed the host's network configuration. The output showed IPv4 address, subnet mask, default gateway, DNS server, and DNS suffix. An attacker could use these fields to determine the host's network segment, identify the gateway and DNS infrastructure, and establish information useful for subsequent network reconnaissance or lateral movement.
 
 ### ATT&CK
 
