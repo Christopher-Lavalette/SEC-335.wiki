@@ -1,6 +1,5 @@
 # SEC 335 - Week 3 - 09/12/2026
 
-
 <h1> Task 1: LOLBin Identification and Documentation </h1>
 
 <h3> Advisory Sources: </h3>
@@ -42,3 +41,24 @@
 | `C:\Windows\System32\quser.exe`                             | Displays information about users logged onto the system.                             | Used to identify active user sessions and potentially discover privileged users currently logged in.                                                    | **T1033 — System Owner/User Discovery**                                                             | The Volt Typhoon advisory specifically documents `quser` and `query user` for obtaining user-account/session information. [NSA/CISA](https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_Living_off_the_Land.PDF)                                                                        |
 | `C:\Windows\System32\query.exe`                             | Queries Windows session and system information.                                      | `query user` can enumerate active interactive user sessions and session IDs.                                                                            | **T1033 — System Owner/User Discovery**                                                             | The advisory's observed commands include `quser query user` and explains that the command displays user-session information useful for identifying active users/sessions. [ACSC](https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure)                        |
 | `C:\Windows\System32\ping.exe`                              | Tests network connectivity using ICMP.                                               | Can probe hosts to determine network reachability and help map a network.                                                                               | **T1016.001 — Internet Connection Discovery** / context-dependent discovery                         | The advisory observed Volt Typhoon using `ping -n 1` against IP addresses to check network connectivity. [ACSC](https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure)                                                                                        |
+
+<h1> Task 1: Questions to Answer </h1>
+<h3> Assignment question: Which LOLBin appears in both advisories? </h3>
+Multiple LOLBins appear in both advisories, with `wmic.exe`, `cmd.exe`, `ipconfig.exe`, `netstat.exe`, and `tasklist.exe` being particularly clear overlaps. The first advisory documents their use by Volt Typhoon during actual incident response, while the joint LOTL guidance generalizes these same native utilities as LOLBins and maps their behavior to MITRE ATT&CK.
+
+* `cmd.exe`
+* `wmic.exe`
+* `powershell.exe`
+* `net.exe`
+* `ipconfig.exe`
+* `netstat.exe`
+* `tasklist.exe`
+
+<h3> Why do state-sponsored actors prefer LOLBins? </h3>
+
+State-sponsored actors favor LOLBins because the tools are already present on the victim's Windows systems, are digitally signed and normally trusted, and can perform administrative functions without introducing obvious third-party malware. This allows attackers to blend malicious activity with legitimate administration, reduce the number of new files placed on disk, and potentially avoid security controls that focus on unknown executables. CISA and its partners specifically note that LOTL allows actors to blend into normal system and network activity and that legitimate LOLBins possess trusted attributes such as Microsoft signatures and hashes. 
+
+<h3> What does "living off the land" mean? </h3>
+The term "living off the land" describes an adversary using resources already available within the victim environment rather than bringing a large collection of external tools. On Windows this commonly means abusing native executables, scripting engines, management interfaces, services, and administrative utilities. The "land" is the victim's existing computing environment, and "living off" it means exploiting those existing resources for malicious purposes.
+
+The joint guide describes Windows LOTL as relying on native tools, services and features because they are ubiquitous and generally trusted.
