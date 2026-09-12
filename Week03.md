@@ -215,3 +215,12 @@ Route print
 
 The joint guidance would correlate with `route.exe` being used means of obtaining network configuration and DNS information. 
 
+<h1> Task 2: Questions to Answer </h1>
+
+## Which binary revealed the most useful information for lateral movement?
+
+`ipconfig.exe` combined with `netstat.exe`
+
+**`ipconfig.exe`** revealed the most directly useful network information for planning lateral movement because it exposed the host's IP address, subnet, default gateway, DNS infrastructure, and potentially the Active Directory DNS suffix. This information helps an attacker understand where the compromised machine sits within the network.
+
+`netstat -ano` is an excellent secondary answer because it identifies active communications and listening services.
