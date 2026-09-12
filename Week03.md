@@ -89,7 +89,7 @@ systeminfo
 
 **T1082 — System Information Discovery**
 
-The advisory explicitly maps `systeminfo.exe` to T1082. ([IC3][2])
+The advisory explicitly maps "systeminfo.exe" to T1082.
 
 
 
