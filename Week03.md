@@ -142,7 +142,7 @@ wmic process get name,processid
 
 ### Explanation
 
-“wmic process get name,processid” displayed running processes and their process IDs. Although hard to see from the screenshot, the output included active processes with their IDs`. An attacker can use the process/PID relationship to identify processes of interest for subsequent operations. The Volt Typhoon advisory specifically describes this command as potentially being used to find PIDs needed for other operations such as memory dumping. 
+“wmic process” displayed running processes and their process IDs. Although hard to see from the screenshot, the output included active processes with their IDs`. An attacker can use the process/PID relationship to identify processes of interest for subsequent operations. The Volt Typhoon advisory specifically describes this command as potentially being used to find PIDs needed for other operations such as memory dumping. 
 
 ### ATT&CK
 
