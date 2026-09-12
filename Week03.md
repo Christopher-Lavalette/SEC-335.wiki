@@ -3,14 +3,13 @@
 
 <h1> Task 1: LOLBin Identification and Documentation </h1>
 
-Advisory Sources:
+<h3> Advisory Sources: </h3>
 
-ACSC: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to US Critical Infrastructure
+* ACSC: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to US Critical Infrastructure
 
+* NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techniques
 
-NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techniques
-
-MITRE ATT&CK Reference:
+<h3> MITRE ATT&CK Reference: </h3>
 
 * T1218 - System Binary Proxy Execution
 
