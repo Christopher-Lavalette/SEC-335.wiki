@@ -130,7 +130,25 @@ tasklist /v
 
 The LOTL guide maps `tasklist.exe` to process discovery, software discovery and service discovery. 
 
+<h2> 4 - wmic.exe </h2>
+<img width="1328" height="934" alt="image" src="https://github.com/user-attachments/assets/03b923d9-acdb-4cad-a24b-eac404eb7037" />
 
+
+### Command
+
+```cmd
+wmic process get name,processid
+```
+
+### Explanation
+
+“wmic process get name,processid” displayed running processes and their process IDs. Although hard to see from the screenshot, the output included active processes with their IDs`. An attacker can use the process/PID relationship to identify processes of interest for subsequent operations. The Volt Typhoon advisory specifically describes this command as potentially being used to find PIDs needed for other operations such as memory dumping. 
+
+### ATT&CK
+
+**T1047 — Windows Management Instrumentation**
+
+`wmic.exe` was available on this Windows VM used for class, however the command might not always be present. The advisory documents the command and its use by Volt Typhoon.
 
 
 
