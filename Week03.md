@@ -44,7 +44,7 @@
 
 <h1> Task 1: Questions to Answer </h1>
 <h3> Assignment question: Which LOLBin appears in both advisories? </h3>
-Multiple LOLBins appear in both advisories, with `wmic.exe`, `cmd.exe`, `ipconfig.exe`, `netstat.exe`, and `tasklist.exe` being particularly clear overlaps. The first advisory documents their use by Volt Typhoon during actual incident response, while the joint LOTL guidance generalizes these same native utilities as LOLBins and maps their behavior to MITRE ATT&CK.
+Multiple LOLBins appear in both advisories, with wmic.exe, cmd.exe, ipconfig.exe, netstat.exe, and tasklist.exe being particularly clear overlaps. (These may not be their official names, however the exploit typically targets the commands as listed.) The first advisory documents their use by Volt Typhoon during actual incident response, while the joint LOTL guidance generalizes these same native utilities as LOLBins and maps their behavior to MITRE ATT&CK.
 
 * `cmd.exe`
 * `wmic.exe`
