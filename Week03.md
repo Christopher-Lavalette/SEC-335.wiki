@@ -195,7 +195,23 @@ quser
 
 The Volt Typhoon advisory explicitly describes `quser`/`query user` as displaying information about active users and sessions. 
 
+<h2> 8 - route.exe </h2>
 
+<img width="775" height="698" alt="image" src="https://github.com/user-attachments/assets/4c9d21b1-09fe-4a9a-a997-1c0761270d27" />
 
+### Command
 
+```cmd
+Route print
+```
+
+### Explanation
+
+“Route print”  revealed the host's network configuration. The output showed IPv4 address, subnet mask, default gateway, DNS server, and DNS suffix`. An attacker could use these fields to determine the host's network segment, identify the gateway and DNS infrastructure, and establish information useful for subsequent network reconnaissance or lateral movement.
+
+### ATT&CK
+
+**T1016 — System Network Configuration Discovery**
+
+The joint guidance describes route print as a means of obtaining network configuration and DNS information. 
 
