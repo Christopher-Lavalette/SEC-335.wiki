@@ -70,7 +70,7 @@ The “whoami /all” command revealed the identity and security context of the 
 
 **T1033 — System Owner/User Discovery**
 
-The LOTL guide specifically identifies “whoami.exe” for user/group/privilege discovery.
+The LOTL guide specifically identifies `whoami.exe` for user/group/privilege discovery.
 <h2> 2 - systeminfo.exe </h2>
 <img width="1321" height="943" alt="image" src="https://github.com/user-attachments/assets/2212fac2-264b-4638-b96e-0f22740e3356" />
 
@@ -89,7 +89,7 @@ systeminfo
 
 **T1082 — System Information Discovery**
 
-The advisory explicitly maps "systeminfo.exe" to T1082.
+The advisory explicitly maps `systeminfo.exe` to T1082.
 
 <h2> 3 - netstat.exe </h2>
 <img width="795" height="920" alt="image" src="https://github.com/user-attachments/assets/7e9a3990-3172-4d72-a65a-b5c1035cf83c" />
