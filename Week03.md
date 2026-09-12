@@ -6,12 +6,18 @@
 Advisory Sources:
 
 ACSC: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to US Critical Infrastructure
+
+
 NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techniques
 
 MITRE ATT&CK Reference:
 
 T1218 - System Binary Proxy Execution
+
+
 T1059 - Command and Scripting Interpreter
+
+
 T1105 - Ingress Tool Transfer
 
 
