@@ -91,6 +91,28 @@ systeminfo
 
 The advisory explicitly maps "systeminfo.exe" to T1082.
 
+<h2> 3 - netstat.exe </h2>
+<img width="795" height="920" alt="image" src="https://github.com/user-attachments/assets/7e9a3990-3172-4d72-a65a-b5c1035cf83c" />
+
+
+### Command
+
+```cmd
+netstat -ano
+```
+
+### Explanation
+
+“netstat -ano” displayed active network connections and listening ports. For example, the output contained port addresses with port IDs`. An attacker could correlate a port IDs with a process to determine which applications communicate externally, identify listening services, and discover potentially useful internal or external connections.
+
+### ATT&CK
+
+**T1049 — System Network Connections Discovery**
+
+The advisory specifically says `netstat.exe` can enumerate TCP connections and listening ports. 
+
+
+
 
 
 
