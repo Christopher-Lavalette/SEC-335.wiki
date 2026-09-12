@@ -217,10 +217,10 @@ The joint guidance would correlate with `route.exe` being used means of obtainin
 
 <h1> Task 2: Questions to Answer </h1>
 
-## Which binary revealed the most useful information for lateral movement?
+<h3> Which binary revealed the most useful information for lateral movement? </h3>
 
-`ipconfig.exe` combined with `netstat.exe`
+`netuser`
 
-**`ipconfig.exe`** revealed the most directly useful network information for planning lateral movement because it exposed the host's IP address, subnet, default gateway, DNS infrastructure, and potentially the Active Directory DNS suffix. This information helps an attacker understand where the compromised machine sits within the network.
+**`netuser.exe`** revealed the most directly useful reconnaissance information for planning lateral movement because it exposed the account names and with specific entries using the netuser command, groups are able to be found which can help when planning to gain lateral movement potentially from specific or group accounts. This information helps an attacker understand the actual usable names for accounts within the network.
 
 `netstat -ano` is an excellent secondary answer because it identifies active communications and listening services.
