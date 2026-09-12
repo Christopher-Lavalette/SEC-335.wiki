@@ -55,7 +55,7 @@ The term "living off the land" describes an adversary using resources already av
 The joint guide describes Windows LOTL as relying on native tools, services and features because they are ubiquitous and generally trusted.
 
 <h1> Task 2: Discovery and Reconnaissance LOLBin Execution </h1>
-<h2> 1 - Whoami </h2>
+<h2> 1 - Whoami.exe </h2>
 <img width="1340" height="953" alt="image" src="https://github.com/user-attachments/assets/bfbe362d-11b0-4f1b-b4cd-1c68b159b22f" />
 ### Command
 
@@ -64,10 +64,6 @@ whoami /all
 ```
 ### What the attacker learns
 
-Look specifically at your output.
-
-Your paragraph should say something like:
-
 The “whoami /all” command revealed the identity and security context of the current account. The output showed the username and the SID. The Groups section showed membership for the account. The Privileges section showed available privileges. This information helps an attacker determine whether the compromised account has administrative privileges and what actions may be available without additional privilege escalation.
 
 ### ATT&CK
@@ -75,7 +71,25 @@ The “whoami /all” command revealed the identity and security context of the 
 **T1033 — System Owner/User Discovery**
 
 The LOTL guide specifically identifies “whoami.exe” for user/group/privilege discovery.
+<h2> 2 - systeminfo.exe </h2>
+<img width="1321" height="943" alt="image" src="https://github.com/user-attachments/assets/2212fac2-264b-4638-b96e-0f22740e3356" />
 
+### Command
+
+```cmd
+systeminfo
+```
+
+
+### Explanation
+
+“systeminfo.exe” revealed detailed information about the Windows host, including the hostname, Windows version/build, system manufacturer/model, processor architecture, and domain/workgroup. An attacker could use this information to determine the operating system version, identify whether the system is likely physical or virtual, identify potential vulnerabilities associated with an older build, and determine whether the host belongs to an Active Directory domain.
+
+### ATT&CK
+
+**T1082 — System Information Discovery**
+
+The advisory explicitly maps `systeminfo.exe` to T1082. ([IC3][2])
 
 
 
