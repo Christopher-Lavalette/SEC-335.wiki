@@ -12,13 +12,11 @@ NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techn
 
 MITRE ATT&CK Reference:
 
-T1218 - System Binary Proxy Execution
+* T1218 - System Binary Proxy Execution
 
+* T1059 - Command and Scripting Interpreter
 
-T1059 - Command and Scripting Interpreter
-
-
-T1105 - Ingress Tool Transfer
+* T1105 - Ingress Tool Transfer
 
 
 | Binary                    | Legitimate purpose                               | Abuse method                                                     | MITRE ATT&CK                                                             |
