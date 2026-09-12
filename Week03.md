@@ -43,7 +43,7 @@
 
 <h1> Task 1: Questions to Answer </h1>
 <h3> Assignment question: Which LOLBin appears in both advisories? </h3>
-Multiple LOLBins appear in both advisories, withCommon examples of LOLBins include PowerShell, CertUtil, Regsvr32, Mshta, WMIC, and PsExec being particularly clear overlaps. (These may not be their official names, however the exploit typically targets the commands as listed.) The first advisory documents their use by Volt Typhoon during actual incident response, while the joint LOTL guidance generalizes these same native utilities as LOLBins and maps their behavior to MITRE ATT&CK.
+Multiple LOLBins appear in both advisories, withCommon examples of LOLBins include PowerShell, CertUtil, Regsvr32, Mshta, WMIC, and PsExec being particularly clear overlaps.
 
 <h3> Why do state-sponsored actors prefer LOLBins? </h3>
 
