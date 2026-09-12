@@ -173,5 +173,29 @@ net localgroup administrators
 
 The LOTL advisory groups `net.exe` under in its table. 
 
+<h2> 7 - query.exe </h2>
+<img width="795" height="151" alt="image" src="https://github.com/user-attachments/assets/94be338c-fcc2-42c1-b7b3-00d7fb6414c7" />
+### Command
+
+```cmd
+query user
+```
+
+```cmd
+quser
+```
+
+### Explanation
+
+“query user” displayed active user sessions on the Windows system. The output showed Username, session ID, session state, and login time. An attacker can use this information to determine which users are currently logged in and potentially identify privileged or high-value interactive sessions.
+
+### ATT&CK
+
+**T1033 — System Owner/User Discovery**
+
+The Volt Typhoon advisory explicitly describes `quser`/`query user` as displaying information about active users and sessions. 
+
+
+
 
 
