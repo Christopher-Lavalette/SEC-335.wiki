@@ -5,17 +5,17 @@
 
 <h3> Advisory Sources: </h3>
 
-* ACSC: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to US Critical Infrastructure
+* [ACSC: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to US Critical Infrastructure](https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure)
 
-* NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techniques
+* [NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techniques](https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_Living_off_the_Land.PDF)
 
 <h3> MITRE ATT&CK Reference: </h3>
 
-* T1218 - System Binary Proxy Execution
+* [T1218 - System Binary Proxy Execution](https://attack.mitre.org/techniques/T1218/)
 
-* T1059 - Command and Scripting Interpreter
+* [T1059 - Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059/)
 
-* T1105 - Ingress Tool Transfer
+* [T1105 - Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105/)
 
 
 | Binary                    | Legitimate purpose                               | Abuse method                                                     | MITRE ATT&CK                                                             |
