@@ -53,3 +53,7 @@ State-sponsored actors favor LOLBins because the tools are already present on th
 The term "living off the land" describes an adversary using resources already available within the victim environment rather than bringing a large collection of external tools. On Windows this commonly means abusing native executables, scripting engines, management interfaces, services, and administrative utilities. The "land" is the victim's existing computing environment, and "living off" it means exploiting those existing resources for malicious purposes.
 
 The joint guide describes Windows LOTL as relying on native tools, services and features because they are ubiquitous and generally trusted.
+
+<h1> Task 2: Discovery and Reconnaissance LOLBin Execution </h1>
+<h2> * 1 - Whoami </h2>
+
