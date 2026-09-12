@@ -130,7 +130,7 @@ tasklist /v
 
 The LOTL guide maps `tasklist.exe` to process discovery, software discovery and service discovery. 
 
-<h2> 4 - wmic.exe </h2>
+<h2> 5 - wmic.exe </h2>
 <img width="1328" height="934" alt="image" src="https://github.com/user-attachments/assets/03b923d9-acdb-4cad-a24b-eac404eb7037" />
 
 
@@ -150,7 +150,28 @@ wmic process get name,processid
 
 `wmic.exe` was available on this Windows VM used for class, however the command might not always be present. The advisory documents the command and its use by Volt Typhoon.
 
+<h2> 6 - net.exe </h2>
+<img width="901" height="454" alt="image" src="https://github.com/user-attachments/assets/97f76b44-56a5-4aa3-adf9-7c61ea9cde14" />
 
+### Command
+
+```cmd
+net user
+```
+
+```cmd
+net localgroup administrators
+```
+
+### Explanation
+
+"net user" enumerated local user accounts, while "net localgroup administrators" identified accounts belonging to the local Administrators group. An attacker could use this information to identify privileged accounts and determine which identities may provide an avenue for privilege escalation or lateral movement.
+
+### ATT&CK
+
+**Account Discovery: Domain Account — T1078.002**
+
+The LOTL advisory groups `net.exe` under in its table. 
 
 
 
