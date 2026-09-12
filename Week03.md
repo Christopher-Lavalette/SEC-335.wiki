@@ -219,14 +219,14 @@ The joint guidance would correlate with `route.exe` being used means of obtainin
 
 <h3> Which binary revealed the most useful information for lateral movement? </h3>
 
-`netuser`
+<h2>netuser</h2>
 
 **`netuser.exe`** revealed the most directly useful reconnaissance information for planning lateral movement because it exposed the account names and with specific entries using the netuser command, groups are able to be found which can help when planning to gain lateral movement potentially from specific or group accounts. This information helps an attacker understand the actual usable names for accounts within the network.
 
 `systeminfo.exe` is an excellent secondary answer because it identifies the exact system version allowing for the usable exploits to be matched with those present on the current Windows version used.
 
 <h3> Which output would be most suspicious to a defender? </h3>
-**`wmic process`**, particularly when executed from an unusual parent process or by a normal workstation user. Although WMIC has legitimate administrative purposes, process enumeration can be an early reconnaissance step. The Volt Typhoon advisory specifically observed this command and noted that the resulting PIDs could be useful for later memory-dumping activity. Which is exactly why this LOLBin in many Windows versions has been removed, especially in newer Windows versions.
+wmic process, particularly when executed from an unusual parent process or by a normal workstation user. Although WMIC has legitimate administrative purposes, process enumeration can be an early reconnaissance step. The Volt Typhoon advisory specifically observed this command and noted that the resulting PIDs could be useful for later memory-dumping activity. Which is exactly why this LOLBin in many Windows versions has been removed, especially in newer Windows versions.
 
 <h3> Why might an attacker use WMIC instead of PowerShell? </h3>
 WMIC provides access to WMI functionality through a native Microsoft utility and can perform system queries without requiring the attacker to introduce a custom executable. An attacker may prefer it when they want activity to resemble traditional Windows administration or when PowerShell monitoring is particularly mature. WMI also has its own ATT&CK technique, T1047, and can perform remote management operations. This command is also not a very common command to be using which would raise more questions when its being used on a low level user's account. 
