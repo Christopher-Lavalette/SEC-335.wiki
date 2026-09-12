@@ -3,6 +3,18 @@
 
 <h1> Task 1: LOLBin Identification and Documentation </h1>
 
+Advisory Sources:
+
+ACSC: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to US Critical Infrastructure
+NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techniques
+
+MITRE ATT&CK Reference:
+
+T1218 - System Binary Proxy Execution
+T1059 - Command and Scripting Interpreter
+T1105 - Ingress Tool Transfer
+
+
 | Binary                    | Legitimate purpose                               | Abuse method                                                     | MITRE ATT&CK                                                             |
 | ------------------------- | ------------------------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | `cmd.exe`                 | Windows command interpreter                      | Execute commands, scripts and other utilities                    | **T1059.003 – Windows Command Shell**                                    |
