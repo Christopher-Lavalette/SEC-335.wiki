@@ -270,7 +270,7 @@ mshta.exe C:\temp\lolbin\demo.hta
 
 The joint guide explicitly maps `mshta.exe` to this sub-technique.
 
-<h2> 2- certutil.exe </h2>
+<h2> 2 - certutil.exe </h2>
 
 <img width="728" height="252" alt="image" src="https://github.com/user-attachments/assets/d1a84a10-eb33-4bf4-99aa-b9e67d7471fa" />
 
@@ -308,4 +308,26 @@ type C:\temp\lolbin\decoded.txt
 ### ATT&CK
 
 **T1105 — Ingress Tool Transfer**
+
+<h2> 3 - netsh.exe </h2>
+<img width="917" height="932" alt="image" src="https://github.com/user-attachments/assets/ad3a888c-62d0-433d-a9d6-d1bbdb404a7a" />
+
+<img width="616" height="296" alt="image" src="https://github.com/user-attachments/assets/2b72e141-5f23-4881-a24f-e81f79b245a8" />
+
+
+```cmd
+netsh advfirewall show allprofiles
+```
+
+### Explanation
+
+`netsh.exe` is a legitimate Windows network configuration utility. The command displayed firewall configuration without changing it. Attackers can abuse the same utility to modify firewall configuration or establish port forwarding. The LOTL guide specifically identifies `netsh interface portproxy` and associates it with proxying and firewall-defense modification. )
+
+### ATT&CK
+
+**T1562.004 — Impair Defenses: Disable or Modify System Firewall**
+
+Or, if applicable:
+
+**T1090 — Proxy**
 
