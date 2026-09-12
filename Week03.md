@@ -219,7 +219,7 @@ The joint guidance would correlate with `route.exe` being used means of obtainin
 
 <h3> Which binary revealed the most useful information for lateral movement? </h3>
 
-<h2> netuser </h2>
+**netuser**
 
 **netuser.exe** revealed the most directly useful reconnaissance information for planning lateral movement because it exposed the account names and with specific entries using the netuser command, groups are able to be found which can help when planning to gain lateral movement potentially from specific or group accounts. This information helps an attacker understand the actual usable names for accounts within the network.
 
