@@ -55,5 +55,7 @@ The term "living off the land" describes an adversary using resources already av
 The joint guide describes Windows LOTL as relying on native tools, services and features because they are ubiquitous and generally trusted.
 
 <h1> Task 2: Discovery and Reconnaissance LOLBin Execution </h1>
-<h2> * 1 - Whoami </h2>
+<h2> 1 - Whoami </h2>
+<img width="1340" height="953" alt="image" src="https://github.com/user-attachments/assets/bfbe362d-11b0-4f1b-b4cd-1c68b159b22f" />
+
 
