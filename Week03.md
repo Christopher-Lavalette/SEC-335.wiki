@@ -333,6 +333,7 @@ Or, if applicable:
 
 <h2> 4 - cmd.exe </h2>
 <img width="627" height="203" alt="image" src="https://github.com/user-attachments/assets/3d819046-9f83-4994-b488-4d5697c4be8b" />
+
 ```cmd
 cmd.exe /c "echo SEC335 command shell demonstration"
 ```
@@ -349,6 +350,7 @@ MITRE describes T1059.003 as abuse of the Windows command shell for command exec
 
 <h2> 5 - powershell.exe </h2>
 <img width="972" height="242" alt="image" src="https://github.com/user-attachments/assets/430b08b7-add2-4b2a-bed5-b1131d3d3d13" />
+
 ```cmd
 powershell.exe -NoProfile -Command "Write-Output 'SEC335 PowerShell LOLBin demonstration'"
 ```
