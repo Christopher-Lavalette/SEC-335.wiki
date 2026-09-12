@@ -331,3 +331,33 @@ Or, if applicable:
 
 **T1090 — Proxy**
 
+<h2> 4 - cmd.exe </h2>
+<img width="627" height="203" alt="image" src="https://github.com/user-attachments/assets/3d819046-9f83-4994-b488-4d5697c4be8b" />
+```cmd
+cmd.exe /c "echo SEC335 command shell demonstration"
+```
+
+### Explanation
+
+`cmd.exe` is the native Windows command interpreter. The demonstration shows that a process can invoke another command through the Windows shell. Attackers can use the same mechanism to execute discovery commands, scripts and other programs. The LOTL guidance specifically lists `cmd.exe` among Windows execution tools.
+
+### ATT&CK
+
+**T1059.003 — Windows Command Shell**
+
+MITRE describes T1059.003 as abuse of the Windows command shell for command execution. 
+
+<h2> 5 - powershell.exe </h2>
+<img width="972" height="242" alt="image" src="https://github.com/user-attachments/assets/430b08b7-add2-4b2a-bed5-b1131d3d3d13" />
+```cmd
+powershell.exe -NoProfile -Command "Write-Output 'SEC335 PowerShell LOLBin demonstration'"
+```
+
+### Explanation
+
+PowerShell is a legitimate Windows scripting and automation environment. The command executes a simple local message and does not download or modify anything. The same interpreter can execute administrative scripts and therefore provides significant flexibility to an attacker. The LOTL guidance explicitly identifies PowerShell as an execution LOLBin. 
+
+### ATT&CK
+
+**T1059.001 — PowerShell**
+
