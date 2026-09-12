@@ -232,7 +232,7 @@ wmic process, particularly when executed from an unusual parent process or by a 
 WMIC provides access to WMI functionality through a native Microsoft utility and can perform system queries without requiring the attacker to introduce a custom executable. An attacker may prefer it when they want activity to resemble traditional Windows administration or when PowerShell monitoring is particularly mature. WMI also has its own ATT&CK technique, T1047, and can perform remote management operations. This command is also not a very common command to be using which would raise more questions when its being used on a low level user's account. 
 
 <h1> Task 3: Execution / Download / Defense Evasion </h1>
-<h2> mshta.exe </2>
+<h2> 1- mshta.exe </2>
 <img width="928" height="544" alt="image" src="https://github.com/user-attachments/assets/3ee90362-1640-4f49-9a09-215249b54a55" />
 
 <img width="807" height="289" alt="image" src="https://github.com/user-attachments/assets/23a429fb-117d-4f4e-9058-ba01e459232c" />
@@ -260,8 +260,6 @@ Run:
 mshta.exe C:\temp\lolbin\demo.hta
 ```
 
-Take a screenshot showing the command and the resulting message.
-
 ### Explanation
 
 `mshta.exe` is a legitimate Microsoft HTML Application host. In this demonstration it executed a locally created harmless HTA file. The security significance is that the executable is trusted Windows software, while the content it processes can contain scripting functionality. An attacker can abuse the same execution path to run malicious script content, which is why defenders should monitor unusual `mshta.exe` executions and their command-line arguments.
@@ -271,4 +269,12 @@ Take a screenshot showing the command and the resulting message.
 **T1218.005 — System Binary Proxy Execution: Mshta**
 
 The joint guide explicitly maps `mshta.exe` to this sub-technique.
+
+<h2> 2- certutil.exe </2>
+
+<img width="728" height="252" alt="image" src="https://github.com/user-attachments/assets/d1a84a10-eb33-4bf4-99aa-b9e67d7471fa" />
+
+<img width="914" height="394" alt="image" src="https://github.com/user-attachments/assets/0ba42ce6-4868-4cea-8bb8-aac4c4f14307" />
+
+<img width="891" height="483" alt="image" src="https://github.com/user-attachments/assets/64523ef0-3307-4246-b44d-94b4034859fe" />
 
