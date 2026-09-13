@@ -137,7 +137,7 @@ The LOTL guide maps `tasklist.exe` to process discovery, software discovery and 
 ### Command
 
 ```cmd
-wmic process get name,processid
+wmic process
 ```
 
 ### Explanation
@@ -434,17 +434,184 @@ The execution portion demonstrated `mshta.exe`, `certutil.exe`, `netsh.exe`, `cm
 | `powershell.exe` | `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe` | Executed a PowerShell command                             | T1059.001 - PowerShell                                                                               |
 | `bitsadmin.exe`  | `C:\Windows\System32\bitsadmin.exe`                         | Demonstrated a BITS file-transfer operation               | T1197 - BITS Jobs                                                                                    |
 
-### Threat Scenario
+### Execution Evidence
+<h2> 1 - Whoami.exe </h2>
+<img width="1340" height="953" alt="image" src="https://github.com/user-attachments/assets/bfbe362d-11b0-4f1b-b4cd-1c68b159b22f" />
+### Command
 
-An attacker who gains access to a Windows workstation could use native Windows utilities to perform reconnaissance before attempting additional actions.
+```cmd
+whoami /all
 
-The attacker could begin with `whoami.exe` to determine the current account and privileges. They could then use `systeminfo.exe` to identify the operating system and system configuration. `tasklist.exe`, `netstat.exe`, and `wmic.exe` could be used to identify running processes and network activity.
+<h2> 2 - systeminfo.exe </h2>
+<img width="1321" height="943" alt="image" src="https://github.com/user-attachments/assets/2212fac2-264b-4638-b96e-0f22740e3356" />
 
-The attacker could use `net.exe` to enumerate accounts and privileged groups. `query.exe` could provide information about active user sessions, while `route.exe` could reveal network routing information.
+### Command
 
-After reconnaissance, an attacker could potentially abuse LOLBins such as `mshta.exe`, `powershell.exe`, or `cmd.exe` for execution. `certutil.exe` and `bitsadmin.exe` can also be abused for file operations or transfer. `netsh.exe` could potentially be abused to modify firewall or network configuration.
+```cmd
+systeminfo
+```
+<h2> 3 - netstat.exe </h2>
+<img width="795" height="920" alt="image" src="https://github.com/user-attachments/assets/7e9a3990-3172-4d72-a65a-b5c1035cf83c" />
 
-The primary advantage to an attacker is that these programs are legitimate Windows components and are already available on many Windows systems. This can make malicious activity more difficult to distinguish from normal administrative activity.
+
+### Command
+
+```cmd
+netstat -ano
+```
+<h2> 4 - tasklist.exe </h2>
+<img width="1296" height="916" alt="image" src="https://github.com/user-attachments/assets/aeb2b786-4cc5-44d2-9120-40c2bcb4244f" />
+
+### Command
+
+```cmd
+tasklist /v
+```
+
+<h2> 5 - wmic.exe </h2>
+<img width="1328" height="934" alt="image" src="https://github.com/user-attachments/assets/03b923d9-acdb-4cad-a24b-eac404eb7037" />
+
+
+### Command
+
+```cmd
+wmic process 
+```
+
+
+<h2> 6 - net.exe </h2>
+<img width="901" height="454" alt="image" src="https://github.com/user-attachments/assets/97f76b44-56a5-4aa3-adf9-7c61ea9cde14" />
+
+### Command
+
+```cmd
+net user
+```
+
+```cmd
+net localgroup administrators
+```
+
+<h2> 7 - query.exe </h2>
+<img width="795" height="151" alt="image" src="https://github.com/user-attachments/assets/94be338c-fcc2-42c1-b7b3-00d7fb6414c7" />
+### Command
+
+```cmd
+query user
+```
+
+```cmd
+quser
+```
+
+<h2> 8 - route.exe </h2>
+
+<img width="775" height="698" alt="image" src="https://github.com/user-attachments/assets/4c9d21b1-09fe-4a9a-a997-1c0761270d27" />
+
+### Command
+
+```cmd
+Route print
+```
+
+<h2> 1 - mshta.exe </h2>
+<img width="928" height="544" alt="image" src="https://github.com/user-attachments/assets/3ee90362-1640-4f49-9a09-215249b54a55" />
+
+<img width="807" height="289" alt="image" src="https://github.com/user-attachments/assets/23a429fb-117d-4f4e-9058-ba01e459232c" />
+
+Basic HTML Script Used: 
+
+```html
+<html>
+<head>
+<title>SEC335 LOLBin Lab</title>
+<HTA:APPLICATION ID="SEC335Demo">
+<script language="VBScript">
+MsgBox "SEC335 LOLBin demonstration - mshta.exe"
+</script>
+</head>
+<body>
+SEC335 mshta demonstration
+</body>
+</html>
+```
+
+Run:
+
+```cmd
+mshta.exe C:\temp\lolbin\demo.hta
+```
+
+<h2> 2 - certutil.exe </h2>
+
+<img width="728" height="252" alt="image" src="https://github.com/user-attachments/assets/d1a84a10-eb33-4bf4-99aa-b9e67d7471fa" />
+
+<img width="914" height="394" alt="image" src="https://github.com/user-attachments/assets/0ba42ce6-4868-4cea-8bb8-aac4c4f14307" />
+
+<img width="891" height="483" alt="image" src="https://github.com/user-attachments/assets/64523ef0-3307-4246-b44d-94b4034859fe" />
+
+Create Document
+
+```cmd
+echo SEC335-LOLBIN-TEST > C:\temp\lolbin\original.txt
+```
+
+Encode it:
+
+```cmd
+certutil -encode C:\temp\lolbin\original.txt C:\temp\lolbin\encoded.txt
+```
+
+Decode it:
+
+```cmd
+certutil -decode C:\temp\lolbin\encoded.txt C:\temp\lolbin\decoded.txt
+```
+
+Verify:
+
+```cmd
+type C:\temp\lolbin\decoded.txt
+```
+
+
+
+<h2> 3 - netsh.exe </h2>
+<img width="917" height="932" alt="image" src="https://github.com/user-attachments/assets/ad3a888c-62d0-433d-a9d6-d1bbdb404a7a" />
+
+<img width="616" height="296" alt="image" src="https://github.com/user-attachments/assets/2b72e141-5f23-4881-a24f-e81f79b245a8" />
+
+
+```cmd
+netsh advfirewall show allprofiles
+```
+
+<h2> 4 - cmd.exe </h2>
+<img width="627" height="203" alt="image" src="https://github.com/user-attachments/assets/3d819046-9f83-4994-b488-4d5697c4be8b" />
+
+```cmd
+cmd.exe /c "echo SEC335 command shell demonstration"
+```
+
+<h2> 5 - powershell.exe </h2>
+<img width="972" height="242" alt="image" src="https://github.com/user-attachments/assets/430b08b7-add2-4b2a-bed5-b1131d3d3d13" />
+
+```cmd
+powershell.exe -NoProfile -Command "Write-Output 'SEC335 PowerShell LOLBin demonstration'"
+```
+
+<h2> 6 - bitsadmin.exe </h2>
+<img width="1289" height="201" alt="image" src="https://github.com/user-attachments/assets/6a4cddf2-0c5d-442d-a6ce-ad3de8c9c1c5" />
+<img width="755" height="417" alt="image" src="https://github.com/user-attachments/assets/110c3b63-45ad-47e9-af86-c8281d91b58a" />
+
+```cmd
+bitsadmin /transfer myDownloadJob /download /priority normal http://example.com C:\temp\sec335_test_lavalette.ps1'"
+```
+
+
+
+
+
 
 ### Detection Indicators
 
@@ -489,21 +656,6 @@ A single LOLBin execution does not automatically indicate malicious activity. De
 
 10. Correlate endpoint, authentication, and network telemetry instead of relying on a single command as evidence of compromise.
 
-### Threat Assessment
-
-The activity performed during this lab was conducted for educational and security research purposes and does not automatically indicate malicious behavior. However, the same commands could represent reconnaissance or execution during a real-world intrusion.
-
-The primary concern is that LOLBins are legitimate Windows programs. Blocking every instance of these programs would interfere with normal system administration. Instead, defenders should focus on behavioral characteristics such as command-line arguments, parent-child relationships, account context, execution frequency, network connections, and changes to system configuration.
-
-A sequence of discovery commands executed by an unexpected process or account would be more suspicious than an individual command executed during normal system administration.
-
-### Conclusion
-
-This lab demonstrated that Windows contains many built-in utilities capable of performing powerful administrative functions. These utilities can also be abused by threat actors as LOLBins to conduct reconnaissance, execute code, transfer files, manipulate files, or modify system configuration.
-
-The discovery portion showed how an attacker can gather information about users, privileges, processes, network connections, active sessions, and system configuration. The execution portion demonstrated how utilities such as `mshta.exe`, `cmd.exe`, and `powershell.exe` can execute commands or scripts, while `certutil.exe` and `bitsadmin.exe` can be abused for file operations and transfer.
-
-Because LOLBins are legitimate Windows components, effective detection requires behavioral analysis rather than simply blocking the executables. Monitoring command-line activity, parent-child process relationships, unusual execution locations, network activity, and system configuration changes can help defenders identify malicious use of these tools.
 
 <h1> Task 4: Questions to Answer </h1>
 
