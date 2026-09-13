@@ -443,6 +443,7 @@ The execution portion demonstrated `mshta.exe`, `certutil.exe`, `netsh.exe`, `cm
 
 ```cmd
 whoami /all
+```
 
 <h2> 2 - systeminfo.exe </h2>
 <img width="1321" height="943" alt="image" src="https://github.com/user-attachments/assets/2212fac2-264b-4638-b96e-0f22740e3356" />
