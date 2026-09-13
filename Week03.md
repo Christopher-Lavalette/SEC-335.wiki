@@ -394,5 +394,13 @@ MSBuild is trusted Microsoft build infrastructure and can process project files 
 
 <h1> Task 4: LOLBin Detection and Threat Report </h1>
 <h2> Part A: Detection </h2>
-<h2> whoami.exe </h2>
+<h2> 1 - whoami.exe </h2>
 <img width="1083" height="911" alt="image" src="https://github.com/user-attachments/assets/cfdd999f-50b1-4a42-a6c6-c2916453cb54" />
+<h2> 2 - Systeminfo.exe </h2>
+<img width="1054" height="925" alt="image" src="https://github.com/user-attachments/assets/7d4bbeb6-21f9-45d3-b15f-2ffcb6b53f2f" />
+<h2> 3 - netstat.exe </h2>
+<img width="964" height="913" alt="image" src="https://github.com/user-attachments/assets/8ea5537c-ee37-48b9-92cf-de707ae04dec" />
+<h2> 4 - tasklist.exe </h2>
+<img width="1078" height="931" alt="image" src="https://github.com/user-attachments/assets/5ff59b3d-de58-4bd6-a643-cfc7071218e2" />
+<h2> 5 - wmic.exe </h2>
+<img width="991" height="920" alt="image" src="https://github.com/user-attachments/assets/deb42226-bf35-4e73-a390-3d179c95e847" />
