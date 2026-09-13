@@ -404,3 +404,7 @@ MSBuild is trusted Microsoft build infrastructure and can process project files 
 <img width="1078" height="931" alt="image" src="https://github.com/user-attachments/assets/5ff59b3d-de58-4bd6-a643-cfc7071218e2" />
 <h2> 5 - wmic.exe </h2>
 <img width="991" height="920" alt="image" src="https://github.com/user-attachments/assets/deb42226-bf35-4e73-a390-3d179c95e847" />
+
+<h2> Part B: Threat Report </h2>
+
+
