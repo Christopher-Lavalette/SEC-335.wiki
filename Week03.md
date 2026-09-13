@@ -436,7 +436,9 @@ The execution portion demonstrated `mshta.exe`, `certutil.exe`, `netsh.exe`, `cm
 
 ### Execution Evidence
 <h2> 1 - Whoami.exe </h2>
-<img width="1340" height="953" alt="image" src="https://github.com/user-attachments/assets/bfbe362d-11b0-4f1b-b4cd-1c68b159b22f" />
+
+<img width="1340" height="953" alt="image" src="https://github.com/user-attachments/assets/bfbe362d-11b0-4f1b-b4cd-1c68b159b22f"/>
+
 ### Command
 
 ```cmd
