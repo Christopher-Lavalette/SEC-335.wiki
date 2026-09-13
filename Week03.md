@@ -407,4 +407,122 @@ MSBuild is trusted Microsoft build infrastructure and can process project files 
 
 <h2> Part B: Threat Report </h2>
 
+### Executive Summary
+
+This lab demonstrated how Living off the Land Binaries (LOLBins) can be used to perform reconnaissance, execution, file manipulation, and other activities by using legitimate Windows utilities already present on a system. While these programs have legitimate administrative purposes, threat actors can abuse the same tools after gaining access to a Windows system.
+
+The discovery portion of the lab demonstrated the use of `whoami.exe`, `systeminfo.exe`, `netstat.exe`, `tasklist.exe`, `wmic.exe`, `net.exe`, `query.exe`, and `route.exe`. These utilities can provide information about users, privileges, running processes, network connections, active sessions, and system configuration.
+
+The execution portion demonstrated `mshta.exe`, `certutil.exe`, `netsh.exe`, `cmd.exe`, `powershell.exe`, and `bitsadmin.exe`. These utilities can also be abused for code execution, file manipulation, file transfer, or modification of system configuration.
+
+### Observed LOLBins
+
+| LOLBin           | Binary Path                                                 | Activity                                                  | MITRE ATT&CK                                                                                         |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `whoami.exe`     | `C:\Windows\System32\whoami.exe`                            | Identified the current user, SID, groups, and privileges  | T1033 - System Owner/User Discovery                                                                  |
+| `systeminfo.exe` | `C:\Windows\System32\systeminfo.exe`                        | Collected operating system and hardware information       | T1082 - System Information Discovery                                                                 |
+| `netstat.exe`    | `C:\Windows\System32\netstat.exe`                           | Displayed active connections and listening ports          | T1049 - System Network Connections Discovery                                                         |
+| `tasklist.exe`   | `C:\Windows\System32\tasklist.exe`                          | Enumerated running processes                              | T1057 - Process Discovery                                                                            |
+| `WMIC.exe`       | `C:\Windows\System32\wbem\WMIC.exe`                         | Enumerated processes and process IDs through WMI          | T1057 - Process Discovery / T1047 - Windows Management Instrumentation                               |
+| `net.exe`        | `C:\Windows\System32\net.exe`                               | Enumerated users and local administrator group membership | T1087.001 - Account Discovery: Local Account / T1069.001 - Permission Groups Discovery: Local Groups |
+| `query.exe`      | `C:\Windows\System32\query.exe`                             | Displayed active users and sessions                       | T1033 - System Owner/User Discovery                                                                  |
+| `route.exe`      | `C:\Windows\System32\route.exe`                             | Displayed routing and network configuration               | T1016 - System Network Configuration Discovery                                                       |
+| `mshta.exe`      | `C:\Windows\System32\mshta.exe`                             | Executed an HTA file                                      | T1218.005 - System Binary Proxy Execution: Mshta                                                     |
+| `certutil.exe`   | `C:\Windows\System32\certutil.exe`                          | Encoded and decoded a test file                           | Context-dependent; can support file manipulation, obfuscation, or transfer                           |
+| `netsh.exe`      | `C:\Windows\System32\netsh.exe`                             | Displayed Windows Firewall configuration                  | T1562.004 - Impair Defenses: Disable or Modify System Firewall                                       |
+| `cmd.exe`        | `C:\Windows\System32\cmd.exe`                               | Executed commands through the Windows command shell       | T1059.003 - Windows Command Shell                                                                    |
+| `powershell.exe` | `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe` | Executed a PowerShell command                             | T1059.001 - PowerShell                                                                               |
+| `bitsadmin.exe`  | `C:\Windows\System32\bitsadmin.exe`                         | Demonstrated a BITS file-transfer operation               | T1197 - BITS Jobs                                                                                    |
+
+### Threat Scenario
+
+An attacker who gains access to a Windows workstation could use native Windows utilities to perform reconnaissance before attempting additional actions.
+
+The attacker could begin with `whoami.exe` to determine the current account and privileges. They could then use `systeminfo.exe` to identify the operating system and system configuration. `tasklist.exe`, `netstat.exe`, and `wmic.exe` could be used to identify running processes and network activity.
+
+The attacker could use `net.exe` to enumerate accounts and privileged groups. `query.exe` could provide information about active user sessions, while `route.exe` could reveal network routing information.
+
+After reconnaissance, an attacker could potentially abuse LOLBins such as `mshta.exe`, `powershell.exe`, or `cmd.exe` for execution. `certutil.exe` and `bitsadmin.exe` can also be abused for file operations or transfer. `netsh.exe` could potentially be abused to modify firewall or network configuration.
+
+The primary advantage to an attacker is that these programs are legitimate Windows components and are already available on many Windows systems. This can make malicious activity more difficult to distinguish from normal administrative activity.
+
+### Detection Indicators
+
+Defenders should monitor for unusual execution of Windows utilities, especially when the utilities are executed by unexpected parent processes, unusual users, or from unusual locations.
+
+Important indicators include:
+
+* `mshta.exe` executing HTA files from temporary or user-writable directories.
+* `powershell.exe` executing unexpected commands or scripts.
+* `cmd.exe` being launched by an unusual parent process.
+* `wmic.exe` being used to enumerate processes or system information.
+* `certutil.exe` being used with unusual encoding or decoding operations.
+* `bitsadmin.exe` creating unexpected BITS jobs or transferring files.
+* `netsh.exe` modifying firewall or network configuration.
+* `net.exe` being used to enumerate users or privileged groups.
+* Multiple discovery commands being executed within a short period.
+* LOLBins being launched by unexpected parent processes.
+* LOLBins being executed from unusual locations.
+* Suspicious command-line arguments associated with otherwise legitimate Windows utilities.
+
+A single LOLBin execution does not automatically indicate malicious activity. Defenders should examine the user, parent process, command line, timing, frequency, network activity, and other surrounding events.
+
+### Defensive Recommendations
+
+1. Enable process creation logging and command-line auditing to identify which programs were executed and what arguments were supplied.
+
+2. Monitor PowerShell activity using PowerShell logging and endpoint detection capabilities.
+
+3. Use EDR solutions to identify suspicious parent-child process relationships and unusual LOLBin activity.
+
+4. Monitor unusual executions of `mshta.exe`, `wmic.exe`, `certutil.exe`, `bitsadmin.exe`, `netsh.exe`, and other commonly abused Windows utilities.
+
+5. Apply least-privilege principles to reduce the number of users who can perform administrative actions.
+
+6. Monitor unexpected changes to Windows Firewall and network configuration.
+
+7. Monitor BITS jobs and unexpected file transfers.
+
+8. Establish a baseline of normal administrative activity so abnormal LOLBin usage can be identified.
+
+9. Use application control or allow-listing where appropriate.
+
+10. Correlate endpoint, authentication, and network telemetry instead of relying on a single command as evidence of compromise.
+
+### Threat Assessment
+
+The activity performed during this lab was conducted for educational and security research purposes and does not automatically indicate malicious behavior. However, the same commands could represent reconnaissance or execution during a real-world intrusion.
+
+The primary concern is that LOLBins are legitimate Windows programs. Blocking every instance of these programs would interfere with normal system administration. Instead, defenders should focus on behavioral characteristics such as command-line arguments, parent-child relationships, account context, execution frequency, network connections, and changes to system configuration.
+
+A sequence of discovery commands executed by an unexpected process or account would be more suspicious than an individual command executed during normal system administration.
+
+### Conclusion
+
+This lab demonstrated that Windows contains many built-in utilities capable of performing powerful administrative functions. These utilities can also be abused by threat actors as LOLBins to conduct reconnaissance, execute code, transfer files, manipulate files, or modify system configuration.
+
+The discovery portion showed how an attacker can gather information about users, privileges, processes, network connections, active sessions, and system configuration. The execution portion demonstrated how utilities such as `mshta.exe`, `cmd.exe`, and `powershell.exe` can execute commands or scripts, while `certutil.exe` and `bitsadmin.exe` can be abused for file operations and transfer.
+
+Because LOLBins are legitimate Windows components, effective detection requires behavioral analysis rather than simply blocking the executables. Monitoring command-line activity, parent-child process relationships, unusual execution locations, network activity, and system configuration changes can help defenders identify malicious use of these tools.
+
+<h1> Task 4: Questions to Answer </h1>
+
+<h2> Which LOLBin would be hardest to detect with standard logging? </h2>
+
+`net.exe` or `ipconfig.exe` can be difficult to detect from standard logging alone because both are extremely common legitimate administrative utilities. A single execution does not necessarily indicate malicious behavior. The challenge is therefore behavioral rather than binary identification. Defenders need command-line logging, parent-process information, user context, host role, and frequency/baseline information to distinguish normal administration from reconnaissance.
+
+<h2> What is the trade-off between blocking LOLBins and breaking functionality? </h2>
+Blanket blocking is attractive because LOLBins provide attackers with powerful native capabilities, but many of the same utilities are required by legitimate administrators, applications, troubleshooting procedures, software deployment systems and Windows components. Blocking them globally can therefore break legitimate functionality. A better approach is to restrict execution based on user, host role, application-control policy and permitted use cases while monitoring command-line arguments and parent-child relationships for anomalous behavior. The joint guidance specifically warns that blanket allow policies expand the attack surface and recommends identifying permitted use and restricting LOLBins accordingly.
+
+<h2> How would you prioritize which LOLBins to monitor first? </h2>
+
+Highest to Lowest Priority:
+1. Priority 1 — high-risk execution/proxy tools
+2. Priority 2 — download/transfer tools
+3. Priority 3 — discovery tools
+4. Priority 4 — administrative/persistence tools
+
+(The exact priority should then be adjusted based on what your organization actually permits.)
+
+
 
