@@ -253,7 +253,7 @@ T1016 - System Network Configuration Discovery
 Below is 4 compression methods being used, along with a screenshot of the compression commands in action, with the compressed files being accessible through links below.
 
 
-<h3> PowerShell ZIP </h3>
+<h2> PowerShell ZIP </h2>
 
 ```cmd
 Compress-Archive
@@ -271,7 +271,7 @@ Compress-Archive
 
 ************************************************************************************************************************************************* 
 
-<h3> PowerShell TAR GZIP </h3>
+<h2> PowerShell TAR GZIP </h2>
 
 ```cmd
 powershell tar
@@ -302,7 +302,7 @@ In this instance
 
 ************************************************************************************************************************************************* 
 
-<h3> PowerShell 7ZIP </h3>
+<h2> PowerShell 7ZIP </h2>
 
 ```cmd
 powershell Compress-7Zip
@@ -318,7 +318,7 @@ powershell Compress-7Zip
 </div>
 
 ************************************************************************************************************************************************* 
-<h3> PowerShell Makecab</h3>
+<h2> PowerShell Makecab</h2>
 
 ```cmd
 powershell makecab
