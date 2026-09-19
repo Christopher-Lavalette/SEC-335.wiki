@@ -261,6 +261,12 @@ Compress-Archive
 
 <img width="1207" height="715" alt="image" src="https://github.com/user-attachments/assets/b8850830-730c-465d-af7b-def36893b95a" />
 
+************************************************************************************************************************************************* 
+
+[enumeration.zip](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.zip)
+
+************************************************************************************************************************************************* 
+
 <h3> PowerShell TAR GZIP </h3>
 
 ```cmd
@@ -282,6 +288,12 @@ In this instance
 
 -a: NOT USED in this instance, but could be used replacing -z to make a typical ZIP file instead of GZIP.
 
+************************************************************************************************************************************************* 
+
+[enumeration.tar.gz](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.tar.gz)
+
+************************************************************************************************************************************************* 
+
 <h3> PowerShell 7ZIP </h3>
 
 ```cmd
@@ -290,6 +302,11 @@ powershell Compress-7Zip
 
 <img width="1207" height="770" alt="image" src="https://github.com/user-attachments/assets/c2d80d56-b5c4-46b6-838c-34b13e21d2c5" />
 
+************************************************************************************************************************************************* 
+
+[enumeration.7z](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.7z)
+
+************************************************************************************************************************************************* 
 <h3> PowerShell Makecab</h3>
 
 ```cmd
