@@ -182,4 +182,6 @@ T1016 - System Network Configuration Discovery
 
 <h2> Enumeration Outputs Compression </h2>
 
+<h3> PowerShell ZIP </h3>
+
 <img width="1207" height="715" alt="image" src="https://github.com/user-attachments/assets/b8850830-730c-465d-af7b-def36893b95a" />
