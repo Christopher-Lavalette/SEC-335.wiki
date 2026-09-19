@@ -8,6 +8,8 @@ Find the native Windows command to run the commands below, some are likely from 
 </h3>
 
 <h2> Enumeration Command Outputs: </h2>
+Each is command is listed below as was in the enumeration powershell script, containing their write path as well.
+
 
 <h3> 1. Current user, groups, and privileges </h3>
 
