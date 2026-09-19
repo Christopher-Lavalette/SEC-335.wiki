@@ -191,3 +191,11 @@ Compress-Archive
 ```
 
 <img width="1207" height="715" alt="image" src="https://github.com/user-attachments/assets/b8850830-730c-465d-af7b-def36893b95a" />
+
+<h3> PowerShell TAR GZIP </h3>
+
+```cmd
+powershell tar
+```
+
+<img width="1076" height="745" alt="image" src="https://github.com/user-attachments/assets/c5e363c2-1444-4d61-a8c5-9c9ee265b842" />
