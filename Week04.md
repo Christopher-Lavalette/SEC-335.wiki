@@ -179,3 +179,7 @@ T1016 - System Network Configuration Discovery
 * [ACSC: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to US Critical Infrastructure](https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure)
 
 * [NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techniques](https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_Living_off_the_Land.PDF)
+
+<h2> Enumeration Outputs Compression </h2>
+
+<img width="1207" height="715" alt="image" src="https://github.com/user-attachments/assets/b8850830-730c-465d-af7b-def36893b95a" />
