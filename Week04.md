@@ -302,12 +302,12 @@ powershell makecab
 
 *************************************************************************************************************************************************
 
-<p align="center"> [enumeration.cab](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab)
+<p align="center"> [enumeration.cab](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab) </p>
 
 [config.ddf](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/config.ddf) 
 
 [setup.inf](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.inf)
 
-[setup.rpt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.rpt)</p>
+[setup.rpt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.rpt)
 
 ************************************************************************************************************************************************* 
