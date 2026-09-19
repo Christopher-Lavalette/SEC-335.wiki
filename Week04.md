@@ -116,6 +116,7 @@ query user
 `user` portion specifies that Windows should display information about user sessions.
 
 
+
 Information gathered:
 Displays users currently logged onto the Windows system, including session names, session IDs, and session state.
 
@@ -141,6 +142,7 @@ wmic process get name,processid
 `name,processid` specifies the two properties to display: the process name and its process ID (PID).
 
 
+
 Information gathered:
 Lists running processes and their process IDs.
 
@@ -160,6 +162,7 @@ net start
 ``` 
 
 `start` tells the `net` utility to display the Windows services that are currently running.
+
 
 
 Information gathered:
@@ -183,6 +186,7 @@ ipconfig /displaydns
 `/displaydns` tells `ipconfig` to display the contents of the Windows DNS resolver cache.
 
 
+
 Information gathered:
 Displays DNS information stored in the Windows DNS resolver cache.
 
@@ -202,6 +206,7 @@ route print
 ``` 
 
 `print` tells the `route` utility to display the current IP routing table.
+
 
 
 Information gathered:
