@@ -220,3 +220,12 @@ powershell Compress-7Zip
 ```
 
 <img width="1207" height="770" alt="image" src="https://github.com/user-attachments/assets/c2d80d56-b5c4-46b6-838c-34b13e21d2c5" />
+
+<h3> PowerShell Makecab</h3>
+
+```cmd
+powershell 
+```
+
+<img width="966" height="783" alt="image" src="https://github.com/user-attachments/assets/f2b09d03-6c2d-48a5-b8ac-f6fdbffc9e3c" />
+
