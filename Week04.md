@@ -181,6 +181,8 @@ T1016 - System Network Configuration Discovery
 * [NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techniques](https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_Living_off_the_Land.PDF)
 
 <h2> Enumeration Outputs Compression </h2>
+Below is 4 compression methods being used, along with a screenshot of the compression commands in action, with the compressed files being accessible through links below.
+
 
 <h3> PowerShell ZIP </h3>
 
