@@ -116,7 +116,9 @@ systeminfo
 *************************************************************************************************************************************************
 
 <div align="center">
+
 PowerShell Script:
+
 [enumeration.ps1](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/enumeration.ps1)
 
 [README.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/README.txt)
