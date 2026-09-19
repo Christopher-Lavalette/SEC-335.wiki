@@ -87,9 +87,11 @@ systeminfo
 
 ## 1. query user
 
-Command:
+### Command:
 
+``` cmd
 query user
+``` 
 
 Information gathered:
 Displays users currently logged onto the Windows system, including session names, session IDs, and session state.
@@ -105,7 +107,9 @@ T1033 - System Owner/User Discovery
 
 Command:
 
+``` cmd
 wmic process get name,processid
+``` 
 
 Information gathered:
 Lists running processes and their process IDs.
@@ -121,7 +125,9 @@ T1047 - Windows Management Instrumentation
 
 Command:
 
+``` cmd
 net start
+``` 
 
 Information gathered:
 Lists currently running Windows services.
@@ -137,7 +143,9 @@ T1007 - System Service Discovery
 
 Command:
 
+``` cmd
 ipconfig /displaydns
+``` 
 
 Information gathered:
 Displays DNS information stored in the Windows DNS resolver cache.
@@ -153,7 +161,9 @@ T1016 - System Network Configuration Discovery
 
 Command:
 
+``` cmd
 route print
+``` 
 
 Information gathered:
 Displays the Windows routing table.
