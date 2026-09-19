@@ -53,11 +53,15 @@ net user
 net localgroup
 ```
 
+[06-groups.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/06-groups.txt)
+
 <h3> 7. Administrators group members </h3>
 
 ``` cmd
 net localgroup Administrators
 ```
+
+[07-admins.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/07-admins.txt)
 
 <h3> 8. Network configuration </h3>
 
@@ -65,11 +69,15 @@ net localgroup Administrators
 ipconfig /all
 ```
 
+[08-ipconfig.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/08-ipconfig.txt)
+
 <h3> 9. Firewall configuration </h3>
 
 ``` cmd
 netsh advfirewall show allprofiles
 ```
+
+[09-firewall.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/09-firewall.txt)
 
 <h3> 10. ARP table </h3>
 
@@ -77,17 +85,23 @@ netsh advfirewall show allprofiles
 arp -a
 ```
 
+[10-arp.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/10-arp.txt)
+
 <h3> 11. SMB sessions </h3>
 
 ``` cmd
 net session
 ```
 
+[11-smb-sessions.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/11-smb-sessions.txt)
+
 <h3> 12. System information </h3>
 
 ``` cmd
 systeminfo
 ```
+
+[12-systeminfo.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/12-systeminfo.txt)
 
 # Additional LOLBin Enumeration Commands
 
