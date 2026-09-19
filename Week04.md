@@ -303,7 +303,9 @@ powershell makecab
 
 *************************************************************************************************************************************************
 
-| [enumeration.cab](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab) | [config.ddf](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/config.ddf) 
+[enumeration.cab](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab)
+
+[config.ddf](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/config.ddf) 
 
 [setup.inf](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.inf)
 
@@ -312,3 +314,4 @@ powershell makecab
 |
 
 *************************************************************************************************************************************************
+<p align="center">This text will be perfectly centered on GitHub</p>
