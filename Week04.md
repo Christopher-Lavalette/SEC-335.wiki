@@ -23,6 +23,7 @@ whoami /all
 ``` cmd
 tasklist /v
 ```
+[02-tasklist.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/02-tasklist.txt)
 
 <h3> 3. Network connections and listening ports </h3>
 
@@ -30,17 +31,21 @@ tasklist /v
 netstat -ano
 ```
 
+[03-netstat.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/03-netstat.txt)
+
 <h3> 4. Running services </h3>
 
 ``` cmd
 Get-Service | Format-Table -AutoSize | Out-File "$Out\04-services.txt"
 ```
+[04-services.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/04-services.txt)
 
 <h3> 5. Local user accounts </h3>
 
 ``` cmd
 net user
 ```
+[05-users.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/05-users.txt)
 
 <h3> 6. Local groups </h3>
 
