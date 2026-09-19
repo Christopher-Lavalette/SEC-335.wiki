@@ -173,3 +173,9 @@ An attacker can identify reachable networks, gateways, and network interfaces to
 
 MITRE ATT&CK:
 T1016 - System Network Configuration Discovery
+
+<h3> Advisory Sources: </h3>
+
+* [ACSC: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to US Critical Infrastructure](https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure)
+
+* [NSA/CISA: Living off the Land - Reducing the Impact of Environment-Framing Techniques](https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_Living_off_the_Land.PDF)
