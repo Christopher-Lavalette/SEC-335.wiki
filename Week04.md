@@ -303,7 +303,7 @@ powershell makecab
 
 *************************************************************************************************************************************************
 
-<div align="center">
+<p align="center">
 
 [enumeration.cab](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab)
 
@@ -313,6 +313,6 @@ powershell makecab
 
 [setup.rpt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.rpt)
 
-</div>
+</p>
 
 *************************************************************************************************************************************************
