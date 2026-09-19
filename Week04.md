@@ -300,14 +300,14 @@ powershell makecab
 
 <img width="904" height="913" alt="image" src="https://github.com/user-attachments/assets/cac210c7-d60e-4b51-9c09-ba0116eb42f1" />
 
-<p align="center"> *************************************************************************************************************************************************
+*************************************************************************************************************************************************
 
-[enumeration.cab](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab)
+<p align="center"> [enumeration.cab](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab)
 
 [config.ddf](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/config.ddf) 
 
 [setup.inf](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.inf)
 
-[setup.rpt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.rpt)
+[setup.rpt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.rpt)</p>
 
-************************************************************************************************************************************************* </p>
+************************************************************************************************************************************************* 
