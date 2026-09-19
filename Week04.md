@@ -311,3 +311,10 @@ powershell makecab
 [setup.rpt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.rpt)
 
 ************************************************************************************************************************************************* 
+
+<p align="center">
+  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab">enumeration.cab</a> &bull;
+  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/config.ddf">config.ddf</a> &bull;
+  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.inf">setup.inf</a> &bull;
+  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.rpt">setup.rpt</a>
+</p>
