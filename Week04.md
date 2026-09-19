@@ -186,4 +186,8 @@ Below is 4 compression methods being used, along with a screenshot of the compre
 
 <h3> PowerShell ZIP </h3>
 
+```cmd
+Compress-Archive
+```
+
 <img width="1207" height="715" alt="image" src="https://github.com/user-attachments/assets/b8850830-730c-465d-af7b-def36893b95a" />
