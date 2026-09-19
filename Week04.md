@@ -13,20 +13,20 @@ Find the native Windows command to run the commands below, some are likely from 
 <h3> 1. Current user, groups, and privileges </h3>
 
 ``` cmd
-whoami /all" 
+whoami /all
 
 ```
 
 <h3> 2. Running processes </h3>
 
 ``` cmd
-tasklist /v"
+tasklist /v
 ```
 
 <h3> 3. Network connections and listening ports </h3>
 
 ``` cmd
-netstat -ano"
+netstat -ano
 ```
 
 <h3> 4. Running services </h3>
@@ -38,31 +38,31 @@ Get-Service | Format-Table -AutoSize | Out-File "$Out\04-services.txt"
 <h3> 5. Local user accounts </h3>
 
 ``` cmd
-net user"
+net user
 ```
 
 <h3> 6. Local groups </h3>
 
 ``` cmd
-net localgroup"
+net localgroup
 ```
 
 <h3> 7. Administrators group members </h3>
 
 ``` cmd
-net localgroup Administrators"
+net localgroup Administrators
 ```
 
 <h3> 8. Network configuration </h3>
 
 ``` cmd
-ipconfig /all"
+ipconfig /all
 ```
 
 <h3> 9. Firewall configuration </h3>
 
 ``` cmd
-netsh advfirewall show allprofiles"
+netsh advfirewall show allprofiles
 ```
 
 <h3> 10. ARP table </h3>
