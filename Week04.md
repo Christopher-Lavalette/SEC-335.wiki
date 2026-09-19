@@ -7,6 +7,7 @@ Find the native Windows command to run the commands below, some are likely from 
 
 </h3>
 <h2> Enumeration Command Outputs: </h2>
+
 *************************************************************************************************************************************************
 
 PowerShell Script:
