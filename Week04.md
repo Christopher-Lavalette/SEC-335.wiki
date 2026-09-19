@@ -82,7 +82,7 @@ net session
 ``` cmd
 systeminfo
 ```
-```markdown
+
 # Additional LOLBin Enumeration Commands
 
 ## 1. query user
@@ -163,4 +163,3 @@ An attacker can identify reachable networks, gateways, and network interfaces to
 
 MITRE ATT&CK:
 T1016 - System Network Configuration Discovery
-```
