@@ -113,6 +113,9 @@ systeminfo
 query user
 ``` 
 
+`user` portion specifies that Windows should display information about user sessions.
+
+
 Information gathered:
 Displays users currently logged onto the Windows system, including session names, session IDs, and session state.
 
@@ -130,6 +133,13 @@ Command:
 ``` cmd
 wmic process get name,processid
 ``` 
+
+`process` specifies that WMIC should query Windows processes.
+
+`get` specifies that information should be retrieved rather than modified.
+
+`name,processid` specifies the two properties to display: the process name and its process ID (PID).
+
 
 Information gathered:
 Lists running processes and their process IDs.
@@ -149,6 +159,9 @@ Command:
 net start
 ``` 
 
+`start` tells the `net` utility to display the Windows services that are currently running.
+
+
 Information gathered:
 Lists currently running Windows services.
 
@@ -167,6 +180,9 @@ Command:
 ipconfig /displaydns
 ``` 
 
+`/displaydns` tells `ipconfig` to display the contents of the Windows DNS resolver cache.
+
+
 Information gathered:
 Displays DNS information stored in the Windows DNS resolver cache.
 
@@ -184,6 +200,9 @@ Command:
 ``` cmd
 route print
 ``` 
+
+`print` tells the `route` utility to display the current IP routing table.
+
 
 Information gathered:
 Displays the Windows routing table.
