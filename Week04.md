@@ -82,3 +82,85 @@ net session
 ``` cmd
 systeminfo
 ```
+```markdown
+# Additional LOLBin Enumeration Commands
+
+## 1. query user
+
+Command:
+
+query user
+
+Information gathered:
+Displays users currently logged onto the Windows system, including session names, session IDs, and session state.
+
+Attacker value:
+An attacker can determine which users are currently active and potentially identify interesting or privileged sessions.
+
+MITRE ATT&CK:
+T1033 - System Owner/User Discovery
+
+
+## 2. wmic process get name,processid
+
+Command:
+
+wmic process get name,processid
+
+Information gathered:
+Lists running processes and their process IDs.
+
+Attacker value:
+An attacker can identify running applications, security software, and processes that may be useful for further activity.
+
+MITRE ATT&CK:
+T1047 - Windows Management Instrumentation
+
+
+## 3. net start
+
+Command:
+
+net start
+
+Information gathered:
+Lists currently running Windows services.
+
+Attacker value:
+An attacker can identify services, security software, databases, and other applications running on the host.
+
+MITRE ATT&CK:
+T1007 - System Service Discovery
+
+
+## 4. ipconfig /displaydns
+
+Command:
+
+ipconfig /displaydns
+
+Information gathered:
+Displays DNS information stored in the Windows DNS resolver cache.
+
+Attacker value:
+The cache can reveal domains recently accessed by the system and provide information about applications and network infrastructure.
+
+MITRE ATT&CK:
+T1016 - System Network Configuration Discovery
+
+
+## 5. route print
+
+Command:
+
+route print
+
+Information gathered:
+Displays the Windows routing table.
+
+Attacker value:
+An attacker can identify reachable networks, gateways, and network interfaces to better understand the host's network position.
+
+MITRE ATT&CK:
+T1016 - System Network Configuration Discovery
+```
