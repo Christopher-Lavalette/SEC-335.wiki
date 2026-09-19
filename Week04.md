@@ -212,3 +212,11 @@ In this instance
 -f: Specifies the filename of the target archive
 
 -a: NOT USED in this instance, but could be used replacing -z to make a typical ZIP file instead of GZIP.
+
+<h3> PowerShell 7ZIP </h3>
+
+```cmd
+powershell Compress-7Zip
+```
+
+<img width="1207" height="770" alt="image" src="https://github.com/user-attachments/assets/c2d80d56-b5c4-46b6-838c-34b13e21d2c5" />
