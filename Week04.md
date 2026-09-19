@@ -211,3 +211,4 @@ In this instance
 
 -f: Specifies the filename of the target archive
 
+-a: NOT USED in this instance, but could be used replacing -z to make a typical ZIP file instead of GZIP.
