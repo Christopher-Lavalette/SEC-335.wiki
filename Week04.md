@@ -227,5 +227,5 @@ powershell Compress-7Zip
 powershell 
 ```
 
-<img width="966" height="876" alt="image" src="https://github.com/user-attachments/assets/81cd7b0e-47d2-4d52-913e-d5d990be894d" />
+<img width="989" height="845" alt="image" src="https://github.com/user-attachments/assets/c50d3265-f235-4818-bb26-a555181fd364" />
 
