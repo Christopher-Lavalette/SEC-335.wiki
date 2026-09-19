@@ -201,7 +201,13 @@ powershell tar
 <img width="1076" height="745" alt="image" src="https://github.com/user-attachments/assets/c5e363c2-1444-4d61-a8c5-9c9ee265b842" />
 
 In this instance 
+
+
 -c: Creates a new archive file. 
+
+
 -z: Compresses the archive using Gzip.
+
+
 -f: Specifies the filename of the target archive
 
