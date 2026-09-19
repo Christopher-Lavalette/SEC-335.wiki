@@ -6,9 +6,9 @@
 Find the native Windows command to run the commands below, some are likely from the LOLBins assignment. Run each command as the champuser account. Redirect output to files in C:\temp\ (create this folder if it doesn’t exist.). Save all the commands to a script (.bat or Powershell, your choice).
 
 </h3>
-
 <h2> Enumeration Command Outputs: </h2>
 PowerShell Script:
+
 [enumeration.ps1](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/enumeration.ps1)
 
 <h3> 1. Current user, groups, and privileges </h3>
