@@ -302,12 +302,13 @@ powershell makecab
 
 ************************************************************************************************************************************************* 
 
-<div align="justify">
-  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab">enumeration.cab</a> 
-  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/config.ddf">config.ddf</a> 
-  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.inf">setup.inf</a> 
+<p align="center">
+  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab">enumeration.cab</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/config.ddf">config.ddf</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.inf">setup.inf</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/setup.rpt">setup.rpt</a>
-</div>
+</p>
+
 
 ************************************************************************************************************************************************* 
 
