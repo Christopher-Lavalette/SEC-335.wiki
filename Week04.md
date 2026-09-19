@@ -9,38 +9,38 @@ Find the native Windows command to run the commands below, some are likely from 
 
 <h2> Enumeration Command Outputs: </h2>
 
-# 1. Current user, groups, and privileges
+<h3> 1. Current user, groups, and privileges </h3>
 whoami /all > "$Out\01-whoami.txt"
 
-# 2. Running processes
+<h3> 2. Running processes </h3>
 tasklist /v > "$Out\02-tasklist.txt"
 
-# 3. Network connections and listening ports
+<h3> 3. Network connections and listening ports </h3>
 netstat -ano > "$Out\03-netstat.txt"
 
-# 4. Running services
+<h3> 4. Running services </h3>
 Get-Service | Format-Table -AutoSize | Out-File "$Out\04-services.txt"
 
-# 5. Local user accounts
+<h3> 5. Local user accounts </h3>
 net user > "$Out\05-users.txt"
 
-# 6. Local groups
+<h3> 6. Local groups </h3>
 net localgroup > "$Out\06-groups.txt"
 
-# 7. Administrators group members
+<h3> 7. Administrators group members </h3>
 net localgroup Administrators > "$Out\07-admins.txt"
 
-# 8. Network configuration
+<h3> 8. Network configuration </h3>
 ipconfig /all > "$Out\08-ipconfig.txt"
 
-# 9. Firewall configuration
+<h3> 9. Firewall configuration </h3>
 netsh advfirewall show allprofiles > "$Out\09-firewall.txt"
 
-# 10. ARP table
+<h3> 10. ARP table </h3>
 arp -a > "$Out\10-arp.txt"
 
-# 11. SMB sessions
+<h3> 11. SMB sessions </h3>
 net session > "$Out\11-smb-sessions.txt" 2>&1
 
-# 12. System information
+<h3> 12. System information </h3>
 systeminfo > "$Out\12-systeminfo.txt"
