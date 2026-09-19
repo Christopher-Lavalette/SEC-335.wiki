@@ -302,7 +302,7 @@ powershell makecab
 
 
 
-<p align="center"> [enumeration.cab](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab) </p>
+[enumeration.cab](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/enumeration.cab)
 
 [config.ddf](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/config.ddf) 
 
