@@ -16,6 +16,7 @@ Find the native Windows command to run the commands below, some are likely from 
 whoami /all
 
 ```
+[01-whoami.txt](https://github.com/Christopher-Lavalette/SEC-335/blob/main/SEC-335_Week-4/sec-335_task_1_enumeration_lavalette/01-whoami.txt)
 
 <h3> 2. Running processes </h3>
 
