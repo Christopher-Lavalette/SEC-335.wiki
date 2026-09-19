@@ -5,8 +5,6 @@
 
 Find the native Windows command to run the commands below, some are likely from the LOLBins assignment. Run each command as the champuser account. Redirect output to files in C:\temp\ (create this folder if it doesn’t exist.). Save all the commands to a script (.bat or Powershell, your choice).
 
-
-
-
-
 </h3>
+
+<h2> Enumeration Command Outputs: </h2>
