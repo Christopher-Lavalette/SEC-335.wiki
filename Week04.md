@@ -12,6 +12,7 @@ Find the native Windows command to run the commands below, some are likely from 
 <h3> 1. Current user, groups, and privileges </h3>
 ```cmd
 whoami /all > "$Out\01-whoami.txt" 
+
 ```
 
 <h3> 2. Running processes </h3>
