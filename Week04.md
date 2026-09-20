@@ -346,7 +346,7 @@ powershell makecab
 Screenshot of the Kali VM listening for a connection with the Windows VM.
 <img width="1056" height="335" alt="image" src="https://github.com/user-attachments/assets/1267cc75-3772-4310-ba70-2e3f3ba24fb0" />
 
-Command
+Command used on the Kali VM to create: "windows-payload.exe", which then needed to be downloaded on the Windows VM and opened.
 
 ```
 bash
