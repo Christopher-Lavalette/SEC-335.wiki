@@ -343,5 +343,8 @@ powershell makecab
 
 <h1> Task 2:  Exfiltration via C2 Channel </h1>
 
-Screenshot of the Kali VM listening for a connection.
+Screenshot of the Kali VM listening for a connection with the Windows VM.
 <img width="1056" height="335" alt="image" src="https://github.com/user-attachments/assets/1267cc75-3772-4310-ba70-2e3f3ba24fb0" />
+
+Screenshot of the Kali VM successfully establishing a connection with the Windows VM.
+<img width="1061" height="288" alt="image" src="https://github.com/user-attachments/assets/ba9f2173-362b-42d3-8164-21693ce8b30c" />
