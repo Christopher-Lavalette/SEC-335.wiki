@@ -418,7 +418,7 @@ The easiest compression tool to use, for me, was the basic zip tool using the co
 *************************************************************************************************************************************************
 
 
-<p align="center"> <a href="https://www.youtube.com/watch?v=YF-X5qJxtWI"> <img src="https://img.youtube.com/vi/YF-X5qJxtWI/maxresdefault.jpg" alt="Watch SEC 355 Staging and Exfiltration Task 4 Lavalette" width="800" /> </a> </p> <p align="center"> <strong>▶️ Watch the Demo</strong> </p>
+<p align="center"> <a href="https://www.youtube.com/watch?v=YF-X5qJxtWI"> <img src="https://img.youtube.com/vi/YF-X5qJxtWI/maxresdefault.jpg" alt="Watch SEC 355 Staging and Exfiltration Task 4 Lavalette" width="800" /> </a> </p> <p align="center"> <strong> (You may need to manually change the video resolution) </strong> </p>
 
 
 
