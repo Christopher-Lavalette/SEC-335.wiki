@@ -4,4 +4,22 @@
 <h3> Objective: Create a malicious macro in Microsoft Word that downloads and executes a payload, demonstrating the technique threat actors use in phishing campaigns.
 </h3>
 
-<h2> Enumeration Command Outputs: </h2>
+<h1> Task 1: Videos </h1>
+
+All of the Requirements for Task 4 have been bundled into the one video listed below.
+
+*************************************************************************************************************************************************
+
+
+<p align="center"> <a href="https://www.youtube.com/watch?v=YF-X5qJxtWI"> <img src="https://img.youtube.com/vi/YF-X5qJxtWI/maxresdefault.jpg" alt="Watch SEC 355 Staging and Exfiltration Task 4 Lavalette" width="800" /> </a> </p> <p align="center"> <strong> (You may need to manually change the video resolution) </strong> </p>
+
+
+
+<div align="center">
+
+[Link to Video](https://www.youtube.com/watch?v=YF-X5qJxtWI)
+
+</div>
+
+
+*************************************************************************************************************************************************
