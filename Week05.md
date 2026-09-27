@@ -121,7 +121,7 @@ An attacker could distribute a compromised application through a compromised sof
 
 ### Question: What is the risk of using unsigned or unverified software from third-party sources?
 
-Unsigned or unverified software makes it more difficult for users and organizations to establish who produced the software and whether it has been modified. A legitimate digital signature and trusted distribution source provide additional integrity and authenticity information. Organizations can reduce this risk by using trusted software repositories, verifying digital signatures, maintaining application allowlists, and monitoring software installations.
+Unsigned or unverified software makes it more difficult for users and organizations to establish who produced the software and whether it has been modified. A legitimate digital signature and trusted distribution source provide additional integrity and authenticity information. Organizations can reduce this risk by using trusted software repositories, verifying digital signatures, maintaining application allow lists, and monitoring software installations. This becomes exceptionally hard to do however, when low level users can download their own software, often bypassing these checks. 
 
 
 
