@@ -94,9 +94,7 @@ Organizations can disable VBA macros by default, especially for documents receiv
 
 ### How does this technique achieve persistence and evasion?
 
-A backdoored executable combines the functionality of a legitimate program with an additional payload. When the user launches the modified application, the legitimate application can continue to operate while the embedded payload establishes a connection to the attacker's system. This can make the malicious activity less obvious because the user sees a program they expect to run. In this lab, the modified executable demonstrates how software that appears legitimate can also execute unauthorized code.
-
-Strictly speaking, **backdooring the executable itself is not automatically persistence** in the MITRE sense. Persistence would depend on how the modified program is delivered or arranged to execute repeatedly. The technique demonstrated here is more directly associated with **Masquerading** and **Supply Chain Compromise**.
+A backdoored executable combines the functionality of a legitimate program with an additional payload. When the user launches the modified application, the legitimate application can continue to operate while the embedded payload establishes a connection to the attacker's system. This can make malicious activity less obvious because the user sees a program they expect to run. In this lab, the modified executable demonstrates how software that appears legitimate can also execute unauthorized code.
 
 ### MITRE ATT&CK IDs
 
@@ -113,8 +111,9 @@ For this particular lab, with how the payload was embedded and downloaded, the m
 
 ### Question: Why is it difficult for antivirus software to detect backdoored executables?
 
-Backdoored executables can be difficult to detect when the malicious modification is designed to preserve the original program's functionality and does not match a known malware signature. Modern endpoint security can nevertheless detect many such files using behavioral analysis, reputation systems, code-signing validation, static analysis, and other techniques. Detection therefore depends on the specific modification and the security controls in place.
+Backdoored executables can be difficult to detect when the malicious modification is designed to preserve the original program's functionality and does not match a known malware signature. This is especially concerning when an executable like PuTTY because it is often used by Admins to control important systems remotely. An attacker could very easily use this method to therefore capture passwords and escalate rapidly, as linked below. Modern endpoint security can nevertheless detect many such files using behavioral analysis, reputation systems, code-signing validation, static analysis, and other techniques. Detection therefore depends on the specific modification and the security controls in place.
 
+[Real World Example I found where this happened](https://www.bleepingcomputer.com/news/security/ransomware-gang-targets-windows-admins-via-putty-winscp-malvertising/)
 
 ### Question: How could an attacker distribute a backdoored executable at scale?
 
