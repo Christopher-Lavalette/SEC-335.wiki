@@ -92,3 +92,37 @@ Organizations can disable VBA macros by default, especially for documents receiv
 
 *************************************************************************************************************************************************
 
+### How does this technique achieve persistence and evasion?
+
+A backdoored executable combines the functionality of a legitimate program with an additional payload. When the user launches the modified application, the legitimate application can continue to operate while the embedded payload establishes a connection to the attacker's system. This can make the malicious activity less obvious because the user sees a program they expect to run. In this lab, the modified executable demonstrates how software that appears legitimate can also execute unauthorized code.
+
+Strictly speaking, **backdooring the executable itself is not automatically persistence** in the MITRE sense. Persistence would depend on how the modified program is delivered or arranged to execute repeatedly. The technique demonstrated here is more directly associated with **Masquerading** and **Supply Chain Compromise**.
+
+### MITRE ATT&CK IDs
+
+```text
+T1195.002 — Supply Chain Compromise: Compromise Software Supply Chain
+T1036 — Masquerading
+T1055 — Process Injection
+```
+
+For this particular lab, with how the payload was embedded and downloaded, the most directly relevant concepts are **T1195.002** when discussing a compromised software distribution and **T1036** when the modified executable is presented as legitimate software.
+
+
+<h1> Task 2: Questions to Answer </h1>
+
+### Question: Why is it difficult for antivirus software to detect backdoored executables?
+
+Backdoored executables can be difficult to detect when the malicious modification is designed to preserve the original program's functionality and does not match a known malware signature. Modern endpoint security can nevertheless detect many such files using behavioral analysis, reputation systems, code-signing validation, static analysis, and other techniques. Detection therefore depends on the specific modification and the security controls in place.
+
+
+### Question: How could an attacker distribute a backdoored executable at scale?
+
+An attacker could distribute a compromised application through a compromised software distribution channel, malicious third-party download site, compromised update mechanism, phishing campaign, or another location where users expect to obtain legitimate software. A genuine-looking application can increase the likelihood that users will execute it.
+
+### Question: What is the risk of using unsigned or unverified software from third-party sources?
+
+Unsigned or unverified software makes it more difficult for users and organizations to establish who produced the software and whether it has been modified. A legitimate digital signature and trusted distribution source provide additional integrity and authenticity information. Organizations can reduce this risk by using trusted software repositories, verifying digital signatures, maintaining application allowlists, and monitoring software installations.
+
+
+
