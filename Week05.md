@@ -73,7 +73,7 @@ Organizations can disable VBA macros by default, especially for documents receiv
 
 
 <h1> Task 2:  Backdoor an Executable (PuTTY) </h1>
-<h3> Add a backdoor to a legitimate Windows program that you’d use on a day-to-day basis , demonstrating how supply chain attacks and trojanized software can be used to maintain covert access.
+<h3> Objective: Add a backdoor to a legitimate Windows program that you’d use on a day-to-day basis , demonstrating how supply chain attacks and trojanized software can be used to maintain covert access.
 </h3>
 
 <h1> Task 1: Video </h1>
