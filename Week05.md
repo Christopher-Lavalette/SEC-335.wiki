@@ -43,7 +43,7 @@ Word document opened
         V
 AutoOpen macro executes
         V
-Downloads payload over HTTP
+Downloads (windows-payload.exe) RAT over HTTP
         V
 Saves payload as launcher.exe
         V
