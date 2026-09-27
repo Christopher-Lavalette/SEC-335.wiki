@@ -17,7 +17,9 @@ All of the Requirements for Task 4 have been bundled into the one video listed b
 
 <div align="center">
 
-[Link to Video](https://www.youtube.com/watch?v=YF-X5qJxtWI)
+[Link to FULL Video](https://www.youtube.com/watch?v=YF-X5qJxtWI)
+
+[(1) a video showing the VBA editor with your macro code being pasted](https://youtu.be/juWvIXcZPDU)
 
 </div>
 
