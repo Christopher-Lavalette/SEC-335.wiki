@@ -19,7 +19,13 @@ All of the Requirements for Task 4 have been bundled into the one video listed b
 
 [Link to FULL Video](https://www.youtube.com/watch?v=YF-X5qJxtWI)
 
+Tech Journal Submission
+
+Submit the following: 
+
 [(1) a video showing the VBA editor with your macro code being pasted](https://youtu.be/juWvIXcZPDU)
+
+[(2) a video of the macro executing and the download occurring](https://www.youtube.com/watch?v=T5q1K3aFFFU)
 
 [(3) a video of the Meterpreter session being established in Metasploit](https://www.youtube.com/watch?v=iHGIKGb7NZQ)
 
