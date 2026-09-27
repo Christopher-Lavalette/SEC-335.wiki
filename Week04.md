@@ -415,9 +415,7 @@ All of the Requirements for Task 3 have been bundled into the one video listed b
 The easiest compression tool to use, for me, was the basic zip tool using the compress-archive command. The command was already preinstalled with Windows and is the most commonly used format, meaning it is very modular and accepted on practically any platform due to its position as the standard format. 
 
 
-<h1> Task 4: Video </h1>
-
-All of the Requirements for Task 4 have been bundled into the one video listed below.
+<h1> Task 1: Videos </h1>
 
 *************************************************************************************************************************************************
 
