@@ -69,7 +69,7 @@ The attack uses VBA to execute commands and perform the download and execution.
 
 ## What defensive measures can organizations implement to block macro-based attacks?
 
-Organizations can disable VBA macros by default, especially for documents received from the Internet or email. Microsoft Office policies can also require macros to be digitally signed or explicitly approved before they can execute. Email security systems can scan or block suspicious macro-enabled attachments, while endpoint security software can detect Office applications making unusual network connections or launching executables. Application allow listing can further restrict which programs are permitted to execute. Windows Security as well as Windows Defender Firewall both blocked the file from being downloaded when I ran the macro, so better pre-configured network-wide policies. 
+Organizations can disable VBA macros by default, especially for documents received from the Internet or email. Microsoft Office policies can also require macros to be digitally signed or explicitly approved before they can execute. Email security systems can scan or block suspicious macro-enabled attachments, while endpoint security software can detect Office applications making unusual network connections or launching executables. Application allow listing can further restrict which programs are permitted to execute.
 
 
 <h1> Task 2:  Backdoor an Executable (PuTTY) </h1>
