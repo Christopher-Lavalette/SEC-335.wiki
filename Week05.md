@@ -21,6 +21,8 @@ All of the Requirements for Task 4 have been bundled into the one video listed b
 
 [(1) a video showing the VBA editor with your macro code being pasted](https://youtu.be/juWvIXcZPDU)
 
+[(3) a video of the Meterpreter session being established in Metasploit](https://www.youtube.com/watch?v=iHGIKGb7NZQ)
+
 </div>
 
 
