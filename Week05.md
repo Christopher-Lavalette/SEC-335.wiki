@@ -40,17 +40,17 @@ The process can be summarized as:
 
 ```text
 Word document opened
-        
+        V
 AutoOpen macro executes
-        
+        V
 Downloads payload over HTTP
-        
+        V
 Saves payload as launcher.exe
-        
+        V
 Executes launcher.exe
-        
+        V
 Payload connects to Metasploit
-        
+        V
 Meterpreter session established
 ```
 
