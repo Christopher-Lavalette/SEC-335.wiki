@@ -132,7 +132,7 @@ Unsigned or unverified software makes it more difficult for users and organizati
 *************************************************************************************************************************************************
 
 
-<p align="center"> <a href="https://www.youtube.com/watch?v=6b4y0jSd5r8"> <img src="https://img.youtube.com/vi/v=6b4y0jSd5r8/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #2 </strong> </p>
+<p align="center"> <a href="https://www.youtube.com/watch?v=6b4y0jSd5r8"> <img src="https://img.youtube.com/vi/6b4y0jSd5r8/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #3 </strong> </p>
 
 <div align="center">
 
