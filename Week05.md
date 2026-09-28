@@ -400,7 +400,7 @@ Security teams can also monitor for suspicious access to administrative shares s
 
 <p align="center">
   <a href="https://youtube.com">
-    <img src="https://youtube.com" alt="Watch SEC-335 Task 4 RDP as Initial Access" width="800" />
+    <img src="https://vi/Pb1Lvf10Afk/hqdefault.jpg" alt="Watch SEC-335 Task 4 RDP as Initial Access" width="800" />
   </a>
 </p>
 <p align="center">
