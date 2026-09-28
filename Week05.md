@@ -397,7 +397,7 @@ Security teams can also monitor for suspicious access to administrative shares s
 
 *************************************************************************************************************************************************
 
-<p align="center"> <a href="https://youtu.be/Pb1Lvf10Afk"> <img src="https://img.youtube.com/vi/Pb1Lvf10Afk/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #1 each required aspect for the video is broken off into separate videos as asked below: </strong> </p>
+<p align="center"> <a href="https://youtu.be/Pb1Lvf10Afk"> <img src="https://img.youtube.com/vi/Pb1Lvf10Afk/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> Task 4 Video </strong> </p>
 
 
 
@@ -410,3 +410,31 @@ Security teams can also monitor for suspicious access to administrative shares s
 
 
 *************************************************************************************************************************************************
+
+RDP provides graphical remote access to a Windows computer. Unlike a Meterpreter session, which primarily provides command-line and post-exploitation capabilities, RDP provides an interactive Windows desktop. This allows a user to interact with applications, files, settings, and other graphical components of the system.
+
+RDP can be useful for remote administration, but it can also be abused by attackers who obtain valid credentials. An attacker with valid credentials and access to RDP could remotely access the Windows desktop and interact with the system.
+
+## MITRE ATT&CK
+
+**T1021.001 - Remote Services: Remote Desktop Protocol**
+
+<h1> Task 4: Questions to Answer </h1>
+
+### 1. How does RDP differ from Meterpreter?
+
+RDP provides a graphical Windows desktop that allows direct interaction with the operating system. Meterpreter is a post-exploitation command-and-control environment that provides commands and capabilities for interacting with a compromised system.
+
+### 2. Why would an attacker prefer RDP when a graphical environment is needed?
+
+RDP provides direct access to the Windows graphical interface. This allows an attacker to interact with programs and system settings that may be difficult or impossible to use through a command-line session.
+
+### 3. What network activity could indicate suspicious RDP use?
+
+Network connections to TCP port `3389`, especially connections from unusual or unauthorized systems, can indicate RDP activity. Security teams can also monitor successful and failed RDP authentication attempts and unusual login times.
+
+### 4. How can organizations reduce the attack surface of RDP?
+
+Organizations can disable RDP when it is not required, restrict which users are allowed to connect, use network firewalls to limit access, require Network Level Authentication, use VPNs or other controlled access methods, and monitor RDP authentication and connection activity.
+
+
