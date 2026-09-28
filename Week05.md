@@ -412,7 +412,8 @@ Security teams can also monitor for suspicious access to administrative shares s
 
 RDP provides graphical remote access to a Windows computer. Unlike a Meterpreter session, which primarily provides command-line and post-exploitation capabilities, RDP provides an interactive Windows desktop. This allows a user to interact with applications, files, settings, and other graphical components of the system.
 
-RDP can be useful for remote administration, but it can also be abused by attackers who obtain valid credentials. An attacker with valid credentials and access to RDP could remotely access the Windows desktop and interact with the system.
+A threat actor could use RDP for initial access if they obtain valid credentials for an account that is permitted to use Remote Desktop. After authenticating, the attacker can access the Windows graphical desktop and interact with the system similarly to a legitimate user. RDP can also be used for lateral movement. After compromising one computer, a threat actor could use stolen credentials to connect to another Windows system that has RDP enabled. This can allow the attacker to move between systems within a network and access additional resources using the graphical desktop.
+
 
 ## MITRE ATT&CK
 
