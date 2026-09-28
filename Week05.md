@@ -397,16 +397,16 @@ Security teams can also monitor for suspicious access to administrative shares s
 
 *************************************************************************************************************************************************
 
+<p align="center"> <a href="https://youtu.be/Pb1Lvf10Afk"> <img src="https://img.youtube.com/vi/Pb1Lvf10Afk/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #1 each required aspect for the video is broken off into separate videos as asked below: </strong> </p>
 
-<p align="center">
-  <a href="https://youtube.com">
-    <img src="https://vi/Pb1Lvf10Afk/hqdefault.jpg" alt="Watch SEC-335 Task 4 RDP as Initial Access" width="800" />
-  </a>
-</p>
-<p align="center">
-  <strong>This is the full video for Task #4</strong>
-</p>
-<p align="center">
-  <a href="https://youtube.com">Link to Video</a>
-</p>
+
+
+<div align="center">
+
+[Link to FULL Video](https://youtu.be/Pb1Lvf10Afk)
+
+</div>
+
+
+
 *************************************************************************************************************************************************
