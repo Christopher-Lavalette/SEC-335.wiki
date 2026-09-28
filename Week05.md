@@ -145,6 +145,9 @@ The `screenshare` command did not work because the Meterpreter session was creat
 
 If it had worked successfully, `screenshare` would have opened a viewer showing the current Windows desktop of the compromised machine, allowing the user to visually see the activity occurring on the Windows system.
 
+<img width="1583" height="774" alt="image" src="https://github.com/user-attachments/assets/b0b4e940-d44f-43ea-b8a7-a428d8b8befa" />
+
+
 
 *************************************************************************************************************************************************
 ## PSExec Exploit
