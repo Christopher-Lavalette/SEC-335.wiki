@@ -389,4 +389,21 @@ Organizations can reduce the risk of PsExec and SMB-based lateral movement by re
 Security teams can also monitor for suspicious access to administrative shares such as `ADMIN$` and `C$`, unusual remote service creation, and unexpected process execution following SMB connections. These events can be correlated to identify potential lateral movement.
 
 
+<h1> Task 3: Credential-Based Lateral Movement with PSExec  </h1>
+<h3> Objective: Use stolen credentials with Metasploit's PSExec module to gain remote access to the target system and enumerate it using Meterpreter.
+</h3>
 
+<h1> Task 3: Video </h1>
+
+*************************************************************************************************************************************************
+
+
+<p align="center"> <a href="https://www.youtube.com/watch?v=Pb1Lvf10Afk"> <img src="https://img.youtube.com/vi/Pb1Lvf10Afk/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #3 </strong> </p>
+
+<div align="center">
+
+[Link to Video](https://www.youtube.com/watch?v=Pb1Lvf10Afk)
+
+</div>
+
+*************************************************************************************************************************************************
