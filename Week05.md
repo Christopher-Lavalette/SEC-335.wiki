@@ -143,10 +143,10 @@ Unsigned or unverified software makes it more difficult for users and organizati
 
 The `screenshare` command did not work because the Meterpreter session was created through PSExec using `TARGET 2`, which caused the payload to run as a Windows service instead of within the user's interactive desktop session. Because there was no interactive desktop attached to the session, Metasploit could not access a screen to capture.
 
-If it had worked successfully, `screenshare` would have opened a viewer showing the current Windows desktop of the compromised machine, allowing the user to visually see the activity occurring on the Windows system.
 
 <img width="1583" height="774" alt="image" src="https://github.com/user-attachments/assets/b0b4e940-d44f-43ea-b8a7-a428d8b8befa" />
 
+If it had worked successfully, `screenshare` would have opened a viewer showing the current Windows desktop of the compromised machine, allowing the user to visually see the activity occurring on the Windows system.
 
 
 *************************************************************************************************************************************************
