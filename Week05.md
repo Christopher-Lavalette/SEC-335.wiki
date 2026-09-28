@@ -162,14 +162,6 @@ run
 
 The PSExec module uses SMB to communicate with the Windows target and remotely execute a payload using Windows administrative functionality. In this lab, the target was `10.0.17.51` and the Kali attack machine was `10.0.17.34`. The `champuser` credentials were used to authenticate to the target, while the Meterpreter payload used a reverse HTTPS connection back to Kali on port `8443`.
 
-This is important from an attacker's perspective because valid administrative credentials can provide a way to move from one compromised system to another without requiring a software vulnerability on the destination. Once authenticated, an attacker can use Windows administrative functionality to transfer and execute a payload remotely. This can provide access to another computer while appearing similar to legitimate remote administration activity.
-
-
-
-
-
-
-
 
 ## 1. IP Configuration
 
@@ -352,7 +344,7 @@ Account discovery can be particularly useful after gaining access because it hel
 **T1087.001 - Account Discovery: Local Account**
 
 
-# Questions
+<h1> Task 3: Questions to Answer </h1>
 
 ## 1. How does the reverse HTTPS payload provide an advantage over reverse TCP?
 
@@ -389,5 +381,4 @@ Organizations can reduce the risk of PsExec and SMB-based lateral movement by re
 Security teams can also monitor for suspicious access to administrative shares such as `ADMIN$` and `C$`, unusual remote service creation, and unexpected process execution following SMB connections. These events can be correlated to identify potential lateral movement.
 
 
-```
 
