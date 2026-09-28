@@ -399,7 +399,7 @@ Security teams can also monitor for suspicious access to administrative shares s
 
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=Pb1Lvf10Afk">
+  <a href="https://youtube.com">
     <img src="https://youtube.com" alt="Watch SEC-335 Task 4 RDP as Initial Access" width="800" />
   </a>
 </p>
@@ -407,7 +407,6 @@ Security teams can also monitor for suspicious access to administrative shares s
   <strong>This is the full video for Task #4</strong>
 </p>
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=Pb1Lvf10Afk">Link to Video</a>
+  <a href="https://youtube.com">Link to Video</a>
 </p>
-
 *************************************************************************************************************************************************
