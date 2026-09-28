@@ -398,7 +398,7 @@ Security teams can also monitor for suspicious access to administrative shares s
 *************************************************************************************************************************************************
 
 
-<p align="center"> <a href="https://www.youtube.com/watch?v=Pb1Lvf10Afk"> <img src="https://img.youtube.com/vi/Pb1Lvf10Afk/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #3 </strong> </p>
+<p align="center"> <a href="https://www.youtube.com/watch?v=Pb1Lvf10Afk"> <img src="https://img.youtube.com/vi/v=Pb1Lvf10Afk/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #4 </strong> </p>
 
 <div align="center">
 
