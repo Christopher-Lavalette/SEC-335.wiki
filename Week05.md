@@ -76,7 +76,7 @@ Organizations can disable VBA macros by default, especially for documents receiv
 <h3> Objective: Add a backdoor to a legitimate Windows program that you’d use on a day-to-day basis , demonstrating how supply chain attacks and trojanized software can be used to maintain covert access.
 </h3>
 
-<h1> Task 1: Video </h1>
+<h1> Task 2: Video </h1>
 
 *************************************************************************************************************************************************
 
@@ -123,5 +123,22 @@ An attacker could distribute a compromised application through a compromised sof
 
 Unsigned or unverified software makes it more difficult for users and organizations to establish who produced the software and whether it has been modified. A legitimate digital signature and trusted distribution source provide additional integrity and authenticity information. Organizations can reduce this risk by using trusted software repositories, verifying digital signatures, maintaining application allow lists, and monitoring software installations. This becomes exceptionally hard to do however, when low level users can download their own software, often bypassing these checks. 
 
+<h1> Task 3: Credential-Based Lateral Movement with PSExec  </h1>
+<h3> Objective: Use stolen credentials with Metasploit's PSExec module to gain remote access to the target system and enumerate it using Meterpreter.
+</h3>
+
+<h1> Task 3: Video </h1>
+
+*************************************************************************************************************************************************
 
 
+<p align="center"> <a href="https://www.youtube.com/watch?v=6b4y0jSd5r8"> <img src="https://img.youtube.com/vi/v=6b4y0jSd5r8/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #2 </strong> </p>
+
+<div align="center">
+
+[Link to Video](https://www.youtube.com/watch?v=6b4y0jSd5r8)
+
+</div>
+
+
+*************************************************************************************************************************************************
