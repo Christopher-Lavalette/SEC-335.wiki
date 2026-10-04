@@ -129,10 +129,33 @@ End Sub
 <h1> Phase 2: Documentation </h1>
 <img width="1562" height="984" alt="image" src="https://github.com/user-attachments/assets/afdb08e0-703d-4519-9928-97df5c73abd0" />
 
-<h2> 1. sysinfo </h2>
-<img width="1023" height="492" alt="image" src="https://github.com/user-attachments/assets/4cba4886-9e44-4aad-b7ab-d6e6ca06ce3d" />
+<h2> 1. Network Shares </h2>
+<img width="992" height="489" alt="image" src="https://github.com/user-attachments/assets/a8862834-57e4-4297-b608-4bfa5acc2505" />
+```shell
+run post/windows/gather/enum_shares
+```
 
-<h2> 2. ipconfig </h2>
-<img width="824" height="635" alt="image" src="https://github.com/user-attachments/assets/6bff8d19-fe57-488f-887d-60cde59563b0" />
+<h2> 2. Installed Patches </h2>
+<img width="1170" height="426" alt="image" src="https://github.com/user-attachments/assets/712172e9-5872-4fcd-a3e6-7f652e73b000" />
+```shell
+run post/windows/gather/enum_patches
+```
 
-<h2> 3. ps </h2>
+<h2> 3. Windows Services </h2>
+<img width="1598" height="873" alt="image" src="https://github.com/user-attachments/assets/7735bd30-a8d4-4e41-858e-7a625d8dd3e3" />
+```shell
+run post/windows/gather/enum_services
+```
+
+<h2> 4. Logged-On Users </h2>
+<img width="1220" height="806" alt="image" src="https://github.com/user-attachments/assets/92ae15b8-259d-402e-bfae-4edacb54249a" />
+```shell
+run post/windows/gather/enum_logged_on_users
+```
+
+<h2> 5. Installed Applications </h2>
+<img width="1284" height="944" alt="image" src="https://github.com/user-attachments/assets/388a24e8-e5b6-45c5-a208-d6f438e97f5c" />
+
+```shell
+run post/windows/gather/enum_applications
+```
