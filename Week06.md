@@ -55,6 +55,7 @@ python3 -m http.server 8000
 <img width="1324" height="945" alt="image" src="https://github.com/user-attachments/assets/51b2f802-8ce9-4a32-9944-b34421767fe0" />
 
 ```
+
 Sub AutoOpen()
     Dim objShell As Object
     Dim objHTTP As Object
