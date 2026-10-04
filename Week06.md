@@ -116,10 +116,7 @@ End Sub
 
 ```
 
-<img width="1157" height="733" alt="image" src="https://github.com/user-attachments/assets/7c854a32-ceef-442e-a882-e9a5c4109804" />
-
-<img width="802" height="724" alt="image" src="https://github.com/user-attachments/assets/75d9ba66-f625-4e2f-8101-604eb9907a1f" />
-
+<img width="725" height="698" alt="image" src="https://github.com/user-attachments/assets/01d14df4-31b5-40e4-bda8-7e3ff63dc50f" />
 
 <img width="920" height="572" alt="image" src="https://github.com/user-attachments/assets/59d036de-d6ee-490c-b395-89beb429d8c3" />
 
