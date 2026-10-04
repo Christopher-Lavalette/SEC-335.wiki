@@ -131,13 +131,11 @@ End Sub
 
 | Meterpreter Module         | Command                                        | Information Retrieved                                |
 | -------------------------- | ---------------------------------------------- | ---------------------------------------------------- |
-| Application Enumeration    | `run post/windows/gather/enum_applications`    | Installed applications and versions                  |
-| Logged-On User Enumeration | `run post/windows/gather/enum_logged_on_users` | Current and recently logged-on users                 |
-| Service Enumeration        | `run post/windows/gather/enum_services`        | Windows services and their configurations            |
-| Patch Enumeration          | `run post/windows/gather/enum_patches`         | Installed Windows patches and updates                |
 | Share Enumeration          | `run post/windows/gather/enum_shares`          | Windows network shares                               |
-| Computer Enumeration       | `run post/windows/gather/enum_computers`       | Information about other computers in the environment |
-
+| Patch Enumeration          | `run post/windows/gather/enum_patches`         | Installed Windows patches and updates                |
+| Service Enumeration        | `run post/windows/gather/enum_services`        | Windows services and their configurations            |
+| Logged-On User Enumeration | `run post/windows/gather/enum_logged_on_users` | Current and recently logged-on users                 |
+| Application Enumeration    | `run post/windows/gather/enum_applications`    | Installed applications and versions                  |
 
 <h2> 1. Network Shares </h2>
 <img width="992" height="489" alt="image" src="https://github.com/user-attachments/assets/a8862834-57e4-4297-b608-4bfa5acc2505" />
@@ -173,3 +171,6 @@ run post/windows/gather/enum_logged_on_users
 ```shell
 run post/windows/gather/enum_applications
 ```
+
+<h3> Running Enumeration.ps1 </h3>
+<img width="1063" height="677" alt="image" src="https://github.com/user-attachments/assets/90cb0388-91b9-4d5c-a3a1-17c72cec62f1" />
