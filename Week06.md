@@ -122,3 +122,13 @@ End Sub
 
 <img width="1603" height="447" alt="image" src="https://github.com/user-attachments/assets/5c6371dd-bbdd-4539-9367-686a38803922" />
 
+<h1> Phase 2: Host Enumeration and Data Staging </h1>
+<h3> Objective: Perform comprehensive reconnaissance on the Windows 10 host using a mix of Meterpreter modules and custom scripting.
+</h3>
+
+<h1> Phase 2: Documentation </h1>
+<img width="1562" height="984" alt="image" src="https://github.com/user-attachments/assets/afdb08e0-703d-4519-9928-97df5c73abd0" />
+
+<h2> sysinfo </h2>
+<img width="1023" height="492" alt="image" src="https://github.com/user-attachments/assets/4cba4886-9e44-4aad-b7ab-d6e6ca06ce3d" />
+
