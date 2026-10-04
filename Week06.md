@@ -129,6 +129,10 @@ End Sub
 <h1> Phase 2: Documentation </h1>
 <img width="1562" height="984" alt="image" src="https://github.com/user-attachments/assets/afdb08e0-703d-4519-9928-97df5c73abd0" />
 
-<h2> sysinfo </h2>
+<h2> 1. sysinfo </h2>
 <img width="1023" height="492" alt="image" src="https://github.com/user-attachments/assets/4cba4886-9e44-4aad-b7ab-d6e6ca06ce3d" />
 
+<h2> 2. ipconfig </h2>
+<img width="824" height="635" alt="image" src="https://github.com/user-attachments/assets/6bff8d19-fe57-488f-887d-60cde59563b0" />
+
+<h2> 3. ps </h2>
