@@ -129,6 +129,16 @@ End Sub
 <h1> Phase 2: Documentation </h1>
 <img width="1562" height="984" alt="image" src="https://github.com/user-attachments/assets/afdb08e0-703d-4519-9928-97df5c73abd0" />
 
+| Meterpreter Module         | Command                                        | Information Retrieved                                |
+| -------------------------- | ---------------------------------------------- | ---------------------------------------------------- |
+| Application Enumeration    | `run post/windows/gather/enum_applications`    | Installed applications and versions                  |
+| Logged-On User Enumeration | `run post/windows/gather/enum_logged_on_users` | Current and recently logged-on users                 |
+| Service Enumeration        | `run post/windows/gather/enum_services`        | Windows services and their configurations            |
+| Patch Enumeration          | `run post/windows/gather/enum_patches`         | Installed Windows patches and updates                |
+| Share Enumeration          | `run post/windows/gather/enum_shares`          | Windows network shares                               |
+| Computer Enumeration       | `run post/windows/gather/enum_computers`       | Information about other computers in the environment |
+
+
 <h2> 1. Network Shares </h2>
 <img width="992" height="489" alt="image" src="https://github.com/user-attachments/assets/a8862834-57e4-4297-b608-4bfa5acc2505" />
 
