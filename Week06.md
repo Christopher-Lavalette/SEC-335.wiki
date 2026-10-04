@@ -188,4 +188,11 @@ run post/windows/gather/enum_applications
 <img width="1107" height="650" alt="image" src="https://github.com/user-attachments/assets/8c5cae7e-9cd1-42a0-8326-8852fd6f15f0" />
 <img width="918" height="615" alt="image" src="https://github.com/user-attachments/assets/a145cf72-552b-479e-a2f4-3601f8976e2a" />
 <img width="1344" height="823" alt="image" src="https://github.com/user-attachments/assets/04c02c7b-986e-4d86-8fa3-64a163c60189" />
+<img width="1288" height="483" alt="image" src="https://github.com/user-attachments/assets/726ee99b-1cf6-4b4d-8a77-3d20e51c00f8" />
+
+<h1> Phase 4:  Local Privilege Escalation (LPE) </h1>
+<h3> Objective: Identify a local vulnerability, exploit it to gain SYSTEM privileges, and verify access from the attacker's machine. </h3>
+
+<h1> Phase 4: Documentation </h1>
+<img width="1571" height="939" alt="image" src="https://github.com/user-attachments/assets/10f8254a-b97b-428d-a334-833146cd05fd" />
 
