@@ -194,5 +194,5 @@ run post/windows/gather/enum_applications
 <h3> Objective: Identify a local vulnerability, exploit it to gain SYSTEM privileges, and verify access from the attacker's machine. </h3>
 
 <h1> Phase 4: Documentation </h1>
-<img width="1571" height="939" alt="image" src="https://github.com/user-attachments/assets/10f8254a-b97b-428d-a334-833146cd05fd" />
+<img width="1571" height="939" alt="image" src="https://github.com/user-attachments/assets/efdba3c8-e9c8-4b03-b73f-d33f677604b4" />
 
