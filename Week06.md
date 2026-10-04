@@ -177,4 +177,4 @@ run post/windows/gather/enum_applications
 <img width="643" height="436" alt="image" src="https://github.com/user-attachments/assets/da071dad-a09b-4cab-b520-766999a8730e" />
 <h3> Compression and Exfiltration of "enumeration.ps1" Enumerated Information </h3>
 <img width="1276" height="613" alt="image" src="https://github.com/user-attachments/assets/3bdc3bd0-7995-44a4-9919-277b7ead3159" />
-
+<img width="1186" height="481" alt="image" src="https://github.com/user-attachments/assets/4ffb1bb2-0121-45b1-a373-b5efd5549fdc" />
