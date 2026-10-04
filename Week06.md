@@ -198,4 +198,4 @@ run post/windows/gather/enum_applications
 
 <img width="1197" height="700" alt="image" src="https://github.com/user-attachments/assets/13ca80dc-3770-4067-b2a0-c88292bc071d" />
 
-<img width="1381" height="771" alt="image" src="https://github.com/user-attachments/assets/92e44084-b6a5-4de5-a1c5-63d16ef170f3" />
+<img width="898" height="496" alt="image" src="https://github.com/user-attachments/assets/f8d55927-e2d5-4328-aff7-47f81e20f1aa" />
