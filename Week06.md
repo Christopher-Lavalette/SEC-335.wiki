@@ -48,3 +48,7 @@ run
 <h1> Phase 1: Documentation </h1>
 <h3> Exfiltrating RAT 1</h3>
 <img width="645" height="471" alt="image" src="https://github.com/user-attachments/assets/7858272e-9f5c-470e-9ff8-e3230f00d599" />
+
+```shell
+python3 -m http.server 8000
+```
