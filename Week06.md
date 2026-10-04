@@ -196,6 +196,8 @@ run post/windows/gather/enum_applications
 <h1> Phase 4: Documentation </h1>
 <img width="1571" height="939" alt="image" src="https://github.com/user-attachments/assets/efdba3c8-e9c8-4b03-b73f-d33f677604b4" />
 
-<img width="1256" height="681" alt="image" src="https://github.com/user-attachments/assets/8ef81d05-c061-4688-b9e2-d3a2db7d4f27" />
+<img width="1197" height="700" alt="image" src="https://github.com/user-attachments/assets/13ca80dc-3770-4067-b2a0-c88292bc071d" />
 
+<img width="1001" height="412" alt="image" src="https://github.com/user-attachments/assets/956bd831-13bb-4069-8ae0-02ee907c6adb" />
 
+<img width="1381" height="771" alt="image" src="https://github.com/user-attachments/assets/92e44084-b6a5-4de5-a1c5-63d16ef170f3" />
