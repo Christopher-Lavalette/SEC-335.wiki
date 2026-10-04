@@ -1,10 +1,10 @@
 # SEC 335 - Week 6 - 10/04/2026
 
-<h1> Task 0: Phase 0: RAT Development </h1>
+<h1> Phase 0: RAT Development </h1>
 <h3> Objective: Create a malicious macro in Microsoft Word that downloads and executes a payload, demonstrating the technique threat actors use in phishing campaigns.
 </h3>
 
-<h1> Task 0: Documentation </h1>
+<h1> Phase 0: Documentation </h1>
 
 <h3> RAT 1</h3>
 <img width="1162" height="610" alt="image" src="https://github.com/user-attachments/assets/17c60193-f6e7-41c2-a98a-aca668bd2e21" />
@@ -40,3 +40,7 @@ set LPORT 12001
 run
 
 ```
+
+<h1> Phase 1: RAT Development </h1>
+<h3> Objective: Establish a foothold on the Windows 10 target as the user champuser, simulating a social engineering attack vector where a malicious Microsoft Word document triggers an automatic download and execution of the RAT.
+</h3>
