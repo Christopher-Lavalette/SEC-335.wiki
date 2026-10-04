@@ -131,24 +131,28 @@ End Sub
 
 <h2> 1. Network Shares </h2>
 <img width="992" height="489" alt="image" src="https://github.com/user-attachments/assets/a8862834-57e4-4297-b608-4bfa5acc2505" />
+
 ```shell
 run post/windows/gather/enum_shares
 ```
 
 <h2> 2. Installed Patches </h2>
 <img width="1170" height="426" alt="image" src="https://github.com/user-attachments/assets/712172e9-5872-4fcd-a3e6-7f652e73b000" />
+
 ```shell
 run post/windows/gather/enum_patches
 ```
 
 <h2> 3. Windows Services </h2>
 <img width="1598" height="873" alt="image" src="https://github.com/user-attachments/assets/7735bd30-a8d4-4e41-858e-7a625d8dd3e3" />
+
 ```shell
 run post/windows/gather/enum_services
 ```
 
 <h2> 4. Logged-On Users </h2>
 <img width="1220" height="806" alt="image" src="https://github.com/user-attachments/assets/92ae15b8-259d-402e-bfae-4edacb54249a" />
+
 ```shell
 run post/windows/gather/enum_logged_on_users
 ```
