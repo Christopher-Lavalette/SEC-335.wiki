@@ -231,9 +231,7 @@ run post/windows/gather/enum_applications
 | 2026-10-04 19:38:23 | `vssadmin.exe`   | `cmd.exe`        | `vssadmin create shadow /for=C:`                                                              | Shadow copy creation attempt                     |
 | 2026-10-04 19:42:57 | `WMIC.exe`       | `cmd.exe`        | `wmic shadowcopy call create volume=C:\\`                                                     | Shadow copy creation as SYSTEM                   |
 | 2026-10-04 19:45:32 | `vssadmin.exe`   | `cmd.exe`        | `C:\windows\sysnative\vssadmin.exe list shadows`                                              | SYSTEM verification of shadow copies             |
-| 2026-10-04 19:59:08 | `Robocopy.exe`   | `cmd.exe`        | `robocopy "\\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy2\" C:\vss_extracredit /E /R:1 /W:1` | Extra-credit VSS data copying                    |
 
-The entries above are directly reflected in the uploaded Sysmon XML.
 
 ## 2. What was detected
 
