@@ -210,4 +210,193 @@ run post/windows/gather/enum_applications
 
 <img width="1589" height="903" alt="image" src="https://github.com/user-attachments/assets/6c1ef4a5-0e2d-4499-a7f8-2d981bf84374" />
 
+| Timestamp (UTC)     | Process          | Parent Process   | Command Line                                                                                  | Significance                                     |
+| ------------------- | ---------------- | ---------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 2026-09-19 19:55:58 | `powershell.exe` | `powershell.exe` | `-ExecutionPolicy Bypass -File C:\temp\enumeration.ps1`                                       | Custom enumeration script execution              |
+| 2026-09-19 19:55:59 | `whoami.exe`     | `powershell.exe` | `whoami /all`                                                                                 | User/security-context enumeration                |
+| 2026-09-19 19:56:01 | `tasklist.exe`   | `powershell.exe` | `tasklist /v`                                                                                 | Process enumeration                              |
+| 2026-09-19 19:56:01 | `NETSTAT.EXE`    | `powershell.exe` | `netstat -ano`                                                                                | Network connection enumeration                   |
+| 2026-09-19 19:56:01 | `net.exe`        | `powershell.exe` | `net user`                                                                                    | Local user enumeration                           |
+| 2026-09-19 19:56:01 | `ipconfig.exe`   | `powershell.exe` | `ipconfig /all`                                                                               | Network configuration enumeration                |
+| 2026-09-19 19:56:01 | `systeminfo.exe` | `powershell.exe` | `systeminfo`                                                                                  | System information enumeration                   |
+| 2026-10-04 19:08:58 | `pnputil.exe`    | `launcher.exe`   | `pnputil.exe /enum-drivers`                                                                   | Child process of the initial payload             |
+| 2026-10-04 19:08:59 | `powershell.exe` | `launcher.exe`   | `powershell.exe -EncodedCommand ...`                                                          | Encoded PowerShell launched by payload           |
+| 2026-10-04 19:09:13 | `cmd.exe`        | `launcher.exe`   | `cmd.exe /c "echo. \| powershell get-host"`                                                   | Payload spawned command shell/PowerShell         |
+| 2026-10-04 19:14:27 | `msiexec.exe`    | `launcher.exe`   | `msiexec.exe /quiet /package ...SeTDZNnpTXo.msi`                                              | Windows Installer execution associated with LPE  |
+| 2026-10-04 19:14:27 | `msiexec.exe`    | `services.exe`   | `C:\Windows\system32\msiexec.exe /V`                                                          | SYSTEM-level Windows Installer process           |
+| 2026-10-04 19:14:27 | `MSIB0BD.tmp`    | `msiexec.exe`    | `"C:\Windows\Installer\MSIB0BD.tmp"`                                                          | SYSTEM child of the installer                    |
+| 2026-10-04 19:16:50 | `cmd.exe`        | `MSIB0BD.tmp`    | `cmd.exe`                                                                                     | SYSTEM command shell spawned during exploitation |
+| 2026-10-04 19:22:21 | `whoami.exe`     | `cmd.exe`        | `whoami`                                                                                      | Explicit verification of SYSTEM                  |
+| 2026-10-04 19:23:52 | `vssadmin.exe`   | `cmd.exe`        | `C:\windows\Sysnative\vssadmin.exe list shadows`                                              | SYSTEM access to Volume Shadow Copy              |
+| 2026-10-04 19:38:23 | `vssadmin.exe`   | `cmd.exe`        | `vssadmin create shadow /for=C:`                                                              | Shadow copy creation attempt                     |
+| 2026-10-04 19:42:57 | `WMIC.exe`       | `cmd.exe`        | `wmic shadowcopy call create volume=C:\\`                                                     | Shadow copy creation as SYSTEM                   |
+| 2026-10-04 19:45:32 | `vssadmin.exe`   | `cmd.exe`        | `C:\windows\sysnative\vssadmin.exe list shadows`                                              | SYSTEM verification of shadow copies             |
+| 2026-10-04 19:59:08 | `Robocopy.exe`   | `cmd.exe`        | `robocopy "\\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy2\" C:\vss_extracredit /E /R:1 /W:1` | Extra-credit VSS data copying                    |
+
+The entries above are directly reflected in the uploaded Sysmon XML.
+
+## 2. What was detected
+
+The Sysmon log successfully recorded the important process activity because **Sysmon Event ID 1 records process creation**, including the executable, parent process, command line, user, and integrity level.
+
+The initial payload activity was particularly visible. At `19:08:58–19:09:19`, `launcher.exe` spawned `pnputil.exe`, `cscript.exe`, PowerShell, and `cmd.exe`. One PowerShell process used an `-EncodedCommand`, which is a particularly useful detection opportunity.
+
+The privilege-escalation activity was also clearly visible. At `19:14:27`, `launcher.exe` started `msiexec.exe`, followed by SYSTEM-level `msiexec.exe`, `MSIB0BD.tmp`, and eventually SYSTEM command shells. This provides a strong process lineage for the AlwaysInstallElevated exploitation.
+
+The eventual SYSTEM verification is especially clear:
+
+```text
+whoami
+```
+
+was executed by a command shell running as:
+
+```text
+NT AUTHORITY\SYSTEM
+```
+
+The subsequent `vssadmin.exe` and `WMIC.exe` events were also recorded as SYSTEM processes.
+
+## 3. Detection analysis
+
+### Initial payload
+
+**Likely detectable.**
+
+The combination of:
+
+```text
+launcher.exe
+    ↓
+powershell.exe -EncodedCommand
+```
+
+is highly suspicious. A standard enterprise detection could alert on encoded PowerShell combined with an unusual parent process.
+
+The `launcher.exe` parent relationship is particularly valuable because legitimate PowerShell activity normally has a different process lineage.
+
+### Enumeration
+
+**Detectable, but potentially noisy.**
+
+Commands such as:
+
+```text
+whoami /all
+systeminfo
+tasklist /v
+netstat -ano
+net user
+ipconfig /all
+```
+
+are legitimate Windows administration commands, so individually they can generate false positives.
+
+However, several of them being executed rapidly by the same PowerShell process is much more suspicious.
+
+A behavioral rule could correlate multiple discovery commands from the same user/process within a short period.
+
+### Privilege escalation
+
+**Strongly detectable.**
+
+The sequence:
+
+```text
+launcher.exe
+    ↓
+msiexec.exe
+    ↓
+MSIB0BD.tmp
+    ↓
+cmd.exe
+```
+
+followed by SYSTEM-level execution is highly suspicious.
+
+The transition from:
+
+```text
+DESKTOP-64LA2VE\champuser
+```
+
+to:
+
+```text
+NT AUTHORITY\SYSTEM
+```
+
+is also an important detection signal.
+
+### VSS activity
+
+**Strongly detectable.**
+
+The following command is particularly important:
+
+```text
+vssadmin create shadow /for=C:
+```
+
+and the later:
+
+```text
+wmic shadowcopy call create volume=C:\
+```
+
+are both strong indicators of unusual Volume Shadow Copy activity.
+
+The extra-credit `robocopy` operation is even more suspicious:
+
+```text
+robocopy "\\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy2\" C:\vss_extracredit /E /R:1 /W:1
+```
+
+This directly shows copying data from the shadow-copy volume.
+
+## 4. What Sysmon did not directly show
+
+
+
+## 5. Detection improvement
+
+Use **process-chain correlation rather than single-command detection**.
+
+For example, instead of only alerting on PowerShell, an enterprise detection could correlate:
+
+```text
+Unusual executable
+        ↓
+PowerShell -EncodedCommand
+        ↓
+System discovery commands
+        ↓
+msiexec.exe
+        ↓
+SYSTEM cmd.exe
+        ↓
+vssadmin.exe / WMIC shadowcopy
+```
+
+This would substantially reduce false positives while making the overall attack chain much easier to detect.
+
+## Copy/paste-ready Phase 5 section
+
+```markdown
+## Phase 5: Log Analysis
+
+Sysmon Event ID 1 process-creation events were collected from the `Microsoft-Windows-Sysmon/Operational` log. The resulting XML contained process names, parent processes, command lines, users, and integrity levels.
+
+The logs provided evidence of activity from multiple phases of the operation. During enumeration, the custom PowerShell script launched commands including `whoami`, `tasklist`, `netstat`, `net user`, `ipconfig`, and `systeminfo`. These commands were executed by PowerShell under the `champuser` account.
+
+The initial payload activity was also visible in the logs. The process `launcher.exe` spawned several child processes, including `pnputil.exe`, `cscript.exe`, PowerShell, and `cmd.exe`. One of the PowerShell processes used an encoded command, providing a useful indicator of suspicious execution.
+
+The privilege-escalation activity was clearly recorded. `launcher.exe` launched `msiexec.exe`, which subsequently created SYSTEM-level processes including `MSIB0BD.tmp` and command shells. A later `whoami` execution was recorded under `NT AUTHORITY\SYSTEM`, confirming successful privilege escalation.
+
+The Volume Shadow Copy activity was also visible. SYSTEM-level `vssadmin.exe` and `WMIC.exe` processes were recorded creating and listing shadow copies. The extra-credit activity was also captured when `Robocopy.exe` copied data from `HarddiskVolumeShadowCopy2` into `C:\vss_extracredit`.
+
+Most of the process activity would be detectable using standard enterprise process-monitoring rules. Encoded PowerShell, unusual parent-child relationships involving `launcher.exe`, SYSTEM-level `msiexec.exe` activity, and the use of `vssadmin.exe` or `WMIC.exe` to create shadow copies are particularly strong indicators.
+
+The basic enumeration commands are more difficult to detect individually because they are legitimate Windows administrative tools. However, correlating multiple discovery commands executed by the same process within a short period would make the activity more suspicious.
+```
 
