@@ -192,6 +192,8 @@ Running the "enum_applications" Metasploit command shows installed applications 
 <img width="1063" height="677" alt="image" src="https://github.com/user-attachments/assets/90cb0388-91b9-4d5c-a3a1-17c72cec62f1" />
 This screenshot shows the previously created enumeration.ps1 script being ran through the Kali VM on the Windows system as requested. 
 
+
+
 <img width="643" height="436" alt="image" src="https://github.com/user-attachments/assets/da071dad-a09b-4cab-b520-766999a8730e" />
 This screenshot shows the outputs of running enumeration.ps1 inside of the C:\temp directory. 
 
