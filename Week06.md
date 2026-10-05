@@ -268,15 +268,26 @@ run
 
 <img width="898" height="496" alt="image" src="https://github.com/user-attachments/assets/f8d55927-e2d5-4328-aff7-47f81e20f1aa" />
 
+This command shows the Powershell command ran to create a shadowcopy. The using the command "C:\windows\sysnative\vssadmin.exe list shadows" the shadow copy was visible. 
 
+
+<h1> Phase 4: Extra Credit </h1>
 
 <img width="1184" height="436" alt="image" src="https://github.com/user-attachments/assets/c49eb358-e062-464c-b3b0-1c45750bf794" />
+
+This screenshot shows the file location of the shadowcopy being symbolic linked to C:\shadowcopy_link. This makes obtaining the shadowcopy exceptionally easier, however the creation of the symbolic link does make the evidence of performing this exploit more apparent.  
 
 
 <img width="1597" height="1004" alt="image" src="https://github.com/user-attachments/assets/68ea3179-4c84-4f76-96ab-0b440604faf7" />
 
+The C:\shadowcopy\link\Windows\System32\config\SAM file is then downloaded onto the Kali Linux VM. 
 
 <img width="1589" height="903" alt="image" src="https://github.com/user-attachments/assets/6c1ef4a5-0e2d-4499-a7f8-2d981bf84374" />
+
+Using Vi to then view the SAM file results in the Security Account Manager file showing a lot of "^@"'s which represent spaces, making the raw file hard to read. 
+
+<h1> Phase 5: Log Analysis and Detection Evasion Review </h1>
+<h3> Objective: Analyze Windows Sysmon logs to identify all executions related to this exercise and assess detection coverage. </h3>
 
 | Timestamp (UTC)     | Process          | Parent Process   | Command Line                                                                                  | Significance                                     |
 | ------------------- | ---------------- | ---------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------ |
