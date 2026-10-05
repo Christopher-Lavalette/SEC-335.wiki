@@ -195,6 +195,7 @@ This screenshot shows the previously created enumeration.ps1 script being ran th
 
 <h3>   </h3>
 <img width="643" height="436" alt="image" src="https://github.com/user-attachments/assets/da071dad-a09b-4cab-b520-766999a8730e" />
+
 This screenshot shows the outputs of running enumeration.ps1 inside of the C:\temp directory. 
 
 <h2> Compression and Exfiltration of "enumeration.ps1" Enumerated Information </h2>
