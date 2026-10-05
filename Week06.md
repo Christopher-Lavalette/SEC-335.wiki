@@ -211,7 +211,7 @@ powershell -Command "Compress-Archive -Path C:\temp\*.txt -Destination Path C:\t
 
 This screenshot, (although not requested,) shows the use of the download command to download the firstcampaign.zip file. This does use Http/Https, however this was done for testing purposes. 
 
-<h1> Phase 3: Non-Standard Data Exfiltration </h1>
+<h1> Phase 3: Non-Standard Data Exfiltration - (SMB) </h1>
 <h3> Objective: Exfil the consolidated log file using a protocol other than HTTP/HTTPS to evade standard network monitoring. Note, other than HTTPS doesn’t mean you can’t use OpenSSL/TLS.
 </h3>
 
