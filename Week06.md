@@ -8,7 +8,7 @@
 
 **Attacker/C2 Host:** Kali Linux — 10.0.17.34
 
-**Target User:** `DESKTOP-64LA2VE\champuser`
+**Target User:** `DESKTOP-64LA2VE\champuser` - 10.0.17.51
 
 **Objective:** Simulate a Red Team operation involving initial access, host reconnaissance, data staging and exfiltration, local privilege escalation, and detection analysis.
 
