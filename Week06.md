@@ -380,9 +380,7 @@ vssadmin.exe / WMIC shadowcopy
 
 This would substantially reduce false positives while making the overall attack chain much easier to detect.
 
-## Copy/paste-ready Phase 5 section
 
-```markdown
 ## Phase 5: Log Analysis
 
 Sysmon Event ID 1 process-creation events were collected from the `Microsoft-Windows-Sysmon/Operational` log. The resulting XML contained process names, parent processes, command lines, users, and integrity levels.
@@ -398,5 +396,5 @@ The Volume Shadow Copy activity was also visible. SYSTEM-level `vssadmin.exe` an
 Most of the process activity would be detectable using standard enterprise process-monitoring rules. Encoded PowerShell, unusual parent-child relationships involving `launcher.exe`, SYSTEM-level `msiexec.exe` activity, and the use of `vssadmin.exe` or `WMIC.exe` to create shadow copies are particularly strong indicators.
 
 The basic enumeration commands are more difficult to detect individually because they are legitimate Windows administrative tools. However, correlating multiple discovery commands executed by the same process within a short period would make the activity more suspicious.
-```
+
 
