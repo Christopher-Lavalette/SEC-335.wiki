@@ -1,10 +1,15 @@
 # SEC 335 - Week 6 - 10/04/2026
 
 **Date:** October 4, 2026
+
 **Tester:** Christopher Lavalette
+
 **Target Host:** DESKTOP-64LA2VE (Windows 10)
+
 **Attacker/C2 Host:** Kali Linux — 10.0.17.34
+
 **Target User:** `DESKTOP-64LA2VE\champuser`
+
 **Objective:** Simulate a Red Team operation involving initial access, host reconnaissance, data staging and exfiltration, local privilege escalation, and detection analysis.
 
 # Executive Summary
