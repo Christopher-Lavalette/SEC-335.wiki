@@ -2,3 +2,4 @@
 This screenshot shows hostname, id, and sudo -l.
 
 
+[LINK to the LinPEAS FULL OUTPUT](https://github.com/Christopher-Lavalette/SEC-335/blob/main/LinPEAS-ng_Output_Lavalette.txt)
