@@ -10,7 +10,24 @@ This screenshot shows find /-perm -4000 -type f 2>/dev/null
 <img width="1281" height="885" alt="image" src="https://github.com/user-attachments/assets/20b24f32-6a28-45bc-bd7d-a8ea6dfdb8af" />
 This screenshot shows 
 
-ls -ld
-ls -la
-ls -ld
-ls -la
+find / -perm -4000 -type f 2>/dev/null
+ls -ld /opt/lab/bin
+ls -la /opt/lab/bin
+ls -ld /opt/lab/scripts
+ls -la /opt/lab/scripts
+ls -ld /etc/update-motd.d
+cat /etc/cron.d/lab-backup
+cat /etc/cron.d/lab-rotate
+cat /etc/cron.d/lab-agent
+echo "$PATH"
+
+
+
+
+
+cat /etc/profile.d/lab-path.sh
+ls -l /opt/lab/bin/agent
+ls -l /opt/lab/bin/python3
+cat /opt/lab/bin/backup.sh
+cat /opt/lab/scripts/rotate.sh
+ls -la /opt/lab/tools
