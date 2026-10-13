@@ -22,6 +22,7 @@ cat /etc/cron.d/lab-agent
 echo "$PATH"
 
 
+<img width="1184" height="610" alt="image" src="https://github.com/user-attachments/assets/2e65567b-4d52-4668-9e7c-fd249dc77527" />
 
 
 
