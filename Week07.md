@@ -3,3 +3,6 @@ This screenshot shows hostname, id, and sudo -l.
 
 
 [LINK to the LinPEAS FULL OUTPUT](https://github.com/Christopher-Lavalette/SEC-335/blob/main/LinPEAS-ng_Output_Lavalette.txt)
+
+<img width="1185" height="872" alt="image" src="https://github.com/user-attachments/assets/8969f83c-4d3c-4617-a1ee-6e83176b2b36" />
+This screenshot shows find /-perm -4000 -type f 2>/dev/null
