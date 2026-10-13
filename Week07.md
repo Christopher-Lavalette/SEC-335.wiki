@@ -61,4 +61,21 @@ echo 'cp /bin/bash /tmp/rootshell; chmod u+s /tmp/rootshell' >> /opt/lab/bin/bac
 
 
 After 5+ minutes:
+<img width="1632" height="765" alt="image" src=" inhttps://github.com/user-attachments/assets/5d8c988a-6874-4dce-8e2f-8abbd1fe2838" />
+After running the commands, it shows uid=0(root) in the final line. 
+
+
+PHASE 2: Sudo NOPASSWD wildcard (find)
+<img width="1306" height="588" alt="image" src="https://github.com/user-attachments/assets/867eb97b-2bf3-45ac-86fb-ab6dadb38e4b" />
+This screenshot shows running sudo find /opt/lab/tools/ -exec /bin/bash -p \;
+this brings to root where I ran hostname and id.
+
+PHASE 3: World-writable cron script
+
+Before waiting 5 min:
+<img width="1616" height="417" alt="image" src="https://github.com/user-attachments/assets/e4bdb74c-b9d7-408f-b9ca-6a8c39929d49" />
+
+
+After waiting 5 min:
+
 
