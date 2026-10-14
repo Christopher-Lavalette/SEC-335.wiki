@@ -40,7 +40,8 @@ find / -perm -4000 -type f 2>/dev/null
 
 ### Manual Enumeration
 
-<img width="1281" height="885" alt="Manual enumeration of SUID files, writable directories, cron jobs, and PATH" src="[https://github.com/user-attachments/assets/20b24f32-6a28-45bc-bd7d-a8ea6dfdb8af](https://github.com/user-attachments/assets/20b24f32-6a28-45bc-bd7d-a8ea6dfdb8af)" />
+<img width="1281" height="885" alt="image" src="https://github.com/user-attachments/assets/20b24f32-6a28-45bc-bd7d-a8ea6dfdb8af" />
+
 
 The following commands examined SUID binaries, directory permissions, cron configurations, and the PATH environment variable:
 
@@ -57,7 +58,8 @@ cat /etc/cron.d/lab-agent
 echo "$PATH"
 ```
 
-<img width="1184" height="610" alt="Additional enumeration of PATH configuration, scripts, and tools" src="[https://github.com/user-attachments/assets/2e65567b-4d52-4668-9e7c-fd249dc77527](https://github.com/user-attachments/assets/2e65567b-4d52-4668-9e7c-fd249dc77527)" />
+<img width="1184" height="610" alt="image" src="https://github.com/user-attachments/assets/2e65567b-4d52-4668-9e7c-fd249dc77527" />
+
 
 Additional checks examined the PATH configuration, executable permissions, script contents, and available tools:
 
@@ -74,7 +76,7 @@ ls -la /opt/lab/tools
 
 ### Discovery
 
-<img width="926" height="380" alt="Backup cron configuration and script permissions" src="[https://github.com/user-attachments/assets/5e40714a-f135-48d0-af8c-3f10b56939a9](https://github.com/user-attachments/assets/5e40714a-f135-48d0-af8c-3f10b56939a9)" />
+<img width="926" height="380" src="[https://github.com/user-attachments/assets/5e40714a-f135-48d0-af8c-3f10b56939a9](https://github.com/user-attachments/assets/5e40714a-f135-48d0-af8c-3f10b56939a9)" />
 
 The following commands inspected the backup cron job, directory permissions, and original script:
 
