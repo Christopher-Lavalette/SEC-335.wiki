@@ -76,7 +76,7 @@ ls -la /opt/lab/tools
 
 ### Discovery
 
-<img width="926" height="380" src="[https://github.com/user-attachments/assets/5e40714a-f135-48d0-af8c-3f10b56939a9](https://github.com/user-attachments/assets/5e40714a-f135-48d0-af8c-3f10b56939a9)" />
+<img width="926" height="380" alt="image" src="https://github.com/user-attachments/assets/5e40714a-f135-48d0-af8c-3f10b56939a9" />
 
 The following commands inspected the backup cron job, directory permissions, and original script:
 
@@ -103,7 +103,9 @@ chmod +x /opt/lab/bin/backup.sh
 cat /opt/lab/bin/backup.sh
 ```
 
-<img width="1649" height="677" alt="Backup script modification before waiting for cron execution" src="[https://github.com/user-attachments/assets/2d3d4d5c-65b2-4f9f-81a4-2832517fc7e7](https://github.com/user-attachments/assets/2d3d4d5c-65b2-4f9f-81a4-2832517fc7e7)" />
+<img width="1649" height="677" alt="image" src="https://github.com/user-attachments/assets/2d3d4d5c-65b2-4f9f-81a4-2832517fc7e7" />
+
+
 
 The shorter script-writing commands were also entered:
 
@@ -114,13 +116,12 @@ echo 'cp /bin/bash /tmp/rootshell; chmod u+s /tmp/rootshell' >> /opt/lab/bin/bac
 
 ### Verification
 
-<img width="1596" height="828" alt="V1 verification showing network listeners, hostname, and root effective identity" src="[https://github.com/user-attachments/assets/8e15f197-a5ca-4d21-9849-7f43dcbe1702](https://github.com/user-attachments/assets/8e15f197-a5ca-4d21-9849-7f43dcbe1702)" />
-
+<img width="1596" height="828" alt="image" src="https://github.com/user-attachments/assets/8e15f197-a5ca-4d21-9849-7f43dcbe1702" />
 After waiting for the scheduled task, the resulting shell was tested. The screenshot shows root effective privileges.
 
 # Phase 2: Sudo NOPASSWD Wildcard Using find
 
-<img width="1306" height="588" alt="Sudo find command and root identity verification" src="[https://github.com/user-attachments/assets/867eb97b-2bf3-45ac-86fb-ab6dadb38e4b](https://github.com/user-attachments/assets/867eb97b-2bf3-45ac-86fb-ab6dadb38e4b)" />
+<img width="1306" height="588" alt="image" src="https://github.com/user-attachments/assets/867eb97b-2bf3-45ac-86fb-ab6dadb38e4b" />
 
 The following command tested the sudo rule involving `find`:
 
