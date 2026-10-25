@@ -62,7 +62,7 @@ An attacker could investigate this permission because misconfigured sudo rules c
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – Environment verification]
+<img width="1319" height="703" alt="image" src="https://github.com/user-attachments/assets/4936ec88-1902-48d2-bf69-16a802c72332" />
 
 ### Creating the Enumeration Directory
 
@@ -76,7 +76,7 @@ I created `/tmp/enumeration/` to store the output of the 32 enumeration commands
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – Enumeration directory]
+<img width="1053" height="374" alt="image" src="https://github.com/user-attachments/assets/c208f9bd-5177-443e-9af1-e6045b5d9103" />
 
 # Part 1: Linux Host Enumeration
 
@@ -92,7 +92,7 @@ I created `/tmp/enumeration/` to store the output of the 32 enumeration commands
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 01]
+<img width="1144" height="622" alt="image" src="https://github.com/user-attachments/assets/439e8fb3-a815-4f6e-88d5-3d3f27587f17" />
 
 **Attacker Analysis:**
 
