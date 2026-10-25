@@ -277,7 +277,11 @@ Routing information may also reveal potential paths to additional network resour
 **Command:**
 
 ```bash
+
 { cat /etc/default/ufw; cat /etc/ufw/ufw.conf; } >> /tmp/enumeration/09_firewall.txt 2>&1
+
+sudo bash -c '{ ufw status verbose; iptables -S; nft list ruleset; } > /tmp/enumeration/09_firewall.txt 2>&1'
+
 ```
 
 **Output File:** `09_firewall.txt`
@@ -286,13 +290,16 @@ Routing information may also reveal potential paths to additional network resour
 
 <img width="1175" height="941" alt="image" src="https://github.com/user-attachments/assets/f702e968-bb2b-45e7-9df7-2b8b26d1c21b" />
 
+<img width="1446" height="521" alt="image" src="https://github.com/user-attachments/assets/29558113-85bd-4fa6-ab48-fb77605b19e4" />
+
+
 **Attacker Analysis:**
 
 These commands attempt to identify firewall rules and network filtering policies.
 
 An attacker could use this information to determine which types of network traffic are permitted or blocked.
 
-Some firewall utilities may require administrative privileges or may not be installed inside the container. In this case, the command ran shows simple UFW config settings.
+Some firewall utilities may require administrative privileges or may not be installed inside the container. In this case, the command ran shows simple UFW config settings, with another screenshot showing the permissions visible with root access. 
 
 **MITRE ATT&CK:** T1016 – System Network Configuration Discovery
 
@@ -325,14 +332,15 @@ An attacker could use this information to identify other systems on the local ne
 **Command:**
 
 ```bash
-{ smbstatus; cat /proc/fs/cifs/DebugData; } > /tmp/enumeration/11_smb.txt 2>&1
+sudo bash -c '{ smbstatus; cat /proc/fs/cifs/DebugData; } > /tmp/enumeration/11_smb.txt 2>&1'
+
 ```
 
 **Output File:** `11_smb.txt`
 
 **Screenshot:**
 
-<img width="1155" height="415" alt="image" src="https://github.com/user-attachments/assets/02f9ab32-4645-49c6-a7bd-6d60ea7742b4" />
+<img width="1479" height="679" alt="image" src="https://github.com/user-attachments/assets/73ea3617-ded3-4554-9d0c-f693fa3c8474" />
 
 **Attacker Analysis:**
 
@@ -340,7 +348,9 @@ These commands attempt to identify SMB sessions and CIFS network connections.
 
 An attacker could use this information to discover shared network resources and identify connections to other systems.
 
-If SMB is not installed or configured, the commands may return errors or no session information.
+If SMB is not installed or configured, the commands may return errors or no session information. "Sudo apt install smbstatus" was used to install the prerequisites needed to run this enumeration command. 
+
+Root access was needed to use the smbstatus command used in this particular enumeration attempt. 
 
 **MITRE ATT&CK:** T1049 – System Network Connections Discovery
 
@@ -547,7 +557,7 @@ The results may also reveal recurring administrative operations and system maint
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 20]
+<img width="1575" height="502" alt="image" src="https://github.com/user-attachments/assets/135b3723-786a-485a-84ba-b584fb307ba9" />
 
 **Attacker Analysis:**
 
@@ -571,7 +581,7 @@ dpkg-query -W > /tmp/enumeration/21_packages.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 21]
+<img width="1032" height="890" alt="image" src="https://github.com/user-attachments/assets/a69a7850-24b8-461c-8e31-3724d26180a2" />
 
 **Attacker Analysis:**
 
@@ -595,7 +605,7 @@ Software version information can also help determine whether a system is missing
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 22]
+<img width="1576" height="449" alt="image" src="https://github.com/user-attachments/assets/e24c47ac-8940-49d9-81bc-189a6e5f9f1b" />
 
 **Attacker Analysis:**
 
@@ -619,7 +629,7 @@ Because ws-15 is a container, the kernel information generally represents the un
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 23]
+<img width="1588" height="889" alt="image" src="https://github.com/user-attachments/assets/f99ec1a7-1f3e-43fc-9b6d-69da8cef14fb" />
 
 **Attacker Analysis:**
 
@@ -643,7 +653,7 @@ Mount options can also reveal security restrictions, such as filesystems configu
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 24]
+<img width="1572" height="712" alt="image" src="https://github.com/user-attachments/assets/5be0da25-a166-46bd-aa16-d5c624b73122" />
 
 **Attacker Analysis:**
 
@@ -669,7 +679,7 @@ This enumeration does not require displaying private SSH key contents.
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 25]
+<img width="1564" height="474" alt="image" src="https://github.com/user-attachments/assets/1a64f4f9-24cf-4842-b736-41afa8b909ab" />
 
 **Attacker Analysis:**
 
@@ -688,14 +698,14 @@ The command checks permissions without displaying password hashes.
 **Command:**
 
 ```bash
-{ tail -n 50 /var/log/auth.log; lastb -n 20; } > /tmp/enumeration/26_authentication.txt 2>&1
+sudo bash -c '{ tail -n 50 /var/log/auth.log; lastb -n 20; } > /tmp/enumeration/26_authentication.txt 2>&1'
 ```
 
 **Output File:** `26_authentication.txt`
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 26]
+<img width="1573" height="889" alt="image" src="https://github.com/user-attachments/assets/ca20e220-721a-4d0c-b6f3-b2ed381bf0e6" />
 
 **Attacker Analysis:**
 
@@ -705,7 +715,7 @@ An attacker could use the information to identify active usernames, login timest
 
 The results may also reveal patterns in administrative activity.
 
-Because `bthomas` is a standard user, access to some authentication logs may be restricted.
+Because `bthomas` is a standard user, access to some/most authentication logs may be restricted.
 
 **MITRE ATT&CK:** T1033 – System Owner/User Discovery
 
