@@ -3,8 +3,6 @@
 **Name:** Christopher Lavalette  
 **Course:** SEC-335  
 **Assigned Container:** ws-15  
-**Operating System:** Ubuntu 22.04.5 LTS  
-**Username:** bthomas  
 **Date:** October 24, 2026
 
 ## Objective
