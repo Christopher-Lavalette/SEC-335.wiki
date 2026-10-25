@@ -1081,9 +1081,7 @@ This information may reveal potential misconfigurations or changes to important 
 
 The assignment requires a Bash script that automatically executes all 32 enumeration commands and saves their results to separate files.
 
-I prepared a script named `enumerate.sh` that creates `/tmp/enumeration/` and executes the commands.
-
-The script uses output redirection to save both normal output and error messages.
+I prepared a script named `enumeration.sh` that creates `./script_output` and executes the commands, saving them as 32 individual files to the created directory.
 
 ``` Bash
 
