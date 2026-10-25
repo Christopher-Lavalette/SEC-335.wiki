@@ -1013,116 +1013,7 @@ I prepared a script named `enumerate.sh` that creates `/tmp/enumeration/` and ex
 
 The script uses output redirection to save both normal output and error messages.
 
-**Script:**
 
-```bash
-#!/bin/bash
-
-mkdir -p /tmp/enumeration
-
-run() {
-    number="$1"
-    name="$2"
-    command="$3"
-
-    bash -c "$command" > "/tmp/enumeration/${number}_${name}.txt" 2>&1
-}
-
-run 01 identity 'id; groups; sudo -n -l'
-run 02 processes 'ps auxww'
-run 03 sockets 'ss -tulpen; ss -tunap'
-run 04 services 'systemctl list-units --type=service --all --no-pager; service --status-all'
-run 05 users 'getent passwd'
-run 06 groups 'getent group'
-run 07 sudo_members 'getent group sudo; id tcarpenter; id rnovelli; id nkatz'
-run 08 network 'ip -br address; ip route; cat /etc/resolv.conf'
-run 09 firewall 'ufw status verbose; iptables -S; nft list ruleset'
-run 10 neighbors 'ip neigh show'
-run 11 smb 'smbstatus; cat /proc/fs/cifs/DebugData'
-run 12 system 'uname -a; hostnamectl; cat /etc/os-release'
-run 13 sudo_policy 'sudo -n -l'
-run 14 sessions 'who; w; last -n 20; lastb -n 20'
-run 15 history 'ls -la ~/.bash_history ~/.zsh_history; tail -n 30 ~/.bash_history'
-run 16 environment 'env; ps -eo pid,user,comm'
-run 17 suid_sgid 'find /usr /bin /sbin /opt -type f \( -perm -4000 -o -perm -2000 \) -print'
-run 18 capabilities 'getcap -r /usr /bin /sbin /opt'
-run 19 scheduled_tasks 'ls -la /etc/cron*; crontab -l; systemctl list-timers --all --no-pager'
-run 20 security_agents 'ps auxww | grep -Ei "auditd|falco|osquery|wazuh|clamd|apparmor|crowdstrike|sentinel|defender"; dpkg -l | grep -Ei "auditd|falco|osquery|wazuh|clamav|apparmor"'
-run 21 packages 'dpkg-query -W'
-run 22 kernel 'uname -r; uname -v; cat /proc/version'
-run 23 filesystems 'findmnt; df -h; mount'
-run 24 ssh 'ls -la ~/.ssh /etc/ssh; grep -E "^(PermitRootLogin|PasswordAuthentication|PubkeyAuthentication|AuthorizedKeysFile)" /etc/ssh/sshd_config'
-run 25 password_store 'ls -l /etc/passwd /etc/shadow /etc/gshadow; test -r /etc/shadow && echo "shadow readable" || echo "shadow not readable"'
-run 26 authentication 'tail -n 50 /var/log/auth.log; lastb -n 20'
-run 27 containers 'docker ps; podman ps; ls -l /var/run/docker.sock /run/containerd/containerd.sock'
-run 28 mac_status 'getenforce; aa-status; cat /sys/module/apparmor/parameters/enabled'
-run 29 shares 'exportfs -v; cat /etc/exports; findmnt -t nfs,nfs4,cifs'
-run 30 domain 'hostname; hostname -f; dnsdomainname; realm list'
-run 31 world_writable 'find /etc /usr/local /opt /var -xdev -perm -0002 -print'
-run 32 open_files 'lsof -nP; lsof +L1'
-
-echo "Enumeration completed."
-echo "Results saved to /tmp/enumeration/"
-```
-
-**Screenshot:**
-
-[INSERT SCREENSHOT – Bash script]
-
-## Executing the Script
-
-**Commands:**
-
-```bash
-chmod +x enumerate.sh
-./enumerate.sh
-```
-
-**Screenshot:**
-
-[INSERT SCREENSHOT – Script execution]
-
-## Verifying the Results
-
-After executing the script, I need to confirm that all 32 numbered output files were created.
-
-**Command:**
-
-```bash
-find /tmp/enumeration -maxdepth 1 -type f -name '[0-9][0-9]_*.txt' | wc -l
-```
-
-**Expected Result:**
-
-```text
-32
-```
-
-**Screenshot:**
-
-[INSERT SCREENSHOT – 32 output files]
-
-I can also list the files and their sizes:
-
-```bash
-ls -lh /tmp/enumeration/
-```
-
-To check for empty files:
-
-```bash
-find /tmp/enumeration -maxdepth 1 -type f -name '*.txt' -empty
-```
-
-To identify common command errors:
-
-```bash
-grep -Ein 'permission denied|command not found|not permitted|cannot access|failed' /tmp/enumeration/*.txt
-```
-
-A non-empty file does not necessarily mean the enumeration succeeded. Some commands may produce permission errors or indicate that a utility is not installed.
-
-These errors should be documented rather than treated as successful enumeration results.
 
 # Part 4: Compressing the Enumeration Results
 
@@ -1149,153 +1040,132 @@ The `zip` and `7z` commands were not found in the current PATH, so those utiliti
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – Available compression utilities]
+<img width="1557" height="462" alt="image" src="https://github.com/user-attachments/assets/9014e1f3-af91-4e43-9b49-ac5c7e7973c4" />
 
-## Reviewing the Manual Pages
+## Installing zip and 7zip
 
 **Commands:**
 
 ```bash
-man tar
-man gzip
-man zip
-man 7z
+
+sudo apt install zip unzip
+
+sudo apt install p7zip-full p7zip-rar
+
 ```
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – Compression documentation]
+<img width="752" height="355" alt="image" src="https://github.com/user-attachments/assets/1a0c5e24-e6df-49bf-89d0-8030c9ad587d" />
+
 
 ## 1. TAR Archive
 
 **Command:**
 
 ```bash
-tar -cvf enumeration.tar -C /tmp enumeration
+tar -c -f ./enumeration.tar ./enumeration
 ```
 
 **Explanation:**
 
-The `tar` command combines the enumeration directory and its contents into a single archive.
+The `tar` command packages all files inside `/tmp/enumeration/` into a single archive named `enumeration.tar`.
 
-The `-c` option creates an archive, `-v` displays the processed files, and `-f` specifies the archive filename.
+- `-c` creates a new archive.
+- `-v` displays the files being archived.
+- `-f` specifies the archive filename.
+- `-C /tmp/enumeration` changes the working directory before archiving.
 
-TAR packages files together but does not compress them by default.
+TAR does not compress files by default. It combines them into one archive.
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – TAR archive creation]
-
-**Verification:**
-
-```bash
-tar -tf enumeration.tar
-```
+<img width="1543" height="554" alt="image" src="https://github.com/user-attachments/assets/52c5e581-f21c-4da9-9e81-25f535157ce4" />
 
 ## 2. GZIP Compression
 
 **Command:**
 
 ```bash
-gzip -k enumeration.tar
+gzip -k /tmp/enumeration.tar
 ```
 
 **Explanation:**
 
-The `gzip` command compresses the TAR archive into `enumeration.tar.gz`.
+GZIP compresses the TAR archive containing the enumeration files.
 
-The `-k` option preserves the original TAR file.
-
-GZIP compresses a single file, which is why TAR is used first to package the enumeration directory.
+Because GZIP compresses individual files rather than directories, TAR is used first to package the enumeration files together, this is a required aspect of using GZIP.
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – GZIP compression]
-
-**Verification:**
-
-```bash
-gzip -t enumeration.tar.gz
-tar -tzf enumeration.tar.gz
-```
+<img width="1538" height="480" alt="image" src="https://github.com/user-attachments/assets/70a0d87a-4289-4ffd-844c-adcf014d7fd8" />
 
 ## 3. ZIP Compression
 
 **Command:**
 
 ```bash
-zip -r enumeration.zip /tmp/enumeration
+zip -r /tmp/enumeration.zip .
 ```
 
 **Explanation:**
 
-The `zip` command creates a compressed archive containing the enumeration directory and its files.
+The `zip` command creates a compressed archive containing all files inside `/tmp/enumeration/`.
 
-The `-r` option recursively includes the directory's contents.
+- `-r` recursively includes files and subdirectories.
+- `.` specifies the contents of the current directory.
+- `/tmp/enumeration.zip` is the resulting archive.
 
-The ZIP utility must be installed before this command can be executed successfully.
+ZIP combines archiving and compression into one operation.
+
+```
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – ZIP archive creation]
+<img width="1641" height="1055" alt="image" src="https://github.com/user-attachments/assets/d7b6d2c4-dff3-4c65-b616-a8cff5b12c3f" />
 
-**Verification:**
+<img width="1201" height="311" alt="image" src="https://github.com/user-attachments/assets/e6a5e714-e36f-4a20-80cc-7ee0b28d7098" />
 
-```bash
-unzip -t enumeration.zip
-```
 
 ## 4. 7z Compression
 
 **Command:**
 
 ```bash
-7z a enumeration.7z /tmp/enumeration
+cd /tmp/enumeration
+7z a /tmp/enumeration.7z .
 ```
 
 **Explanation:**
 
-The `7z` command creates a 7-Zip archive containing the enumeration files.
+The `7z` command creates a compressed archive containing all enumeration output files.
 
-The `a` option adds files and directories to the archive.
+- `a` adds files to an archive.
+- `.` includes the contents of the current directory.
+- `/tmp/enumeration.7z` specifies the archive filename.
 
-The 7z utility must be installed before this command can be executed successfully.
+7z supports high compression ratios and provides an alternative to ZIP and GZIP.
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – 7z archive creation]
+<img width="1752" height="996" alt="image" src="https://github.com/user-attachments/assets/eff85c8a-41fd-4670-80f9-0bada58190ee" />
 
-**Verification:**
-
-```bash
-7z t enumeration.7z
-```
-
-## Verifying All Archives
+## 5. Comparing the Archives
 
 **Command:**
 
 ```bash
-ls -lh enumeration.tar enumeration.tar.gz enumeration.zip enumeration.7z
+ls -lh /tmp/enumeration.tar /tmp/enumeration.tar.gz /tmp/enumeration.zip /tmp/enumeration.7z
 ```
+
+**Explanation:**
+
+This command displays the sizes of all four archives.
+
+TAR combines the files without compression, while GZIP, ZIP, and 7z use compression algorithms to reduce their size.
+
+The exact sizes depend on the contents of the enumeration files and the compression methods used.
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – All four archives]
-
-The archive verification commands should be executed to confirm that the archives were created successfully and that their contents can be read.
-
-# Conclusion
-
-This lab demonstrates how native Linux utilities can be used to collect information about a system without relying on specialized enumeration tools.
-
-The initial investigation confirmed that ws-15 was running Ubuntu 22.04.5 LTS and that the standard user `bthomas` had UID `1004` and belonged to the `lab` group.
-
-The sudo configuration also revealed a restricted passwordless permission involving the `find` utility. This demonstrates why sudo policies are important to examine when investigating possible privilege escalation opportunities.
-
-The 32 enumeration commands cover user accounts, running processes, network configuration, services, filesystem permissions, installed software, authentication information, and system security settings.
-
-Each command saves its output into a separate file under `/tmp/enumeration/`, allowing the collected information to be reviewed and documented.
-
-The Bash script automates the collection process, while the compression commands demonstrate how the results can be packaged using TAR, GZIP, ZIP, and 7z.
-
+<img width="1434" height="485" alt="image" src="https://github.com/user-attachments/assets/153b51fa-a671-4b2c-9c5b-990c4de680f7" />
