@@ -389,6 +389,8 @@ Root access was needed to use the smbstatus command used in this particular enum
 
 <img width="1271" height="614" alt="image" src="https://github.com/user-attachments/assets/7696403f-ae3b-4b0d-bc43-e1b6572cfede" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/12_system.txt)
+
 **Attacker Analysis:**
 
 These commands identify the operating system, hostname, kernel, and architecture.
@@ -412,6 +414,8 @@ sudo -n -l > /tmp/enumeration/13_sudo_policy.txt 2>&1
 **Screenshot:**
 
 <img width="1039" height="446" alt="image" src="https://github.com/user-attachments/assets/36bfdcce-e428-41cd-9923-31f380be3b4f" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/13_sudo_policy.txt)
 
 **Attacker Analysis:**
 
@@ -437,6 +441,8 @@ An attacker could investigate whether delegated commands can be misused to perfo
 
 <img width="1119" height="588" alt="image" src="https://github.com/user-attachments/assets/f4dadfb9-001b-4643-8454-f6a5d752735c" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/14_sessions.txt)
+
 **Attacker Analysis:**
 
 These commands identify active sessions and historical login activity.
@@ -460,6 +466,8 @@ An attacker could use this information to understand account activity and determ
 **Screenshot:**
 
 <img width="1408" height="829" alt="image" src="https://github.com/user-attachments/assets/28a09f5d-df5e-420e-8c1c-73edd3e66a9e" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/15_history.txt)
 
 **Attacker Analysis:**
 
@@ -485,6 +493,8 @@ Passwords, tokens, or other sensitive information must be removed from the outpu
 
 <img width="1580" height="918" alt="image" src="https://github.com/user-attachments/assets/48b92a02-7bea-4a59-bcff-7b347b23dae1" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/16_environment.txt)
+
 **Attacker Analysis:**
 
 The `env` command displays environment variables, while `ps` identifies running processes and their owners.
@@ -509,6 +519,8 @@ find /usr /bin /sbin /opt -type f \( -perm -4000 -o -perm -2000 \) -print > /tmp
 
 <img width="1304" height="272" alt="image" src="https://github.com/user-attachments/assets/4bea5aba-c9e7-40fd-9746-9ee588d04861" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/17_suid_sgid.txt)
+
 **Attacker Analysis:**
 
 The `find` command searches for files with SUID or SGID permissions. These permissions allow certain programs to execute with the privileges of their owner or group rather than the user running them.
@@ -530,6 +542,8 @@ getcap -r /usr /bin /sbin /opt > /tmp/enumeration/18_capabilities.txt 2>&1
 **Screenshot:**
 
 <img width="1575" height="600" alt="image" src="https://github.com/user-attachments/assets/d1aeda50-f529-4713-8828-8c80fb3a05c5" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/18_capabilities.txt)
 
 **Attacker Analysis:**
 
@@ -555,6 +569,7 @@ An attacker could examine capabilities such as `cap_setuid` or `cap_dac_override
 
 <img width="1512" height="886" alt="image" src="https://github.com/user-attachments/assets/c2ae2d91-8fd5-4145-a993-784e5d130928" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/19_scheduled_tasks.txt)
 
 **Attacker Analysis:**
 
@@ -580,6 +595,8 @@ The results may also reveal recurring administrative operations and system maint
 
 <img width="1575" height="502" alt="image" src="https://github.com/user-attachments/assets/135b3723-786a-485a-84ba-b584fb307ba9" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/20_security_agents.txt)
+
 **Attacker Analysis:**
 
 These commands search for common security monitoring applications among running processes and installed packages.
@@ -603,6 +620,8 @@ dpkg-query -W > /tmp/enumeration/21_packages.txt 2>&1
 **Screenshot:**
 
 <img width="1032" height="890" alt="image" src="https://github.com/user-attachments/assets/a69a7850-24b8-461c-8e31-3724d26180a2" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/21_packages.txt)
 
 **Attacker Analysis:**
 
@@ -628,6 +647,8 @@ Software version information can also help determine whether a system is missing
 
 <img width="1576" height="449" alt="image" src="https://github.com/user-attachments/assets/e24c47ac-8940-49d9-81bc-189a6e5f9f1b" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/22_kernel.txt)
+
 **Attacker Analysis:**
 
 These commands identify the Linux kernel version and build information.
@@ -652,6 +673,8 @@ Because ws-15 is a container, the kernel information generally represents the un
 
 <img width="1588" height="889" alt="image" src="https://github.com/user-attachments/assets/f99ec1a7-1f3e-43fc-9b6d-69da8cef14fb" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/23_filesystems.txt)
+
 **Attacker Analysis:**
 
 These commands identify mounted filesystems, storage devices, mount points, and available disk space.
@@ -675,6 +698,8 @@ Mount options can also reveal security restrictions, such as filesystems configu
 **Screenshot:**
 
 <img width="1572" height="712" alt="image" src="https://github.com/user-attachments/assets/5be0da25-a166-46bd-aa16-d5c624b73122" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/24_ssh.txt)
 
 **Attacker Analysis:**
 
@@ -702,6 +727,8 @@ This enumeration does not require displaying private SSH key contents.
 
 <img width="1564" height="474" alt="image" src="https://github.com/user-attachments/assets/1a64f4f9-24cf-4842-b736-41afa8b909ab" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/25_password_store.txt)
+
 **Attacker Analysis:**
 
 This command examines the ownership and permissions of Linux account databases.
@@ -727,6 +754,8 @@ sudo bash -c '{ tail -n 50 /var/log/auth.log; lastb -n 20; } > /tmp/enumeration/
 **Screenshot:**
 
 <img width="1573" height="889" alt="image" src="https://github.com/user-attachments/assets/ca20e220-721a-4d0c-b6f3-b2ed381bf0e6" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/26_authentication.txt)
 
 **Attacker Analysis:**
 
@@ -754,6 +783,8 @@ sudo bash -c '{ docker ps; podman ps; ls -l /var/run/docker.sock /run/containerd
 
 <img width="1585" height="336" alt="image" src="https://github.com/user-attachments/assets/466b1324-bdb8-4ac9-bb29-db0be88450ed" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/27_containers.txt)
+
 **Attacker Analysis:**
 
 These commands attempt to identify container runtimes, running containers, and permissions on common container management sockets.
@@ -780,6 +811,8 @@ sudo bash -c '{ getenforce; aa-status; cat /sys/module/apparmor/parameters/enabl
 
 <img width="1522" height="890" alt="image" src="https://github.com/user-attachments/assets/927105eb-7fe5-4d49-93f7-5712ffa3bfbe" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/28_mac_status.txt)
+
 **Attacker Analysis:**
 
 These commands attempt to identify mandatory access control protections.
@@ -805,6 +838,8 @@ sudo bash -c '{ exportfs -v; cat /etc/exports; findmnt -t nfs,nfs4,cifs; } > /tm
 **Screenshot:**
 
 <img width="1427" height="541" alt="image" src="https://github.com/user-attachments/assets/f58e5cc1-ba2e-4c66-9e24-1f6e2cf9ed54" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/29_shares.txt)
 
 **Attacker Analysis:**
 
@@ -834,6 +869,8 @@ For this example, it is a freshly installed instance of NFS, meaning there is no
 
 <img width="1262" height="355" alt="image" src="https://github.com/user-attachments/assets/b48adfc2-bee6-4194-a2f4-68aae39a9f6b" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/30_domain.txt)
+
 **Attacker Analysis:**
 
 These commands identify the hostname, fully qualified domain name, DNS domain, and possible directory-service membership.
@@ -858,6 +895,8 @@ find /etc /usr/local /opt /var -xdev -perm -0002 -print > /tmp/enumeration/31_wo
 
 <img width="1502" height="895" alt="image" src="https://github.com/user-attachments/assets/21646e37-248e-431f-b28d-6594f26fbcd8" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/31_world_writable.txt)
+
 **Attacker Analysis:**
 
 This command searches selected system directories for files and directories that are writable by any user.
@@ -881,6 +920,8 @@ World-writable files are especially concerning when they are used by privileged 
 **Screenshot:**
 
 <img width="1583" height="910" alt="image" src="https://github.com/user-attachments/assets/99a51dec-02ab-46fe-b10f-6a2bef2a65f3" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/32_open_files.txt)
 
 **Attacker Analysis:**
 
@@ -912,6 +953,8 @@ lsblk -f > /tmp/enumeration/extra_01_lsblk.txt 2>&1
 
 <img width="922" height="800" alt="image" src="https://github.com/user-attachments/assets/4daf6427-0a68-4934-bbe4-5f24cba3e91d" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/extra_01_lsblk.txt)
+
 **Information Gathered:**
 
 The `lsblk -f` command displays block devices, filesystem types, filesystem UUIDs, and mount points.
@@ -935,6 +978,8 @@ lsmod > /tmp/enumeration/extra_02_lsmod.txt 2>&1
 **Screenshot:**
 
 <img width="1048" height="896" alt="image" src="https://github.com/user-attachments/assets/82651df9-e484-4e1b-9f79-00af67dd8748" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/extra_02_lsmod.txt)
 
 **Information Gathered:**
 
@@ -962,6 +1007,8 @@ sysctl -a > /tmp/enumeration/extra_03_sysctl.txt 2>&1
 
 <img width="839" height="883" alt="image" src="https://github.com/user-attachments/assets/99e6ff5c-0ab2-46ec-b956-1f9ef2d74b53" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/extra_03_sysctl.txt)
+
 **Information Gathered:**
 
 The `sysctl -a` command displays kernel parameters and system configuration settings.
@@ -985,6 +1032,8 @@ loginctl list-sessions > /tmp/enumeration/extra_04_loginctl.txt 2>&1
 **Screenshot:**
 
 <img width="951" height="392" alt="image" src="https://github.com/user-attachments/assets/fa40f879-7fe5-4f98-b4f9-155e5c8a518f" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/extra_04_loginctl.txt)
 
 **Information Gathered:**
 
@@ -1012,6 +1061,8 @@ stat /etc/passwd /etc/shadow /etc/sudoers > /tmp/enumeration/extra_05_stat.txt 2
 
 <img width="1332" height="775" alt="image" src="https://github.com/user-attachments/assets/cca33145-48bc-42c9-b3ca-5c24cd587a4a" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/extra_05_stat.txt)
+
 **Information Gathered:**
 
 The `stat` command displays file permissions, ownership, size, modification timestamps, and inode information.
@@ -1034,7 +1085,137 @@ I prepared a script named `enumerate.sh` that creates `/tmp/enumeration/` and ex
 
 The script uses output redirection to save both normal output and error messages.
 
+``` Bash
 
+#!/bin/bash
+
+# Christopher Lavalette
+# SEC-335 
+# Linux Host Enumeration
+# Save results in script_outputs
+
+
+mkdir -p script_outputs
+
+echo "Starting enumeration..."
+
+# 01 - User information
+id > script_outputs/01_identity.txt 2>&1
+groups >> script_outputs/01_identity.txt 2>&1
+sudo -n -l >> script_outputs/01_identity.txt 2>&1
+
+# 02 - Running processes
+ps aux > script_outputs/02_processes.txt 2>&1
+
+# 03 - Network connections
+ss -tulpen > script_outputs/03_sockets.txt 2>&1
+
+# 04 - Services
+systemctl list-units --type=service --all --no-pager > script_outputs/04_services.txt 2>&1
+
+# 05 - Users
+getent passwd > script_outputs/05_users.txt 2>&1
+
+# 06 - Groups
+getent group > script_outputs/06_groups.txt 2>&1
+
+# 07 - Sudo group members
+getent group sudo > script_outputs/07_sudo_members.txt 2>&1
+
+# 08 - Network configuration
+ip address > script_outputs/08_network.txt 2>&1
+ip route >> script_outputs/08_network.txt 2>&1
+
+# 09 - Firewall
+ufw status verbose > script_outputs/09_firewall.txt 2>&1
+
+# 10 - ARP table
+ip neigh > script_outputs/10_neighbors.txt 2>&1
+
+# 11 - SMB information
+smbstatus > script_outputs/11_smb.txt 2>&1
+
+# 12 - System information
+uname -a > script_outputs/12_system.txt 2>&1
+cat /etc/os-release >> script_outputs/12_system.txt 2>&1
+
+# 13 - Sudo permissions
+sudo -n -l > script_outputs/13_sudo_policy.txt 2>&1
+
+# 14 - Login sessions
+who > script_outputs/14_sessions.txt 2>&1
+w >> script_outputs/14_sessions.txt 2>&1
+last -n 20 >> script_outputs/14_sessions.txt 2>&1
+
+# 15 - Shell history
+history > script_outputs/15_history.txt 2>&1
+tail -n 30 ~/.bash_history >> script_outputs/15_history.txt 2>&1
+
+# 16 - Environment variables
+env > script_outputs/16_environment.txt 2>&1
+
+# 17 - SUID and SGID files
+find /usr /bin /sbin /opt -type f -perm-4000-o-perm-2000 > script_outputs/17_suid_sgid.txt 2>&1
+
+# 18 - Linux capabilities
+getcap -r /usr /bin /sbin /opt > script_outputs/18_capabilities.txt 2>&1
+
+# 19 - Scheduled tasks
+ls -la /etc/cron* > script_outputs/19_scheduled_tasks.txt 2>&1
+crontab -l >> script_outputs/19_scheduled_tasks.txt 2>&1
+
+# 20 - Security software
+ps aux | grep -Ei "auditd|falco|osquery|wazuh|clamav|apparmor" > script_outputs/20_security_agents.txt 2>&1
+
+# 21 - Installed packages
+dpkg-query -W > script_outputs/21_packages.txt 2>&1
+
+# 22 - Kernel version
+uname -r > script_outputs/22_kernel.txt 2>&1
+cat /proc/version >> script_outputs/22_kernel.txt 2>&1
+
+# 23 - Mounted filesystems
+df -h > script_outputs/23_filesystems.txt 2>&1
+mount >> script_outputs/23_filesystems.txt 2>&1
+
+# 24 - SSH configuration
+ls -la /etc/ssh > script_outputs/24_ssh.txt 2>&1
+
+# 25 - Password file permissions
+ls -l /etc/passwd /etc/shadow /etc/gshadow > script_outputs/25_password_store.txt 2>&1
+
+# 26 - Authentication logs
+tail -n 50 /var/log/auth.log > script_outputs/26_authentication.txt 2>&1
+
+# 27 - Containers
+docker ps > script_outputs/27_containers.txt 2>&1
+
+# 28 - AppArmor status
+aa-status > script_outputs/28_mac_status.txt 2>&1
+
+# 29 - Network shares
+cat /etc/exports > script_outputs/29_shares.txt 2>&1
+findmnt -t nfs,nfs4,cifs >> script_outputs/29_shares.txt 2>&1
+
+# 30 - Domain information
+hostname -f > script_outputs/30_domain.txt 2>&1
+dnsdomainname >> script_outputs/30_domain.txt 2>&1
+
+# 31 - World-writable files
+find /etc /usr/local /opt /var -xdev -perm -0002 > script_outputs/31_world_writable.txt 2>&1
+
+# 32 - Open files
+lsof -nP > script_outputs/32_open_files.txt 2>&1
+
+echo "Enumeration complete."
+echo "Results saved in script_outputs/"
+echo "Number of output files:"
+ls script_outputs/*.txt | wc -l
+
+
+```
+
+[CLick for a link to the enumeration.sh script file](https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/enumeration-script/enumeration.sh)
 
 # Part 4: Compressing the Enumeration Results
 
@@ -1102,6 +1283,8 @@ TAR does not compress files by default. It combines them into one archive.
 **Screenshot:**
 
 <img width="1543" height="554" alt="image" src="https://github.com/user-attachments/assets/52c5e581-f21c-4da9-9e81-25f535157ce4" />
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/archives/enumeration.tar)
+
 
 ## 2. GZIP Compression
 
@@ -1120,6 +1303,8 @@ Because GZIP compresses individual files rather than directories, TAR is used fi
 **Screenshot:**
 
 <img width="1538" height="480" alt="image" src="https://github.com/user-attachments/assets/70a0d87a-4289-4ffd-844c-adcf014d7fd8" />
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/archives/enumeration.tar.gz)
+
 
 ## 3. ZIP Compression
 
@@ -1148,6 +1333,8 @@ ZIP combines archiving and compression into one operation.
 <img width="1201" height="311" alt="image" src="https://github.com/user-attachments/assets/e6a5e714-e36f-4a20-80cc-7ee0b28d7098" />
 
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/archives/enumeration.zip)
+
 ## 4. 7z Compression
 
 **Command:**
@@ -1170,6 +1357,7 @@ The `7z` command creates a compressed archive containing all enumeration output 
 **Screenshot:**
 
 <img width="1752" height="996" alt="image" src="https://github.com/user-attachments/assets/eff85c8a-41fd-4670-80f9-0bada58190ee" />
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/archives/enumeration.7z)
 
 ## 5. Comparing the Archives
 
