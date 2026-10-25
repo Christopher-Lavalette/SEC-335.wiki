@@ -9,13 +9,7 @@
 
 ## Objective
 
-The purpose of this lab is to use native Linux commands to enumerate a system and collect information that could be useful to an attacker.
-
-The assignment involves collecting information about users, permissions, running processes, network connections, installed software, security configurations, and possible privilege escalation opportunities.
-
-Each enumeration command saves its output to a separate text file inside `/tmp/enumeration/`.
-
-The lab also includes researching five additional Linux enumeration commands, writing a Bash script to automate the enumeration process, and compressing the collected results using TAR, GZIP, ZIP, and 7z.
+The purpose of this lab is to use native Linux commands to enumerate a system and collect information that could be useful to an attacker. The assignment involves collecting information about users, permissions, running processes, network connections, installed software, security configurations, and possible privilege escalation opportunities. Each enumeration command saves its output to a separate text file inside `/tmp/enumeration/`. The lab also includes researching five additional Linux enumeration commands, writing a Bash script to automate the enumeration process, and compressing the collected results using TAR, GZIP, ZIP, and 7z.
 
 ## Lab Environment
 
@@ -1271,93 +1265,6 @@ ls -lh enumeration.tar enumeration.tar.gz enumeration.zip enumeration.7z
 [INSERT SCREENSHOT – All four archives]
 
 The archive verification commands should be executed to confirm that the archives were created successfully and that their contents can be read.
-
-# Part 5: GitHub Submission
-
-## Repository Structure
-
-The GitHub repository should contain the README, enumeration script, output files, screenshots, and compressed archives.
-
-```text
-SEC-335/
-└── Linux-Host-Enumeration/
-    ├── README.md
-    ├── enumerate.sh
-    ├── outputs/
-    │   ├── 01_identity.txt
-    │   ├── 02_processes.txt
-    │   ├── 03_sockets.txt
-    │   ├── 04_services.txt
-    │   ├── 05_users.txt
-    │   ├── 06_groups.txt
-    │   ├── 07_sudo_members.txt
-    │   ├── 08_network.txt
-    │   ├── 09_firewall.txt
-    │   ├── 10_neighbors.txt
-    │   ├── 11_smb.txt
-    │   ├── 12_system.txt
-    │   ├── 13_sudo_policy.txt
-    │   ├── 14_sessions.txt
-    │   ├── 15_history.txt
-    │   ├── 16_environment.txt
-    │   ├── 17_suid_sgid.txt
-    │   ├── 18_capabilities.txt
-    │   ├── 19_scheduled_tasks.txt
-    │   ├── 20_security_agents.txt
-    │   ├── 21_packages.txt
-    │   ├── 22_kernel.txt
-    │   ├── 23_filesystems.txt
-    │   ├── 24_ssh.txt
-    │   ├── 25_password_store.txt
-    │   ├── 26_authentication.txt
-    │   ├── 27_containers.txt
-    │   ├── 28_mac_status.txt
-    │   ├── 29_shares.txt
-    │   ├── 30_domain.txt
-    │   ├── 31_world_writable.txt
-    │   ├── 32_open_files.txt
-    │   ├── extra_01_lsblk.txt
-    │   ├── extra_02_lsmod.txt
-    │   ├── extra_03_sysctl.txt
-    │   ├── extra_04_loginctl.txt
-    │   └── extra_05_stat.txt
-    ├── screenshots/
-    │   ├── setup.png
-    │   ├── enumeration-01.png
-    │   ├── enumeration-02.png
-    │   ├── ...
-    │   ├── enumeration-32.png
-    │   ├── script.png
-    │   ├── tar.png
-    │   ├── gzip.png
-    │   ├── zip.png
-    │   └── 7z.png
-    └── archives/
-        ├── enumeration.tar
-        ├── enumeration.tar.gz
-        ├── enumeration.zip
-        └── enumeration.7z
-```
-
-## Linking the Output Files
-
-After uploading the results to GitHub, each enumeration section should contain a link to its corresponding output file.
-
-For example:
-
-```markdown
-[View Enumeration Output 01](outputs/01_identity.txt)
-```
-
-For screenshots, the placeholder can be replaced with Markdown image syntax:
-
-```markdown
-![Enumeration Screenshot 01](screenshots/enumeration-01.png)
-```
-
-The same format should be used for the remaining commands.
-
-Before uploading any output files, I must review them for sensitive information such as passwords, authentication tokens, private keys, or other credentials.
 
 # Conclusion
 
