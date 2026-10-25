@@ -94,6 +94,8 @@ I created `/tmp/enumeration/` to store the output of the 32 enumeration commands
 
 <img width="1144" height="622" alt="image" src="https://github.com/user-attachments/assets/439e8fb3-a815-4f6e-88d5-3d3f27587f17" />
 
+[Link](https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/01_identity.txt)
+
 **Attacker Analysis:**
 
 This command identifies the current user's UID, GID, group memberships, and available sudo permissions.
