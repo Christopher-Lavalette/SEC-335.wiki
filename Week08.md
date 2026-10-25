@@ -1307,6 +1307,7 @@ Because GZIP compresses individual files rather than directories, TAR is used fi
 **Command:**
 
 ```bash
+
 zip -r /tmp/enumeration.zip .
 ```
 
@@ -1320,7 +1321,6 @@ The `zip` command creates a compressed archive containing all files inside `/tmp
 
 ZIP combines archiving and compression into one operation.
 
-```
 
 **Screenshot:**
 
