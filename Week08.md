@@ -140,7 +140,7 @@ Processes running under privileged accounts may be particularly interesting beca
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 03]
+<img width="1593" height="932" alt="image" src="https://github.com/user-attachments/assets/ee4bc529-5b46-4ff2-bf62-5e915ce95cbc" />
 
 **Attacker Analysis:**
 
