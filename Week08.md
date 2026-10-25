@@ -469,3 +469,907 @@ Environment variables can reveal application configuration, executable search pa
 An attacker could use this information to understand how applications are configured and identify possible weaknesses.
 
 **MITRE ATT&CK:** T1082 – System Information Discovery
+
+## 17. SUID and SGID Files
+
+**Command:**
+
+```bash
+find /usr /bin /sbin /opt -type f \( -perm -4000 -o -perm -2000 \) -print > /tmp/enumeration/17_suid_sgid.txt 2>&1
+```
+
+**Output File:** `17_suid_sgid.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 17]
+
+**Attacker Analysis:**
+
+The `find` command searches for files with SUID or SGID permissions. These permissions allow certain programs to execute with the privileges of their owner or group rather than the user running them.
+
+An attacker could examine the results to identify unusual privileged executables. If a program with elevated permissions contains a vulnerability or insecure configuration, it could potentially provide an opportunity for privilege escalation.
+
+**MITRE ATT&CK:** T1548.001 – Abuse Elevation Control Mechanism: Setuid and Setgid
+
+## 18. File Capabilities
+
+**Command:**
+
+```bash
+getcap -r /usr /bin /sbin /opt > /tmp/enumeration/18_capabilities.txt 2>&1
+```
+
+**Output File:** `18_capabilities.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 18]
+
+**Attacker Analysis:**
+
+The `getcap` command identifies files that have Linux capabilities assigned to them. Capabilities allow programs to perform specific privileged operations without necessarily requiring full root privileges.
+
+An attacker could examine capabilities such as `cap_setuid` or `cap_dac_override` to identify executables with potentially sensitive permissions.
+
+**MITRE ATT&CK:** T1548 – Abuse Elevation Control Mechanism
+
+## 19. Scheduled Tasks
+
+**Command:**
+
+```bash
+{ ls -la /etc/cron*; crontab -l; systemctl list-timers --all --no-pager; } > /tmp/enumeration/19_scheduled_tasks.txt 2>&1
+```
+
+**Output File:** `19_scheduled_tasks.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 19]
+
+**Attacker Analysis:**
+
+These commands identify cron jobs and systemd timers that execute automatically.
+
+An attacker could examine scheduled tasks to determine whether scripts are executed with elevated privileges. If a scheduled task references a file that can be modified by a standard user, it could create an opportunity for privilege escalation.
+
+The results may also reveal recurring administrative operations and system maintenance activities.
+
+**MITRE ATT&CK:** T1053.003 – Scheduled Task/Job: Cron
+
+## 20. Security Software and Monitoring Tools
+
+**Command:**
+
+```bash
+{ ps auxww | grep -Ei 'auditd|falco|osquery|wazuh|clamd|apparmor|crowdstrike|sentinel|defender'; dpkg -l | grep -Ei 'auditd|falco|osquery|wazuh|clamav|apparmor'; } > /tmp/enumeration/20_security_agents.txt 2>&1
+```
+
+**Output File:** `20_security_agents.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 20]
+
+**Attacker Analysis:**
+
+These commands search for common security monitoring applications among running processes and installed packages.
+
+An attacker could use this information to identify security software that may detect suspicious activity. Examples include auditd, Wazuh, Falco, and AppArmor.
+
+However, the absence of a particular program from the output does not prove that the system is unmonitored.
+
+**MITRE ATT&CK:** T1518.001 – Software Discovery: Security Software Discovery
+
+## 21. Installed Software Packages
+
+**Command:**
+
+```bash
+dpkg-query -W > /tmp/enumeration/21_packages.txt 2>&1
+```
+
+**Output File:** `21_packages.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 21]
+
+**Attacker Analysis:**
+
+The `dpkg-query` command lists installed software packages and their versions on Debian-based systems.
+
+An attacker could examine this information to identify applications with known vulnerabilities or programs that might be useful for further enumeration.
+
+Software version information can also help determine whether a system is missing security updates.
+
+**MITRE ATT&CK:** T1518 – Software Discovery
+
+## 22. Kernel Version and Build Information
+
+**Command:**
+
+```bash
+{ uname -r; uname -v; cat /proc/version; } > /tmp/enumeration/22_kernel.txt 2>&1
+```
+
+**Output File:** `22_kernel.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 22]
+
+**Attacker Analysis:**
+
+These commands identify the Linux kernel version and build information.
+
+An attacker could compare this information against known vulnerabilities affecting specific kernel versions.
+
+Because ws-15 is a container, the kernel information generally represents the underlying host kernel rather than a separate kernel installed inside the container.
+
+**MITRE ATT&CK:** T1082 – System Information Discovery
+
+## 23. Mounted Filesystems and Disk Space
+
+**Command:**
+
+```bash
+{ findmnt; df -h; mount; } > /tmp/enumeration/23_filesystems.txt 2>&1
+```
+
+**Output File:** `23_filesystems.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 23]
+
+**Attacker Analysis:**
+
+These commands identify mounted filesystems, storage devices, mount points, and available disk space.
+
+An attacker could use this information to discover additional storage locations, shared directories, and writable filesystems.
+
+Mount options can also reveal security restrictions, such as filesystems configured with `noexec` or `nosuid`.
+
+**MITRE ATT&CK:** T1083 – File and Directory Discovery
+
+## 24. SSH Configuration and Permissions
+
+**Command:**
+
+```bash
+{ ls -la ~/.ssh /etc/ssh; grep -E '^(PermitRootLogin|PasswordAuthentication|PubkeyAuthentication|AuthorizedKeysFile)' /etc/ssh/sshd_config; } > /tmp/enumeration/24_ssh.txt 2>&1
+```
+
+**Output File:** `24_ssh.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 24]
+
+**Attacker Analysis:**
+
+These commands examine SSH directories and authentication-related configuration settings.
+
+An attacker could use this information to determine whether password authentication or public-key authentication is enabled and whether root login is permitted.
+
+The directory listings can also reveal whether SSH files have insecure permissions.
+
+This enumeration does not require displaying private SSH key contents.
+
+**MITRE ATT&CK:** T1083 – File and Directory Discovery
+
+## 25. Password File Permissions
+
+**Command:**
+
+```bash
+{ ls -l /etc/passwd /etc/shadow /etc/gshadow; test -r /etc/shadow && echo "shadow readable" || echo "shadow not readable"; } > /tmp/enumeration/25_password_store.txt 2>&1
+```
+
+**Output File:** `25_password_store.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 25]
+
+**Attacker Analysis:**
+
+This command examines the ownership and permissions of Linux account databases.
+
+The `/etc/passwd` file contains account information, while `/etc/shadow` normally stores password hashes and is protected from standard users.
+
+An attacker could use this information to determine whether sensitive authentication files are improperly accessible.
+
+The command checks permissions without displaying password hashes.
+
+**MITRE ATT&CK:** T1003.008 – OS Credential Dumping: /etc/passwd and /etc/shadow
+
+## 26. Authentication Events and Failed Logins
+
+**Command:**
+
+```bash
+{ tail -n 50 /var/log/auth.log; lastb -n 20; } > /tmp/enumeration/26_authentication.txt 2>&1
+```
+
+**Output File:** `26_authentication.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 26]
+
+**Attacker Analysis:**
+
+These commands attempt to retrieve authentication logs and failed login records.
+
+An attacker could use the information to identify active usernames, login timestamps, and remote connection sources.
+
+The results may also reveal patterns in administrative activity.
+
+Because `bthomas` is a standard user, access to some authentication logs may be restricted.
+
+**MITRE ATT&CK:** T1033 – System Owner/User Discovery
+
+## 27. Containers and Runtime Permissions
+
+**Command:**
+
+```bash
+{ docker ps; podman ps; ls -l /var/run/docker.sock /run/containerd/containerd.sock; } > /tmp/enumeration/27_containers.txt 2>&1
+```
+
+**Output File:** `27_containers.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 27]
+
+**Attacker Analysis:**
+
+These commands attempt to identify container runtimes, running containers, and permissions on common container management sockets.
+
+An attacker could examine whether the current account has access to a container runtime.
+
+Improperly restricted access to container management interfaces can potentially provide elevated privileges or access to additional containers.
+
+**MITRE ATT&CK:** T1613 – Container and Resource Discovery
+
+## 28. SELinux and AppArmor Status
+
+**Command:**
+
+```bash
+{ getenforce; aa-status; cat /sys/module/apparmor/parameters/enabled; } > /tmp/enumeration/28_mac_status.txt 2>&1
+```
+
+**Output File:** `28_mac_status.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 28]
+
+**Attacker Analysis:**
+
+These commands attempt to identify mandatory access control protections.
+
+SELinux and AppArmor can restrict what processes are permitted to access, even when normal filesystem permissions would otherwise allow an operation.
+
+An attacker could use this information to understand the security restrictions applied to the environment.
+
+Some commands may not be installed or may be inaccessible inside the container.
+
+**MITRE ATT&CK:** T1082 – System Information Discovery
+
+## 29. NFS and Network Shares
+
+**Command:**
+
+```bash
+{ exportfs -v; cat /etc/exports; findmnt -t nfs,nfs4,cifs; } > /tmp/enumeration/29_shares.txt 2>&1
+```
+
+**Output File:** `29_shares.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 29]
+
+**Attacker Analysis:**
+
+These commands identify NFS exports and mounted network filesystems.
+
+An attacker could use this information to discover shared directories and resources accessible from other systems.
+
+Network shares may contain sensitive files or provide information about relationships between hosts.
+
+**MITRE ATT&CK:** T1135 – Network Share Discovery
+
+## 30. Hostname and Domain Information
+
+**Command:**
+
+```bash
+{ hostname; hostname -f; dnsdomainname; realm list; } > /tmp/enumeration/30_domain.txt 2>&1
+```
+
+**Output File:** `30_domain.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 30]
+
+**Attacker Analysis:**
+
+These commands identify the hostname, fully qualified domain name, DNS domain, and possible directory-service membership.
+
+An attacker could use this information to understand the system's identity within the network.
+
+Domain membership information may also indicate whether the system is connected to centralized authentication services.
+
+**MITRE ATT&CK:** T1016 – System Network Configuration Discovery
+
+## 31. World-Writable Files and Directories
+
+**Command:**
+
+```bash
+find /etc /usr/local /opt /var -xdev -perm -0002 -print > /tmp/enumeration/31_world_writable.txt 2>&1
+```
+
+**Output File:** `31_world_writable.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 31]
+
+**Attacker Analysis:**
+
+This command searches selected system directories for files and directories that are writable by any user.
+
+An attacker could examine these locations for insecure permissions.
+
+World-writable files are especially concerning when they are used by privileged applications or scheduled tasks because unauthorized modifications may affect how those programs operate.
+
+**MITRE ATT&CK:** T1083 – File and Directory Discovery
+
+## 32. Open Files and Deleted Files
+
+**Command:**
+
+```bash
+{ lsof -nP; lsof +L1; } > /tmp/enumeration/32_open_files.txt 2>&1
+```
+
+**Output File:** `32_open_files.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT 32]
+
+**Attacker Analysis:**
+
+The `lsof` command identifies files and network resources opened by running processes.
+
+The `+L1` option identifies open files with a link count below one, including deleted files that remain open.
+
+An attacker could use this information to understand application activity and identify potentially sensitive resources.
+
+Some information may be unavailable without elevated privileges.
+
+**MITRE ATT&CK:** T1083 – File and Directory Discovery
+
+# Part 2: Five Additional Linux Enumeration Commands
+
+The following five commands provide additional enumeration capabilities using standard Linux utilities.
+
+## Additional Command 1: lsblk
+
+**Command:**
+
+```bash
+lsblk -f > /tmp/enumeration/extra_01_lsblk.txt 2>&1
+```
+
+**Output File:** `extra_01_lsblk.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – lsblk]
+
+**Information Gathered:**
+
+The `lsblk -f` command displays block devices, filesystem types, filesystem UUIDs, and mount points.
+
+**Attacker Significance:**
+
+An attacker could use this information to identify attached storage devices, additional partitions, and mounted volumes that may contain valuable information.
+
+**MITRE ATT&CK:** T1082 – System Information Discovery
+
+## Additional Command 2: lsmod
+
+**Command:**
+
+```bash
+lsmod > /tmp/enumeration/extra_02_lsmod.txt 2>&1
+```
+
+**Output File:** `extra_02_lsmod.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – lsmod]
+
+**Information Gathered:**
+
+The `lsmod` command displays loaded Linux kernel modules and their usage counts.
+
+**Attacker Significance:**
+
+An attacker could examine the loaded modules to identify kernel functionality, virtualization support, and security-related components.
+
+This information may also help identify features available on the system.
+
+**MITRE ATT&CK:** T1082 – System Information Discovery
+
+## Additional Command 3: sysctl
+
+**Command:**
+
+```bash
+sysctl -a > /tmp/enumeration/extra_03_sysctl.txt 2>&1
+```
+
+**Output File:** `extra_03_sysctl.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – sysctl]
+
+**Information Gathered:**
+
+The `sysctl -a` command displays kernel parameters and system configuration settings.
+
+**Attacker Significance:**
+
+An attacker could examine these values to identify security restrictions, networking behavior, and kernel settings relevant to potential exploitation.
+
+**MITRE ATT&CK:** T1082 – System Information Discovery
+
+## Additional Command 4: loginctl
+
+**Command:**
+
+```bash
+loginctl list-sessions > /tmp/enumeration/extra_04_loginctl.txt 2>&1
+```
+
+**Output File:** `extra_04_loginctl.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – loginctl]
+
+**Information Gathered:**
+
+The `loginctl list-sessions` command displays sessions managed by systemd-logind.
+
+**Attacker Significance:**
+
+An attacker could use this information to identify active user sessions and understand which accounts are currently connected.
+
+Because ws-15 is a container, this command may not function if systemd-logind is unavailable.
+
+**MITRE ATT&CK:** T1033 – System Owner/User Discovery
+
+## Additional Command 5: stat
+
+**Command:**
+
+```bash
+stat /etc/passwd /etc/shadow /etc/sudoers > /tmp/enumeration/extra_05_stat.txt 2>&1
+```
+
+**Output File:** `extra_05_stat.txt`
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – stat]
+
+**Information Gathered:**
+
+The `stat` command displays file permissions, ownership, size, modification timestamps, and inode information.
+
+**Attacker Significance:**
+
+An attacker could examine security-sensitive files to identify unusual permissions or recent modifications.
+
+This information may reveal potential misconfigurations or changes to important system files.
+
+**MITRE ATT&CK:** T1083 – File and Directory Discovery
+
+# Part 3: Bash Enumeration Script
+
+## Creating the Script
+
+The assignment requires a Bash script that automatically executes all 32 enumeration commands and saves their results to separate files.
+
+I prepared a script named `enumerate.sh` that creates `/tmp/enumeration/` and executes the commands.
+
+The script uses output redirection to save both normal output and error messages.
+
+**Script:**
+
+```bash
+#!/bin/bash
+
+mkdir -p /tmp/enumeration
+
+run() {
+    number="$1"
+    name="$2"
+    command="$3"
+
+    bash -c "$command" > "/tmp/enumeration/${number}_${name}.txt" 2>&1
+}
+
+run 01 identity 'id; groups; sudo -n -l'
+run 02 processes 'ps auxww'
+run 03 sockets 'ss -tulpen; ss -tunap'
+run 04 services 'systemctl list-units --type=service --all --no-pager; service --status-all'
+run 05 users 'getent passwd'
+run 06 groups 'getent group'
+run 07 sudo_members 'getent group sudo; id tcarpenter; id rnovelli; id nkatz'
+run 08 network 'ip -br address; ip route; cat /etc/resolv.conf'
+run 09 firewall 'ufw status verbose; iptables -S; nft list ruleset'
+run 10 neighbors 'ip neigh show'
+run 11 smb 'smbstatus; cat /proc/fs/cifs/DebugData'
+run 12 system 'uname -a; hostnamectl; cat /etc/os-release'
+run 13 sudo_policy 'sudo -n -l'
+run 14 sessions 'who; w; last -n 20; lastb -n 20'
+run 15 history 'ls -la ~/.bash_history ~/.zsh_history; tail -n 30 ~/.bash_history'
+run 16 environment 'env; ps -eo pid,user,comm'
+run 17 suid_sgid 'find /usr /bin /sbin /opt -type f \( -perm -4000 -o -perm -2000 \) -print'
+run 18 capabilities 'getcap -r /usr /bin /sbin /opt'
+run 19 scheduled_tasks 'ls -la /etc/cron*; crontab -l; systemctl list-timers --all --no-pager'
+run 20 security_agents 'ps auxww | grep -Ei "auditd|falco|osquery|wazuh|clamd|apparmor|crowdstrike|sentinel|defender"; dpkg -l | grep -Ei "auditd|falco|osquery|wazuh|clamav|apparmor"'
+run 21 packages 'dpkg-query -W'
+run 22 kernel 'uname -r; uname -v; cat /proc/version'
+run 23 filesystems 'findmnt; df -h; mount'
+run 24 ssh 'ls -la ~/.ssh /etc/ssh; grep -E "^(PermitRootLogin|PasswordAuthentication|PubkeyAuthentication|AuthorizedKeysFile)" /etc/ssh/sshd_config'
+run 25 password_store 'ls -l /etc/passwd /etc/shadow /etc/gshadow; test -r /etc/shadow && echo "shadow readable" || echo "shadow not readable"'
+run 26 authentication 'tail -n 50 /var/log/auth.log; lastb -n 20'
+run 27 containers 'docker ps; podman ps; ls -l /var/run/docker.sock /run/containerd/containerd.sock'
+run 28 mac_status 'getenforce; aa-status; cat /sys/module/apparmor/parameters/enabled'
+run 29 shares 'exportfs -v; cat /etc/exports; findmnt -t nfs,nfs4,cifs'
+run 30 domain 'hostname; hostname -f; dnsdomainname; realm list'
+run 31 world_writable 'find /etc /usr/local /opt /var -xdev -perm -0002 -print'
+run 32 open_files 'lsof -nP; lsof +L1'
+
+echo "Enumeration completed."
+echo "Results saved to /tmp/enumeration/"
+```
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – Bash script]
+
+## Executing the Script
+
+**Commands:**
+
+```bash
+chmod +x enumerate.sh
+./enumerate.sh
+```
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – Script execution]
+
+## Verifying the Results
+
+After executing the script, I need to confirm that all 32 numbered output files were created.
+
+**Command:**
+
+```bash
+find /tmp/enumeration -maxdepth 1 -type f -name '[0-9][0-9]_*.txt' | wc -l
+```
+
+**Expected Result:**
+
+```text
+32
+```
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – 32 output files]
+
+I can also list the files and their sizes:
+
+```bash
+ls -lh /tmp/enumeration/
+```
+
+To check for empty files:
+
+```bash
+find /tmp/enumeration -maxdepth 1 -type f -name '*.txt' -empty
+```
+
+To identify common command errors:
+
+```bash
+grep -Ein 'permission denied|command not found|not permitted|cannot access|failed' /tmp/enumeration/*.txt
+```
+
+A non-empty file does not necessarily mean the enumeration succeeded. Some commands may produce permission errors or indicate that a utility is not installed.
+
+These errors should be documented rather than treated as successful enumeration results.
+
+# Part 4: Compressing the Enumeration Results
+
+The assignment requires creating archives using TAR, GZIP, ZIP, and 7z.
+
+## Checking the Available Utilities
+
+**Command:**
+
+```bash
+which tar gzip zip 7z
+```
+
+**Observed Output:**
+
+```text
+/usr/bin/tar
+/usr/bin/gzip
+```
+
+The results confirmed that `tar` and `gzip` were installed.
+
+The `zip` and `7z` commands were not found in the current PATH, so those utilities must be made available before completing the corresponding archive requirements.
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – Available compression utilities]
+
+## Reviewing the Manual Pages
+
+**Commands:**
+
+```bash
+man tar
+man gzip
+man zip
+man 7z
+```
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – Compression documentation]
+
+## 1. TAR Archive
+
+**Command:**
+
+```bash
+tar -cvf enumeration.tar -C /tmp enumeration
+```
+
+**Explanation:**
+
+The `tar` command combines the enumeration directory and its contents into a single archive.
+
+The `-c` option creates an archive, `-v` displays the processed files, and `-f` specifies the archive filename.
+
+TAR packages files together but does not compress them by default.
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – TAR archive creation]
+
+**Verification:**
+
+```bash
+tar -tf enumeration.tar
+```
+
+## 2. GZIP Compression
+
+**Command:**
+
+```bash
+gzip -k enumeration.tar
+```
+
+**Explanation:**
+
+The `gzip` command compresses the TAR archive into `enumeration.tar.gz`.
+
+The `-k` option preserves the original TAR file.
+
+GZIP compresses a single file, which is why TAR is used first to package the enumeration directory.
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – GZIP compression]
+
+**Verification:**
+
+```bash
+gzip -t enumeration.tar.gz
+tar -tzf enumeration.tar.gz
+```
+
+## 3. ZIP Compression
+
+**Command:**
+
+```bash
+zip -r enumeration.zip /tmp/enumeration
+```
+
+**Explanation:**
+
+The `zip` command creates a compressed archive containing the enumeration directory and its files.
+
+The `-r` option recursively includes the directory's contents.
+
+The ZIP utility must be installed before this command can be executed successfully.
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – ZIP archive creation]
+
+**Verification:**
+
+```bash
+unzip -t enumeration.zip
+```
+
+## 4. 7z Compression
+
+**Command:**
+
+```bash
+7z a enumeration.7z /tmp/enumeration
+```
+
+**Explanation:**
+
+The `7z` command creates a 7-Zip archive containing the enumeration files.
+
+The `a` option adds files and directories to the archive.
+
+The 7z utility must be installed before this command can be executed successfully.
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – 7z archive creation]
+
+**Verification:**
+
+```bash
+7z t enumeration.7z
+```
+
+## Verifying All Archives
+
+**Command:**
+
+```bash
+ls -lh enumeration.tar enumeration.tar.gz enumeration.zip enumeration.7z
+```
+
+**Screenshot:**
+
+[INSERT SCREENSHOT – All four archives]
+
+The archive verification commands should be executed to confirm that the archives were created successfully and that their contents can be read.
+
+# Part 5: GitHub Submission
+
+## Repository Structure
+
+The GitHub repository should contain the README, enumeration script, output files, screenshots, and compressed archives.
+
+```text
+SEC-335/
+└── Linux-Host-Enumeration/
+    ├── README.md
+    ├── enumerate.sh
+    ├── outputs/
+    │   ├── 01_identity.txt
+    │   ├── 02_processes.txt
+    │   ├── 03_sockets.txt
+    │   ├── 04_services.txt
+    │   ├── 05_users.txt
+    │   ├── 06_groups.txt
+    │   ├── 07_sudo_members.txt
+    │   ├── 08_network.txt
+    │   ├── 09_firewall.txt
+    │   ├── 10_neighbors.txt
+    │   ├── 11_smb.txt
+    │   ├── 12_system.txt
+    │   ├── 13_sudo_policy.txt
+    │   ├── 14_sessions.txt
+    │   ├── 15_history.txt
+    │   ├── 16_environment.txt
+    │   ├── 17_suid_sgid.txt
+    │   ├── 18_capabilities.txt
+    │   ├── 19_scheduled_tasks.txt
+    │   ├── 20_security_agents.txt
+    │   ├── 21_packages.txt
+    │   ├── 22_kernel.txt
+    │   ├── 23_filesystems.txt
+    │   ├── 24_ssh.txt
+    │   ├── 25_password_store.txt
+    │   ├── 26_authentication.txt
+    │   ├── 27_containers.txt
+    │   ├── 28_mac_status.txt
+    │   ├── 29_shares.txt
+    │   ├── 30_domain.txt
+    │   ├── 31_world_writable.txt
+    │   ├── 32_open_files.txt
+    │   ├── extra_01_lsblk.txt
+    │   ├── extra_02_lsmod.txt
+    │   ├── extra_03_sysctl.txt
+    │   ├── extra_04_loginctl.txt
+    │   └── extra_05_stat.txt
+    ├── screenshots/
+    │   ├── setup.png
+    │   ├── enumeration-01.png
+    │   ├── enumeration-02.png
+    │   ├── ...
+    │   ├── enumeration-32.png
+    │   ├── script.png
+    │   ├── tar.png
+    │   ├── gzip.png
+    │   ├── zip.png
+    │   └── 7z.png
+    └── archives/
+        ├── enumeration.tar
+        ├── enumeration.tar.gz
+        ├── enumeration.zip
+        └── enumeration.7z
+```
+
+## Linking the Output Files
+
+After uploading the results to GitHub, each enumeration section should contain a link to its corresponding output file.
+
+For example:
+
+```markdown
+[View Enumeration Output 01](outputs/01_identity.txt)
+```
+
+For screenshots, the placeholder can be replaced with Markdown image syntax:
+
+```markdown
+![Enumeration Screenshot 01](screenshots/enumeration-01.png)
+```
+
+The same format should be used for the remaining commands.
+
+Before uploading any output files, I must review them for sensitive information such as passwords, authentication tokens, private keys, or other credentials.
+
+# Conclusion
+
+This lab demonstrates how native Linux utilities can be used to collect information about a system without relying on specialized enumeration tools.
+
+The initial investigation confirmed that ws-15 was running Ubuntu 22.04.5 LTS and that the standard user `bthomas` had UID `1004` and belonged to the `lab` group.
+
+The sudo configuration also revealed a restricted passwordless permission involving the `find` utility. This demonstrates why sudo policies are important to examine when investigating possible privilege escalation opportunities.
+
+The 32 enumeration commands cover user accounts, running processes, network configuration, services, filesystem permissions, installed software, authentication information, and system security settings.
+
+Each command saves its output into a separate file under `/tmp/enumeration/`, allowing the collected information to be reviewed and documented.
+
+The Bash script automates the collection process, while the compression commands demonstrate how the results can be packaged using TAR, GZIP, ZIP, and 7z.
+
