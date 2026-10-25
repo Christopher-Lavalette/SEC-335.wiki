@@ -1336,7 +1336,6 @@ ZIP combines archiving and compression into one operation.
 **Command:**
 
 ```bash
-cd /tmp/enumeration
 7z a /tmp/enumeration.7z .
 ```
 
@@ -1353,6 +1352,7 @@ The `7z` command creates a compressed archive containing all enumeration output 
 **Screenshot:**
 
 <img width="1752" height="996" alt="image" src="https://github.com/user-attachments/assets/eff85c8a-41fd-4670-80f9-0bada58190ee" />
+
 (https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/archives/enumeration.7z)
 
 ## 5. Comparing the Archives
@@ -1360,7 +1360,9 @@ The `7z` command creates a compressed archive containing all enumeration output 
 **Command:**
 
 ```bash
+
 ls -lh /tmp/enumeration.tar /tmp/enumeration.tar.gz /tmp/enumeration.zip /tmp/enumeration.7z
+
 ```
 
 **Explanation:**
