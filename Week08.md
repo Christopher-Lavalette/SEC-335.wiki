@@ -120,6 +120,8 @@ ps auxww > /tmp/enumeration/02_processes.txt 2>&1
 
 <img width="1607" height="973" alt="image" src="https://github.com/user-attachments/assets/bdf95270-8e60-4f02-9e33-7a471e2e527c" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/02_processes.txt)
+
 **Attacker Analysis:**
 
 The `ps auxww` command displays running processes, including process IDs, usernames, resource usage, and command lines.
@@ -143,6 +145,8 @@ Processes running under privileged accounts may be particularly interesting beca
 **Screenshot:**
 
 <img width="1593" height="932" alt="image" src="https://github.com/user-attachments/assets/ee4bc529-5b46-4ff2-bf62-5e915ce95cbc" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/03_sockets.txt)
 
 **Attacker Analysis:**
 
@@ -168,6 +172,8 @@ The local and remote addresses can help reveal possible communication paths. Som
 
 <img width="1590" height="957" alt="image" src="https://github.com/user-attachments/assets/207cb3a7-8eb7-441f-bde5-13b0896496ef" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/04_services.txt)
+
 **Attacker Analysis:**
 
 These commands attempt to identify installed and running services.
@@ -191,6 +197,8 @@ getent passwd > /tmp/enumeration/05_users.txt 2>&1
 **Screenshot:**
 
 <img width="1222" height="959" alt="image" src="https://github.com/user-attachments/assets/2a72656e-4394-410e-a399-f272e551f716" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/05_users.txt)
 
 **Attacker Analysis:**
 
@@ -216,6 +224,8 @@ getent group > /tmp/enumeration/06_groups.txt 2>&1
 
 <img width="857" height="889" alt="image" src="https://github.com/user-attachments/assets/5b281424-fa78-4b1d-b081-41076f8ef255" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/06_groups.txt)
+
 **Attacker Analysis:**
 
 This command identifies local groups, their group IDs, and explicitly listed members.
@@ -240,6 +250,8 @@ Group memberships may reveal opportunities to access files or directories that w
 
 <img width="1273" height="303" alt="image" src="https://github.com/user-attachments/assets/787e68cc-10cc-4693-8676-1cf95aa9bf62" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/07_sudo_members.txt)
+
 **Attacker Analysis:**
 
 The command identifies accounts associated with the sudo group and displays their group memberships.
@@ -263,6 +275,8 @@ An attacker could use this information to identify accounts that potentially hav
 **Screenshot:**
 
 <img width="1180" height="711" alt="image" src="https://github.com/user-attachments/assets/f6cdb01b-2b1c-4ce9-87c1-e193d8e6e512" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/08_network.txt)
 
 **Attacker Analysis:**
 
@@ -294,6 +308,7 @@ sudo bash -c '{ ufw status verbose; iptables -S; nft list ruleset; } > /tmp/enum
 
 <img width="1446" height="521" alt="image" src="https://github.com/user-attachments/assets/29558113-85bd-4fa6-ab48-fb77605b19e4" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/09_firewall.txt)
 
 **Attacker Analysis:**
 
@@ -319,6 +334,8 @@ ip neigh show > /tmp/enumeration/10_neighbors.txt 2>&1
 
 <img width="856" height="307" alt="image" src="https://github.com/user-attachments/assets/5f1e0005-1f55-44af-8bf9-b8abaf5f8fc0" />
 
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/10_neighbors.txt)
+
 **Attacker Analysis:**
 
 The `ip neigh show` command displays neighboring network devices known to the system.
@@ -343,6 +360,8 @@ sudo bash -c '{ smbstatus; cat /proc/fs/cifs/DebugData; } > /tmp/enumeration/11_
 **Screenshot:**
 
 <img width="1479" height="679" alt="image" src="https://github.com/user-attachments/assets/73ea3617-ded3-4554-9d0c-f693fa3c8474" />
+
+(https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/outputs/11_smb.txt)
 
 **Attacker Analysis:**
 
