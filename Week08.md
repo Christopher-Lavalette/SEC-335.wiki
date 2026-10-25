@@ -23,7 +23,7 @@ ssh -p 10015 bthomas@192.168.3.205
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – SSH connection]
+<img width="1060" height="879" alt="image" src="https://github.com/user-attachments/assets/3dff318d-bcf6-449d-9be6-cc1d8375b7bf" />
 
 ### Verifying the Environment
 
