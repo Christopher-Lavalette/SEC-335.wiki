@@ -498,7 +498,7 @@ getcap -r /usr /bin /sbin /opt > /tmp/enumeration/18_capabilities.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 18]
+<img width="1575" height="600" alt="image" src="https://github.com/user-attachments/assets/d1aeda50-f529-4713-8828-8c80fb3a05c5" />
 
 **Attacker Analysis:**
 
@@ -520,7 +520,10 @@ An attacker could examine capabilities such as `cap_setuid` or `cap_dac_override
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 19]
+<img width="1534" height="882" alt="image" src="https://github.com/user-attachments/assets/00f204c1-347f-4edb-aa5d-a1fa07f3b1d6" />
+
+<img width="1512" height="886" alt="image" src="https://github.com/user-attachments/assets/c2ae2d91-8fd5-4145-a993-784e5d130928" />
+
 
 **Attacker Analysis:**
 
