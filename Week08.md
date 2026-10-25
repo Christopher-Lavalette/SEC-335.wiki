@@ -299,7 +299,7 @@ These commands attempt to identify firewall rules and network filtering policies
 
 An attacker could use this information to determine which types of network traffic are permitted or blocked.
 
-Some firewall utilities may require administrative privileges or may not be installed inside the container. In this case, the command ran shows simple UFW config settings, with another screenshot showing the permissions visible with root access. 
+Some firewall utilities may require administrative privileges or may not be installed inside the container. In this case, the command ran shows simple UFW config settings, with another screenshot showing the UFW config permissions visible with root access. 
 
 **MITRE ATT&CK:** T1016 – System Network Configuration Discovery
 
@@ -724,14 +724,14 @@ Because `bthomas` is a standard user, access to some/most authentication logs ma
 **Command:**
 
 ```bash
-{ docker ps; podman ps; ls -l /var/run/docker.sock /run/containerd/containerd.sock; } > /tmp/enumeration/27_containers.txt 2>&1
+sudo bash -c '{ docker ps; podman ps; ls -l /var/run/docker.sock /run/containerd/containerd.sock; } > /tmp/enumeration/27_containers.txt 2>&1'
 ```
 
 **Output File:** `27_containers.txt`
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 27]
+<img width="1585" height="336" alt="image" src="https://github.com/user-attachments/assets/466b1324-bdb8-4ac9-bb29-db0be88450ed" />
 
 **Attacker Analysis:**
 
@@ -741,6 +741,8 @@ An attacker could examine whether the current account has access to a container 
 
 Improperly restricted access to container management interfaces can potentially provide elevated privileges or access to additional containers.
 
+Root access was needed to properly run the command. "Sudo snap install docker" was the command used to install docker, as it was not present when running the command initially.
+
 **MITRE ATT&CK:** T1613 – Container and Resource Discovery
 
 ## 28. SELinux and AppArmor Status
@@ -748,14 +750,14 @@ Improperly restricted access to container management interfaces can potentially 
 **Command:**
 
 ```bash
-{ getenforce; aa-status; cat /sys/module/apparmor/parameters/enabled; } > /tmp/enumeration/28_mac_status.txt 2>&1
+sudo bash -c '{ getenforce; aa-status; cat /sys/module/apparmor/parameters/enabled; } > /tmp/enumeration/28_mac_status.txt 2>&1'
 ```
 
 **Output File:** `28_mac_status.txt`
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 28]
+<img width="1522" height="890" alt="image" src="https://github.com/user-attachments/assets/927105eb-7fe5-4d49-93f7-5712ffa3bfbe" />
 
 **Attacker Analysis:**
 
@@ -765,7 +767,7 @@ SELinux and AppArmor can restrict what processes are permitted to access, even w
 
 An attacker could use this information to understand the security restrictions applied to the environment.
 
-Some commands may not be installed or may be inaccessible inside the container.
+Some commands may not be installed or may be inaccessible inside the system, the commands used in this instance of enumeration needed root access permissions. 
 
 **MITRE ATT&CK:** T1082 – System Information Discovery
 
@@ -774,14 +776,14 @@ Some commands may not be installed or may be inaccessible inside the container.
 **Command:**
 
 ```bash
-{ exportfs -v; cat /etc/exports; findmnt -t nfs,nfs4,cifs; } > /tmp/enumeration/29_shares.txt 2>&1
+sudo bash -c '{ exportfs -v; cat /etc/exports; findmnt -t nfs,nfs4,cifs; } > /tmp/enumeration/29_shares.txt 2>&1'
 ```
 
 **Output File:** `29_shares.txt`
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 29]
+<img width="1427" height="541" alt="image" src="https://github.com/user-attachments/assets/f58e5cc1-ba2e-4c66-9e24-1f6e2cf9ed54" />
 
 **Attacker Analysis:**
 
@@ -789,7 +791,11 @@ These commands identify NFS exports and mounted network filesystems.
 
 An attacker could use this information to discover shared directories and resources accessible from other systems.
 
-Network shares may contain sensitive files or provide information about relationships between hosts.
+Network shares may contain sensitive files or provide information about relationships between hosts. 
+
+"sudo apt install nfs-kernel-server nfs-common" was used to install the exportfs command used in this enumeration attempt, root access was needed.
+
+For this example, it is a freshly installed instance of NFS, meaning there is not much to view in the file/screenshot output. 
 
 **MITRE ATT&CK:** T1135 – Network Share Discovery
 
@@ -805,7 +811,7 @@ Network shares may contain sensitive files or provide information about relation
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 30]
+<img width="1262" height="355" alt="image" src="https://github.com/user-attachments/assets/b48adfc2-bee6-4194-a2f4-68aae39a9f6b" />
 
 **Attacker Analysis:**
 
@@ -814,6 +820,8 @@ These commands identify the hostname, fully qualified domain name, DNS domain, a
 An attacker could use this information to understand the system's identity within the network.
 
 Domain membership information may also indicate whether the system is connected to centralized authentication services.
+
+In this instance, there was no realms the system was connected to, "sudo apt install realmd" was used to install and enable the realmd realm domain features.
 
 **MITRE ATT&CK:** T1016 – System Network Configuration Discovery
 
@@ -827,9 +835,7 @@ find /etc /usr/local /opt /var -xdev -perm -0002 -print > /tmp/enumeration/31_wo
 
 **Output File:** `31_world_writable.txt`
 
-**Screenshot:**
-
-[INSERT SCREENSHOT 31]
+<img width="1502" height="895" alt="image" src="https://github.com/user-attachments/assets/21646e37-248e-431f-b28d-6594f26fbcd8" />
 
 **Attacker Analysis:**
 
@@ -853,7 +859,7 @@ World-writable files are especially concerning when they are used by privileged 
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 32]
+<img width="1583" height="910" alt="image" src="https://github.com/user-attachments/assets/99a51dec-02ab-46fe-b10f-6a2bef2a65f3" />
 
 **Attacker Analysis:**
 
@@ -883,7 +889,7 @@ lsblk -f > /tmp/enumeration/extra_01_lsblk.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – lsblk]
+<img width="922" height="800" alt="image" src="https://github.com/user-attachments/assets/4daf6427-0a68-4934-bbe4-5f24cba3e91d" />
 
 **Information Gathered:**
 
@@ -907,7 +913,7 @@ lsmod > /tmp/enumeration/extra_02_lsmod.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – lsmod]
+<img width="1048" height="896" alt="image" src="https://github.com/user-attachments/assets/82651df9-e484-4e1b-9f79-00af67dd8748" />
 
 **Information Gathered:**
 
@@ -933,7 +939,7 @@ sysctl -a > /tmp/enumeration/extra_03_sysctl.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – sysctl]
+<img width="839" height="883" alt="image" src="https://github.com/user-attachments/assets/99e6ff5c-0ab2-46ec-b956-1f9ef2d74b53" />
 
 **Information Gathered:**
 
@@ -957,7 +963,7 @@ loginctl list-sessions > /tmp/enumeration/extra_04_loginctl.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – loginctl]
+<img width="951" height="392" alt="image" src="https://github.com/user-attachments/assets/fa40f879-7fe5-4f98-b4f9-155e5c8a518f" />
 
 **Information Gathered:**
 
@@ -983,7 +989,7 @@ stat /etc/passwd /etc/shadow /etc/sudoers > /tmp/enumeration/extra_05_stat.txt 2
 
 **Screenshot:**
 
-[INSERT SCREENSHOT – stat]
+<img width="1332" height="775" alt="image" src="https://github.com/user-attachments/assets/cca33145-48bc-42c9-b3ca-5c24cd587a4a" />
 
 **Information Gathered:**
 
