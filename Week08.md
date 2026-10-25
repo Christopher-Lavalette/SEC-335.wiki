@@ -164,7 +164,7 @@ The local and remote addresses can help reveal possible communication paths. Som
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 04]
+<img width="1590" height="957" alt="image" src="https://github.com/user-attachments/assets/207cb3a7-8eb7-441f-bde5-13b0896496ef" />
 
 **Attacker Analysis:**
 
@@ -188,7 +188,7 @@ getent passwd > /tmp/enumeration/05_users.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 05]
+<img width="1222" height="959" alt="image" src="https://github.com/user-attachments/assets/2a72656e-4394-410e-a399-f272e551f716" />
 
 **Attacker Analysis:**
 
@@ -212,7 +212,7 @@ getent group > /tmp/enumeration/06_groups.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 06]
+<img width="857" height="889" alt="image" src="https://github.com/user-attachments/assets/5b281424-fa78-4b1d-b081-41076f8ef255" />
 
 **Attacker Analysis:**
 
@@ -236,7 +236,7 @@ Group memberships may reveal opportunities to access files or directories that w
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 07]
+<img width="1273" height="303" alt="image" src="https://github.com/user-attachments/assets/787e68cc-10cc-4693-8676-1cf95aa9bf62" />
 
 **Attacker Analysis:**
 
@@ -260,7 +260,7 @@ An attacker could use this information to identify accounts that potentially hav
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 08]
+<img width="1180" height="711" alt="image" src="https://github.com/user-attachments/assets/f6cdb01b-2b1c-4ce9-87c1-e193d8e6e512" />
 
 **Attacker Analysis:**
 
@@ -277,14 +277,14 @@ Routing information may also reveal potential paths to additional network resour
 **Command:**
 
 ```bash
-{ ufw status verbose; iptables -S; nft list ruleset; } > /tmp/enumeration/09_firewall.txt 2>&1
+{ cat /etc/default/ufw; cat /etc/ufw/ufw.conf; } >> /tmp/enumeration/09_firewall.txt 2>&1
 ```
 
 **Output File:** `09_firewall.txt`
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 09]
+<img width="1175" height="941" alt="image" src="https://github.com/user-attachments/assets/f702e968-bb2b-45e7-9df7-2b8b26d1c21b" />
 
 **Attacker Analysis:**
 
@@ -292,7 +292,7 @@ These commands attempt to identify firewall rules and network filtering policies
 
 An attacker could use this information to determine which types of network traffic are permitted or blocked.
 
-Some firewall utilities may require administrative privileges or may not be installed inside the container.
+Some firewall utilities may require administrative privileges or may not be installed inside the container. In this case, the command ran shows simple UFW config settings.
 
 **MITRE ATT&CK:** T1016 – System Network Configuration Discovery
 
@@ -308,7 +308,7 @@ ip neigh show > /tmp/enumeration/10_neighbors.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 10]
+<img width="856" height="307" alt="image" src="https://github.com/user-attachments/assets/5f1e0005-1f55-44af-8bf9-b8abaf5f8fc0" />
 
 **Attacker Analysis:**
 
@@ -332,7 +332,7 @@ An attacker could use this information to identify other systems on the local ne
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 11]
+<img width="1155" height="415" alt="image" src="https://github.com/user-attachments/assets/02f9ab32-4645-49c6-a7bd-6d60ea7742b4" />
 
 **Attacker Analysis:**
 
@@ -356,13 +356,13 @@ If SMB is not installed or configured, the commands may return errors or no sess
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 12]
+<img width="1271" height="614" alt="image" src="https://github.com/user-attachments/assets/7696403f-ae3b-4b0d-bc43-e1b6572cfede" />
 
 **Attacker Analysis:**
 
 These commands identify the operating system, hostname, kernel, and architecture.
 
-The operating system was previously confirmed as Ubuntu 22.04.5 LTS.
+The operating system was confirmed as Ubuntu 22.04.5 LTS.
 
 An attacker could use this information to research vulnerabilities associated with specific operating system and kernel versions.
 
@@ -380,7 +380,7 @@ sudo -n -l > /tmp/enumeration/13_sudo_policy.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 13]
+<img width="1039" height="446" alt="image" src="https://github.com/user-attachments/assets/36bfdcce-e428-41cd-9923-31f380be3b4f" />
 
 **Attacker Analysis:**
 
@@ -404,7 +404,7 @@ An attacker could investigate whether delegated commands can be misused to perfo
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 14]
+<img width="1119" height="588" alt="image" src="https://github.com/user-attachments/assets/f4dadfb9-001b-4643-8454-f6a5d752735c" />
 
 **Attacker Analysis:**
 
@@ -428,7 +428,7 @@ An attacker could use this information to understand account activity and determ
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 15]
+<img width="1408" height="829" alt="image" src="https://github.com/user-attachments/assets/28a09f5d-df5e-420e-8c1c-73edd3e66a9e" />
 
 **Attacker Analysis:**
 
@@ -452,7 +452,7 @@ Passwords, tokens, or other sensitive information must be removed from the outpu
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 16]
+<img width="1580" height="918" alt="image" src="https://github.com/user-attachments/assets/48b92a02-7bea-4a59-bcff-7b347b23dae1" />
 
 **Attacker Analysis:**
 
@@ -476,7 +476,7 @@ find /usr /bin /sbin /opt -type f \( -perm -4000 -o -perm -2000 \) -print > /tmp
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 17]
+<img width="1304" height="272" alt="image" src="https://github.com/user-attachments/assets/4bea5aba-c9e7-40fd-9746-9ee588d04861" />
 
 **Attacker Analysis:**
 
