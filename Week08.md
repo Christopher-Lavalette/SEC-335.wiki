@@ -116,7 +116,7 @@ ps auxww > /tmp/enumeration/02_processes.txt 2>&1
 
 **Screenshot:**
 
-[INSERT SCREENSHOT 02]
+<img width="1607" height="973" alt="image" src="https://github.com/user-attachments/assets/bdf95270-8e60-4f02-9e33-7a471e2e527c" />
 
 **Attacker Analysis:**
 
