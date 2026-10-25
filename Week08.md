@@ -1279,6 +1279,7 @@ TAR does not compress files by default. It combines them into one archive.
 **Screenshot:**
 
 <img width="1543" height="554" alt="image" src="https://github.com/user-attachments/assets/52c5e581-f21c-4da9-9e81-25f535157ce4" />
+
 (https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/archives/enumeration.tar)
 
 
@@ -1299,6 +1300,7 @@ Because GZIP compresses individual files rather than directories, TAR is used fi
 **Screenshot:**
 
 <img width="1538" height="480" alt="image" src="https://github.com/user-attachments/assets/70a0d87a-4289-4ffd-844c-adcf014d7fd8" />
+
 (https://github.com/Christopher-Lavalette/SEC-335/blob/main/Linux-Host_Enumeration/archives/enumeration.tar.gz)
 
 
