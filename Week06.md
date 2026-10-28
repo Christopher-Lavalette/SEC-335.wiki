@@ -351,7 +351,7 @@ The exploit successfully elevated the Meterpreter session to SYSTEM.
 
 The root cause is the Windows Installer configuration allowing installation packages to execute with elevated privileges. When the required policy configuration is present, a lower-privileged user can abuse Windows Installer functionality to obtain elevated execution.
 
-<img width="898" height="496" alt="image" src="https://github.com/user-attachments/assets/f8d55927-e2d5-4328-aff7-47f81e20f1aa" />
+<img width="892" height="428" alt="image" src="https://github.com/user-attachments/assets/4ccbc444-1180-447f-967c-daa59465165a" />
 
 After obtaining SYSTEM access, Volume Shadow Copy functionality was tested. The `vssadmin` executable was accessed through the `Sysnative` path because the standard `vssadmin` command was not directly recognized in the session.
 
