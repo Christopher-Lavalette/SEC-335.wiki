@@ -31,3 +31,6 @@ The "download.sh" script that downloads the file hosted on the C2 server called 
 
 
 <img width="1553" height="772" alt="image" src="https://github.com/user-attachments/assets/d785f0b1-9e4e-4a27-8901-bb85bb9c501b" />
+
+<img width="579" height="381" alt="image" src="https://github.com/user-attachments/assets/4144d4e6-8ab4-4c7e-96fe-106015ba827d" />
+
