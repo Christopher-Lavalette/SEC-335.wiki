@@ -28,3 +28,6 @@ fi
 
 ```
 The "download.sh" script that downloads the file hosted on the C2 server called "backdoor" and renames it to "report" on the container.
+
+
+<img width="1553" height="772" alt="image" src="https://github.com/user-attachments/assets/d785f0b1-9e4e-4a27-8901-bb85bb9c501b" />
