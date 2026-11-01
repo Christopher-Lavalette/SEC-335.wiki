@@ -5,6 +5,6 @@ Image showing part 1 requirements, obtaining christopher-lavalette-easyteir.serv
 Image showing the two easytier-cli peers
 
 Part 2
-<img width="1711" height="693" alt="image" src="https://github.com/user-attachments/assets/0452075e-1084-4c64-9201-3ee715abfc15" />
+<img width="1781" height="633" alt="image" src="https://github.com/user-attachments/assets/2c20dcd7-39ea-4b4a-8931-2a10383c5121" />
 Screenshot showing the creation of backdoor 
 
