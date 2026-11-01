@@ -34,3 +34,21 @@ The "download.sh" script that downloads the file hosted on the C2 server called 
 
 <img width="579" height="381" alt="image" src="https://github.com/user-attachments/assets/4144d4e6-8ab4-4c7e-96fe-106015ba827d" />
 
+## Part 2 – Backdoor an Application
+
+### Meterpreter Enumeration Comparison
+
+| Meterpreter command | Worked on Linux? (Y/N) | Notes |
+|---|---|---|
+| `post/windows/gather/enum_shares` | N | Windows-specific module. Reported no network shares, then failed because Linux Meterpreter does not support the required Windows SID functionality. |
+| `post/windows/gather/enum_patches` | N | Windows-specific module. Failed because the Linux session does not support the Windows ExtAPI WMI queries required to enumerate installed patches. |
+| `post/windows/gather/enum_services` | N | Windows-specific module. Searched for Windows services but found zero matching services on the Linux target. |
+| `post/windows/gather/enum_logged_on_users` | N | Windows-specific module. The session lacked the Windows registry and Railgun features required for this enumeration. |
+| `post/windows/gather/enum_applications` | N | Windows-specific module. Attempted to enumerate installed applications using Windows-specific functionality and returned an empty application list. |
+| `post/windows/gather/enum_computers` | N | Windows-specific module. Failed because the Linux target was not part of a Windows domain, so the module could not retrieve a domain name. |
+
+### Explanation
+
+The six Windows enumeration modules were incompatible with the Linux Meterpreter session. Although Meterpreter is available on both Windows and Linux, its supported features differ between operating systems. Windows enumeration modules rely on functionality such as the Windows registry, WMI, Railgun, and Windows domain information, which are not available in a Linux session.
+
+The results demonstrate that enumeration commands are operating-system-specific, even when the same Meterpreter interface is used.
