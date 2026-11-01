@@ -34,7 +34,7 @@ The "download.sh" script that downloads the file hosted on the C2 server called 
 
 <img width="579" height="381" alt="image" src="https://github.com/user-attachments/assets/4144d4e6-8ab4-4c7e-96fe-106015ba827d" />
 
-## Part 2 – Backdoor an Application
+<img width="2568" height="975" alt="image" src="https://github.com/user-attachments/assets/dc867d6f-95d1-4d4e-9e3f-e0d83de23c19" />
 
 ### Meterpreter Enumeration Comparison
 
