@@ -67,10 +67,13 @@ Part 3
   </a>
 </p>
 
+This is the full video showcasing part 3
+
 
 Part 4
 <img width="2202" height="1067" alt="image" src="https://github.com/user-attachments/assets/67de0bc9-8372-4c8c-b133-fe8fec15fa1b" />
+This screenshot shows a sucessful connection to the container using the "ssh_login" metasploit module. 
 
 Part 5
 <img width="2416" height="1289" alt="image" src="https://github.com/user-attachments/assets/351171eb-66a4-455c-b229-df768f9dff6e" />
-
+This screenshot, aswell as the clean-up part of the part 3 video, show a fully reset container with any backdoored files being reverted along with other requested changes.
