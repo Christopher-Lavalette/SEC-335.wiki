@@ -6,9 +6,11 @@ Image showing the two easytier-cli peers
 
 Part 2
 <img width="1855" height="921" alt="image" src="https://github.com/user-attachments/assets/a255a170-6841-4c2b-9c4e-6f13cf56e03b" />
-Screenshot showing the creation of backdoor 
+Screenshot showing the creation of the "backdoor" backdoor file. 
 
 <img width="558" height="334" alt="image" src="https://github.com/user-attachments/assets/a3687d24-1578-4316-9e8d-99d89dc2b937" />
+Screenshot of the "download.sh" script which downloads "backdoor" as "report" to simulate a scenario in which a file was used to install a trojan-ized piece of malware.
+
 
 ```bash
 
@@ -31,10 +33,15 @@ The "download.sh" script that downloads the file hosted on the C2 server called 
 
 
 <img width="1553" height="772" alt="image" src="https://github.com/user-attachments/assets/d785f0b1-9e4e-4a27-8901-bb85bb9c501b" />
+This screenshot shows the successful run of "download.sh" and the download of the "backdoor" file as "report" from the C2 system's http server. The "report" file immediately runs after download as seen in the meterpreter session. 
 
 <img width="579" height="381" alt="image" src="https://github.com/user-attachments/assets/4144d4e6-8ab4-4c7e-96fe-106015ba827d" />
+This file shows the sucessful access of the container through meterpreter showing the ws-15 hostname linked to the connection. 
+
 
 <img width="2568" height="975" alt="image" src="https://github.com/user-attachments/assets/dc867d6f-95d1-4d4e-9e3f-e0d83de23c19" />
+This screenshot shows the 6 different enumeration commands ran for testing. Results are written below.
+
 
 ### Meterpreter Enumeration Comparison
 
@@ -52,9 +59,21 @@ The "download.sh" script that downloads the file hosted on the C2 server called 
 The six Windows enumeration modules were incompatible with the Linux Meterpreter session. Although Meterpreter is available on both Windows and Linux, its supported features differ between operating systems. Windows enumeration modules rely on functionality such as the Windows registry, WMI, Railgun, and Windows domain information, which are not available in a Linux session.
 
 The results demonstrate that enumeration commands are operating-system-specific, even when the same Meterpreter interface is used.
+
 Part 3
+<p align="center"> <a href="https://www.youtube.com/watch?v=-oSlfxLWAas"> <img src="https://img.youtube.com/vi/-oSlfxLWAas/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #1 each required aspect for the video is broken off into separate videos as asked below: </strong> </p>
 
 [Youtube](https://www.youtube.com/watch?v=g2VkU_eDNSE)
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=g2VkU_eDNSE">
+    <img src="https://img.youtube.com/vi/g2VkU_eDNSE/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" />
+  </a>
+</p>
+
+<p align="center">
+  <strong>Watch the SEC-335 Microsoft Word Macro Creation and Delivery video.</strong>
+</p>
 
 Part 4
 <img width="2202" height="1067" alt="image" src="https://github.com/user-attachments/assets/67de0bc9-8372-4c8c-b133-fe8fec15fa1b" />
