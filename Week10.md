@@ -135,7 +135,7 @@ The screenshot, along with the cleanup portion of the Part 3 video, demonstrates
 Completing this step ensured that the lab environment was returned to a clean state rather than being left with the modifications introduced during testing.
 
 
-## Overall Lab Conclusion
+## Reflection
 
 This lab demonstrated several important concepts related to system configuration, network connectivity, file delivery, remote access, enumeration, and environment cleanup.
 
@@ -145,4 +145,4 @@ The enumeration portion highlighted the importance of operating system compatibi
 
 The SSH portion provided an additional example of remote access through a different protocol, while the final cleanup step demonstrated the importance of restoring the environment after completing security testing.
 
-Taken together, these activities reinforced the importance of understanding the target operating system, selecting appropriate tools, verifying results, and properly cleaning up after a security assessment.
+These activities put together, reinforced the importance of understanding the target operating system, selecting appropriate tools, verifying results, and properly cleaning up after security testing.
