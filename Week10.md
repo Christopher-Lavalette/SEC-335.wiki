@@ -56,3 +56,7 @@ The results demonstrate that enumeration commands are operating-system-specific,
 
 Part 4
 <img width="2202" height="1067" alt="image" src="https://github.com/user-attachments/assets/67de0bc9-8372-4c8c-b133-fe8fec15fa1b" />
+
+Part 5
+<img width="2416" height="1289" alt="image" src="https://github.com/user-attachments/assets/351171eb-66a4-455c-b229-df768f9dff6e" />
+
