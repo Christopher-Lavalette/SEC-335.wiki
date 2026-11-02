@@ -61,19 +61,12 @@ The six Windows enumeration modules were incompatible with the Linux Meterpreter
 The results demonstrate that enumeration commands are operating-system-specific, even when the same Meterpreter interface is used.
 
 Part 3
-<p align="center"> <a href="https://www.youtube.com/watch?v=-oSlfxLWAas"> <img src="https://img.youtube.com/vi/-oSlfxLWAas/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" /> </a> </p> <p align="center"> <strong> This is the full video for Task #1 each required aspect for the video is broken off into separate videos as asked below: </strong> </p>
-
-[Youtube](https://www.youtube.com/watch?v=g2VkU_eDNSE)
-
 <p align="center">
   <a href="https://www.youtube.com/watch?v=g2VkU_eDNSE">
     <img src="https://img.youtube.com/vi/g2VkU_eDNSE/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" />
   </a>
 </p>
 
-<p align="center">
-  <strong>Watch the SEC-335 Microsoft Word Macro Creation and Delivery video.</strong>
-</p>
 
 Part 4
 <img width="2202" height="1067" alt="image" src="https://github.com/user-attachments/assets/67de0bc9-8372-4c8c-b133-fe8fec15fa1b" />
