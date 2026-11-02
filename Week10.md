@@ -137,12 +137,4 @@ Completing this step ensured that the lab environment was returned to a clean st
 
 ## Reflection
 
-This lab demonstrated several important concepts related to system configuration, network connectivity, file delivery, remote access, enumeration, and environment cleanup.
-
-The initial EasyTier configuration established the networking environment and verified peer connectivity. The subsequent file delivery demonstration illustrated how a remotely hosted file could be transferred to a target container and how its execution could result in a remote session.
-
-The enumeration portion highlighted the importance of operating system compatibility when selecting post-exploitation modules. Specifically, the testing demonstrated that Windows-specific enumeration modules do not necessarily function within a Linux Meterpreter session, even when a connection has already been established.
-
-The SSH portion provided an additional example of remote access through a different protocol, while the final cleanup step demonstrated the importance of restoring the environment after completing security testing.
-
-These activities put together, reinforced the importance of understanding the target operating system, selecting appropriate tools, verifying results, and properly cleaning up after security testing.
+This lab provided valuable hands-on experience with network configuration, remote access, file delivery, enumeration, and system cleanup. Configuring EasyTier demonstrated the importance of establishing reliable network connectivity before conducting security testing. The file delivery and backdooring exercises highlighted how malicious files can be disguised as legitimate downloads and the risks associated with untrusted software. Testing the Windows-specific Meterpreter modules against a Linux container was particularly useful because it demonstrated the importance of operating system compatibility when selecting security tools. The SSH exercise also provided experience with an alternative method of remote access. Finally, the cleanup process reinforced the importance of restoring systems to their original state after testing. This lab has helped strengthen my understanding of common security testing techniques, tool limitations, and the importance of properly managing and securing systems throughout an assessment.
