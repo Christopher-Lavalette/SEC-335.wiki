@@ -17,17 +17,6 @@ All of the Requirements for Task 4 have been bundled into the one video listed b
 
 <div align="center">
 
-
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=g2VkU_eDNSE">
-    <img src="https://img.youtube.com/vi/g2VkU_eDNSE/maxresdefault.jpg" alt="Watch SEC-335 Microsoft Word Macro Creation and Delivery" width="800" />
-  </a>
-</p>
-
-<p align="center">
-  <strong>Watch the SEC-335 Microsoft Word Macro Creation and Delivery video.</strong>
-</p>
-
 [Link to FULL Video](https://www.youtube.com/watch?v=-oSlfxLWAas)
 
 Tech Journal Submission - Submit the following: 
