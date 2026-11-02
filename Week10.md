@@ -52,7 +52,9 @@ The "download.sh" script that downloads the file hosted on the C2 server called 
 The six Windows enumeration modules were incompatible with the Linux Meterpreter session. Although Meterpreter is available on both Windows and Linux, its supported features differ between operating systems. Windows enumeration modules rely on functionality such as the Windows registry, WMI, Railgun, and Windows domain information, which are not available in a Linux session.
 
 The results demonstrate that enumeration commands are operating-system-specific, even when the same Meterpreter interface is used.
+Part 3
 
+[Youtube](https://www.youtube.com/watch?v=g2VkU_eDNSE)
 
 Part 4
 <img width="2202" height="1067" alt="image" src="https://github.com/user-attachments/assets/67de0bc9-8372-4c8c-b133-fe8fec15fa1b" />
