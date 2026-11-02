@@ -99,7 +99,7 @@ Overall, this portion of the lab demonstrated the importance of understanding op
 
 The video below provides the full demonstration associated with Part 3 of the lab.
 
-[![Watch SEC-335 Microsoft Word Macro Creation and Delivery](https://img.youtube.com/vi/g2VkU_eDNSE/maxresdefault.jpg)](https://www.youtube.com/watch?v=g2VkU_eDNSE)
+[![Watch Linux Backdoor a .deb Package](https://img.youtube.com/vi/g2VkU_eDNSE/maxresdefault.jpg)](https://www.youtube.com/watch?v=g2VkU_eDNSE)
 
 [Watch the full video on YouTube](https://www.youtube.com/watch?v=g2VkU_eDNSE)
 
