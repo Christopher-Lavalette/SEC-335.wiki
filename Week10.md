@@ -16,7 +16,7 @@ Establishing and verifying these peer connections is important because it confir
 
 ![EasyTier CLI peers](https://github.com/user-attachments/assets/ae56cfc4-3675-47a4-889f-48c762b9464d)
 
-## Part 2 – Backdoor Creation and Delivery Demonstration
+## Part 2 – Backdoor Creation and Metasploit Module Changes Between Different Operating Systems.
 
 The second part of the lab involved creating a file named `backdoor` and demonstrating a simulated malware delivery scenario. The objective was to illustrate how a file hosted on a remote HTTP server could be downloaded onto another system under a different filename.
 
@@ -26,19 +26,11 @@ The screenshot below shows the creation of the `backdoor` file.
 
 ### Download Script
 
-A script named `download.sh` was used to demonstrate the file download process. The script was designed to retrieve the remotely hosted file and save it locally under the name `report`.
+A script named `download.sh` was used to demonstrate the file download process. The script was designed to retrieve the remotely hosted `backdoor` file and save it locally under the name `report`.
 
 The screenshot below shows the `download.sh` script.
 
 ![Download script](https://github.com/user-attachments/assets/a3687d24-1578-4316-9e8d-99d89dc2b937)
-
-The script's purpose was to demonstrate several stages of a file delivery process:
-
-- **Download:** Retrieve the remotely hosted file through an HTTP request.
-- **File naming:** Save the downloaded file as `report`.
-- **Download verification:** Check whether the download operation completed successfully.
-- **Execution permissions:** Demonstrate the permission changes associated with making a downloaded file executable.
-- **Execution attempt:** Illustrate the transition from downloading a file to attempting to run it.
 
 This scenario demonstrates why downloading files from untrusted sources can introduce security risks. A file presented under an ordinary name, such as `report`, may not necessarily be a legitimate document or application.
 
@@ -50,15 +42,10 @@ The file was saved locally as `report`. The resulting Meterpreter session demons
 
 ![Successful download and Meterpreter session](https://github.com/user-attachments/assets/d785f0b1-9e4e-4a27-8901-bb85bb9c501b)
 
-The next screenshot provides additional evidence of the resulting access. The Meterpreter session identifies the connected container using the hostname `ws-15`.
-
-This is significant because it provides an additional point of verification beyond the download itself. The presence of the session and the displayed hostname demonstrate that the lab environment reached the expected connected state.
 
 ![Meterpreter session showing ws-15 hostname](https://github.com/user-attachments/assets/4144d4e6-8ab4-4c7e-96fe-106015ba827d)
 
-## Part 3 – Meterpreter Enumeration and Operating System Compatibility
-
-The third part of the lab examined the behavior of Meterpreter enumeration modules when used against a Linux target.
+This screenshot provides additional evidence of the resulting access. The Meterpreter session identifies the connected container using the hostname `ws-15` revealing a successful connection, allowing for the enumeration of the WS-15 container.
 
 Enumeration is an important component of security testing because it involves gathering information about a system after access has been established. Depending on the operating system, this information can include running services, installed applications, logged-on users, network shares, system updates, and domain information.
 
@@ -108,6 +95,15 @@ The enumeration results reinforce several important concepts:
 
 Overall, this portion of the lab demonstrated the importance of understanding operating system compatibility when selecting security testing tools and interpreting their results.
 
+## Part 3: Backdooring a .deb Package
+
+The video below provides the full demonstration associated with Part 3 of the lab.
+
+[![Watch SEC-335 Microsoft Word Macro Creation and Delivery](https://img.youtube.com/vi/g2VkU_eDNSE/maxresdefault.jpg)](https://www.youtube.com/watch?v=g2VkU_eDNSE)
+
+[Watch the full video on YouTube](https://www.youtube.com/watch?v=g2VkU_eDNSE)
+
+
 ## Part 4 – SSH Connectivity
 
 The fourth part of the lab involved establishing an SSH connection to the container using the Metasploit `ssh_login` module.
@@ -138,13 +134,6 @@ The screenshot, along with the cleanup portion of the Part 3 video, demonstrates
 
 Completing this step ensured that the lab environment was returned to a clean state rather than being left with the modifications introduced during testing.
 
-## Video Demonstration
-
-The video below provides the full demonstration associated with Part 3 of the lab.
-
-[![Watch SEC-335 Microsoft Word Macro Creation and Delivery](https://img.youtube.com/vi/g2VkU_eDNSE/maxresdefault.jpg)](https://www.youtube.com/watch?v=g2VkU_eDNSE)
-
-[Watch the full video on YouTube](https://www.youtube.com/watch?v=g2VkU_eDNSE)
 
 ## Overall Lab Conclusion
 
