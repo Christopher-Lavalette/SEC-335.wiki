@@ -91,7 +91,7 @@ Screenshot showing the Swift_TransportException (530) webpage that appears from 
 
 Step 4
 
-<img width="1771" height="1076" alt="image" src="https://github.com/user-attachments/assets/3a70817f-c147-4c80-aaba-234c45f6d0d9" />
+<img width="1657" height="983" alt="image" src="https://github.com/user-attachments/assets/ca8a0d6b-6041-4bcd-81fb-5561d3344484" />
 
 Screenshot showing the alert popup "Test" when using reflected XSS in the URL.
 
