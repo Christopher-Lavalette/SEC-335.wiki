@@ -98,3 +98,23 @@ Screenshot showing the alert popup "test" when using reflected XSS in the URL.
 <img width="1609" height="1116" alt="image" src="https://github.com/user-attachments/assets/81b81d66-2bdb-4322-b301-cd0fbf9e7538" />
 This screenshot shows the unescaped input in the html.
 
+Step 5:
+<img width="1773" height="839" alt="image" src="https://github.com/user-attachments/assets/141d0ce5-57d0-4e0b-8286-bed025a2860a" />
+Screenshot showing the SQL ' OR '1'='1'# input into the email field with a random password entered
+
+``` bash
+
+' OR '1'='1'#
+
+```
+
+<img width="1867" height="607" alt="image" src="https://github.com/user-attachments/assets/f9602707-eb0f-4af4-86a7-ee659997d3b8" />
+
+Screenshot showing the login to Marcus Holloway after using the command 
+
+<img width="1837" height="644" alt="image" src="https://github.com/user-attachments/assets/1242dca0-a885-4fc4-ac3b-716dae841a94" />
+Screenshot showing the login to Anita Deshmukh after using the command. 
+
+
+
+
