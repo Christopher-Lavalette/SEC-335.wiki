@@ -1,13 +1,12 @@
 # eLECTRA Web Application Penetration Test
 
+** Christopher Lavalette - SEC-335 **
 **Lab:** eLECTRA Online Electricity Billing Portal (isolated classroom LAN)
 **Target:** `192.168.77.80`
 **Scope:** Authorized lab exercise classroom LAN only, no external targets
-**Tools used:** Burp Suite (Community), Nikto, sqlmap, Firefox DevTools, nano
+**Tools used:** Burp Suite (Community), Nikto, sqlmap, Firefox DevTools, VI
+** 11/09/2026 **
 
-This repository documents a full-chain web application assessment of the eLECTRA billing portal, a deliberately vulnerable Laravel-style application built to teach the core methodology behind real-world web app pentesting: map first, probe every input, and let the application's own errors and inconsistencies point you toward the next weakness. Rather than jumping straight to known exploits, this assessment followed the standard loop **map → authenticate → probe → tamper → upload → review → chain** treating each vulnerability class as a stepping stone toward the next rather than an isolated finding.
-
-The chain covered here moves from passive reconnaissance, to authentication bypass via SQL injection, to full remote code execution through two independent file upload flaws. Each section below explains not just *what* was done, but *why* it worked the specific coding or configuration mistake that opened the door.
 
 ## Summary of Findings
 
