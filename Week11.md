@@ -2,6 +2,35 @@
 Screenshot showing BurpSuite intercepting the http request to lab target at http://192.168.77.80.
 
 Part 2:
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-9ff7f8d2-7fff-eb50-8400-7aee247cd8a0"><div dir="ltr" style="margin-left:-66pt;" align="left">
+  |   |   |   |  
+-- | -- | -- | -- | --
+Endpoint | Method | Who | Where in UI | Interesting input
+/login | GET | anyone | login, customer login | Email Address, Password
+/regiester | GET | anyone | New connection, Register | Name, Email address, Connection ID, Address, Password, Confirm Password.
+/lookup | GET | anyone | Bill lookup | Connection ID
+/quick/check | GET | anyone | Quick check | Connection ID
+/admin/login | GET | anyone | Staff login, staff | Email Address, Password
+/home | GET | customer | My dashboard | n/a
+/home/pay | GET | customer | My dashboard > Pay now | n/a
+/home/pdf | POST | customer | My dashboard > Download | n/a
+/home/profile | GET | customer | My account | Full Name, Email Address, Billing Address, New password.
+/home/upload | GET | customer | Upload Documents | Document Upload, Photo Upload.
+/admin | GET | admin | Admin dashboard | Add New Bill:Customer ID, Initial reading, Final reading, Month (Fixed options [January-December]), Year (Fixed options [2015-2029]).Update Rate:New rate
+/admin/customers | GET | admin | Customers | Name, email, address
+/admin/tools,/admin/tools/ping | GET | admin | Diagnostics | IP address
+/admin/login, | POST | anyone | Staff | Email Address, Password
+/admin/logout | POST | admin | Staff Logout | n/a
+/password/reset | GET | anyone | Login > “forgot your password?” | Email Address
+/password/email | POST | anyone(need accepted email) | Send Password Reset Link | Using the provided m.halloway account will provide a Swift_transportException error.
+
+</div><br /></b><!--EndFragment-->
+</body>
+</html>
+
 <img width="1623" height="904" alt="image" src="https://github.com/user-attachments/assets/2221105d-7c49-437f-823b-654eb1f9c07c" />
 Screenshot showing `/install-notes.txt` a document with information for logging into the billing operations manager, support suppervisor, and database. 
 
