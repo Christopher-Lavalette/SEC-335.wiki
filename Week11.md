@@ -21,4 +21,4 @@ Screenshot showing `robots.txt` a file that is for telling web scrappers and aut
 
 <img width="1858" height="1114" alt="image" src="https://github.com/user-attachments/assets/783f15f1-81fe-4a05-b31d-bbeabca3a9e1" />
 
-Screenshot showing the webpage that appears from `/password/reset` at `/password/email` once an accepted email is entered into the password reset. 
+Screenshot showing the Swift_TransportException (530) webpage that appears from `/password/reset` at `/password/email` once an accepted email is entered into the password reset. 
