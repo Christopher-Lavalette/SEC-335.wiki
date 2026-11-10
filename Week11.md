@@ -9,23 +9,6 @@ This repository documents a full-chain web application assessment of the eLECTRA
 
 The chain covered here moves from passive reconnaissance, to authentication bypass via SQL injection, to full remote code execution through two independent file upload flaws. Each section below explains not just *what* was done, but *why* it worked  the specific coding or configuration mistake that opened the door.
 
----
-
-## Table of Contents
-
-- [Summary of Findings](#summary-of-findings)
-- [1. Reconnaissance](#1-reconnaissance)
-- [2. Application Mapping](#2-application-mapping)
-- [3. Information Disclosure](#3-information-disclosure)
-- [4. Reflected XSS](#4-reflected-xss)
-- [5. SQL Injection  Authentication Bypass](#5-sql-injection--authentication-bypass)
-- [6. Unrestricted File Upload → RCE (.htaccess Handler Hijacking)](#6-unrestricted-file-upload--rce-htaccess-handler-hijacking)
-- [7. SQL Injection  Automated Extraction with sqlmap](#7-sql-injection--automated-extraction-with-sqlmap)
-- [8. Upload Filter Bypass (.phtml)](#8-upload-filter-bypass-phtml)
-- [Key Takeaways](#key-takeaways)
-
----
-
 ## Summary of Findings
 
 The table below gives a quick-glance view of everything uncovered during this assessment, roughly ordered by how they were chained together rather than strict severity. Several of these findings compound one another  for instance, the leaked admin credentials in Finding #1 made it trivial to reach the staff-only Diagnostics tooling that several later findings depend on.
@@ -176,9 +159,9 @@ In a real attack scenario, this kind of reflected XSS would typically be weaponi
 
 ---
 
-## 5. SQL Injection  Authentication Bypass
+## 5. SQL Injection Authentication Bypass
 
-This is the finding that unlocked most of what follows. Both the customer and staff login forms build their backend SQL queries by directly concatenating user-submitted input into the query string, rather than using parameterized queries or prepared statements. In practice, that means whatever you type into the Email field doesn't just get *compared against* the database  it becomes part of the SQL command itself.
+This is the finding that unlocked most of what follows. Both the customer and staff login forms build their backend SQL queries by directly concatenating user-submitted input into the query string, rather than using parameterized queries or prepared statements. In practice, that means whatever you type into the Email field doesn't just get *compared against* the database it becomes part of the SQL command itself.
 
 The classic always-true payload exploits this directly: by closing out the intended string early and appending a condition that's always true, followed by a comment marker to neutralize the rest of the original query (including the password check), the login logic can be tricked into returning a valid user row without ever supplying a correct password.
 
@@ -202,7 +185,7 @@ Gaining unauthenticated staff access here is a significant pivot point: it opens
 
 ---
 
-## 6. Unrestricted File Upload → RCE (.htaccess Handler Hijacking)
+## 6. .htaccess Handler Hijacking
 
 This is the most impactful finding in the assessment, and it came from chaining together two separate weaknesses rather than exploiting a single obvious bug. The profile photo upload form filters uploaded files purely by **filename** against a blacklist of known-bad extensions  it never inspects the actual file content, and critically, the upload directory itself still honors per-directory Apache configuration overrides. That second detail is what makes this attack possible at all: if `AllowOverride` were disabled for the uploads directory, none of what follows would work.
 
@@ -228,7 +211,7 @@ The root cause here isn't really "the `.htaccess` was uploaded"  it's that an ex
 
 ---
 
-## 7. SQL Injection  Automated Extraction with sqlmap
+## 7. SQLmap Automation
 
 With manual injection already confirmed on the `connection` parameter of `/lookup`, the natural next step was to hand the tedious parts off to **sqlmap**  it's far faster and more thorough at enumerating database structure and dumping data than doing it by hand with `UNION SELECT` payloads one field at a time. That said, sqlmap's output is only useful if you actually read it critically rather than just letting it run; each step below was verified against what the tool reported before moving to the next.
 
