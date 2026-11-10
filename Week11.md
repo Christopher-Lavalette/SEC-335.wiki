@@ -4,10 +4,10 @@
 
 **Class:** SEC-335
 
+**Lab:** eLECTRA Online Electricity Billing Portal (isolated classroom LAN)
+
 **Date:** 11/09/2026
 
-
-**Lab:** eLECTRA Online Electricity Billing Portal (isolated classroom LAN)
 
 **Target:** `192.168.77.80`
 
