@@ -17,3 +17,8 @@ It is also important to note that once signed into an admin account, using the s
 <img width="1169" height="484" alt="image" src="https://github.com/user-attachments/assets/c3ea3163-c8fb-4e6d-a05c-fa7429a67903" />
 
 Screenshot showing `robots.txt` a file that is for telling web scrappers and automated search engines to ignore the `/uploads/`, `/backup/`, and `/install-notes.txt` webpages. 
+
+
+<img width="1858" height="1114" alt="image" src="https://github.com/user-attachments/assets/783f15f1-81fe-4a05-b31d-bbeabca3a9e1" />
+
+Screenshot showing the webpage that appears from `/password/reset` at `/password/email` once an accepted email is entered into the password reset. 
