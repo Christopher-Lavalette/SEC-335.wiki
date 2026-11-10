@@ -324,6 +324,6 @@ Stepping back from the individual findings, a few broader lessons stand out that
 - **Secrets don't belong in the web root, ever not even temporarily.** `install-notes.txt` alone handed over two working admin accounts before a single exploit was run. Deployment artifacts like this should never ship to a production (or production-like) environment in the first place.
 - **Uploaded files should never be stored somewhere the web server will execute them**, and directories accepting user uploads should have `AllowOverride None` set so that a malicious `.htaccess` can't redefine server behavior for everyone else sharing that directory.
 
-Taken as a whole, this assessment reinforces a pattern that holds true well beyond this specific lab: individually "minor" issues a leftover file, a missing header, a blacklist instead of an allow-list rarely cause damage on their own, but chained together they add up to complete compromise. The real value of a methodology like the one used here isn't finding any single bug; it's refusing to stop at the first one.
+Taken as a whole, this assessment reinforces a pattern that holds true well beyond this specific lab: individually "minor" issues a leftover file, a missing header, a blacklist instead of an allow-list rarely cause damage on their own, but chained together they add up to complete compromise.
 
 
