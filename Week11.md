@@ -2,22 +2,18 @@
 
 **Name:** Christopher Lavalette 
 
-
 **Class:** SEC-335
+
+**Date:** 11/09/2026
+
 
 **Lab:** eLECTRA Online Electricity Billing Portal (isolated classroom LAN)
 
-
 **Target:** `192.168.77.80`
-
 
 **Scope:** Authorized lab exercise classroom LAN only, no external targets
 
-
 **Tools used:** Burp Suite (Community), Nikto, sqlmap, Firefox DevTools, VI
-
-
-**Date:** 11/09/2026
 
 
 ## Summary of Findings
