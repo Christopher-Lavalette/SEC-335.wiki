@@ -91,9 +91,9 @@ Screenshot showing the Swift_TransportException (530) webpage that appears from 
 
 Step 4
 
-<img width="1657" height="983" alt="image" src="https://github.com/user-attachments/assets/ca8a0d6b-6041-4bcd-81fb-5561d3344484" />
+<img width="1691" height="961" alt="image" src="https://github.com/user-attachments/assets/b01378c2-6d8a-4150-9b2f-7f85a699f2f5" />
 
-Screenshot showing the alert popup "Test" when using reflected XSS in the URL.
+Screenshot showing the alert popup "test" when using reflected XSS in the URL.
 
 <img width="1609" height="1116" alt="image" src="https://github.com/user-attachments/assets/81b81d66-2bdb-4322-b301-cd0fbf9e7538" />
 This screenshot shows the unescaped input in the html.
