@@ -116,5 +116,18 @@ Screenshot showing the login to Marcus Holloway after using the command
 Screenshot showing the login to Anita Deshmukh after using the command. 
 
 
+Step 6 - 16
+<img width="1382" height="852" alt="image" src="https://github.com/user-attachments/assets/023ae999-b874-438b-8646-6b237741ba67" />
+
+Photo showing the .htaccess file being successfully uploaded
+
+<img width="1421" height="833" alt="image" src="https://github.com/user-attachments/assets/bf67bb18-8753-49d3-bc0a-674f1871eac8" />
+screenshot showing the note.txt file being successfully uploaded.
+
+
+<img width="1263" height="441" alt="image" src="https://github.com/user-attachments/assets/1c71ce4c-8eab-4b05-a267-d3e842ced396" />
+Screenshot showing the output of the `/note.txt?cmd=id` url being accessed along with the expected results. of `Uid=33(www-data) gid=33(www-data) groups=33(ww-data)`
+
+
 
 
