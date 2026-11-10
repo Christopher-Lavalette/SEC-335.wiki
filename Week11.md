@@ -88,3 +88,13 @@ Screenshot showing `robots.txt` a file that is for telling web scrappers and aut
 <img width="1858" height="1114" alt="image" src="https://github.com/user-attachments/assets/783f15f1-81fe-4a05-b31d-bbeabca3a9e1" />
 
 Screenshot showing the Swift_TransportException (530) webpage that appears from `/password/reset` at `/password/email` once an accepted email is entered into the password reset. 
+
+Step 4
+
+<img width="1771" height="1076" alt="image" src="https://github.com/user-attachments/assets/3a70817f-c147-4c80-aaba-234c45f6d0d9" />
+
+Screenshot showing the alert popup "Test" when using reflected XSS in the URL.
+
+<img width="1609" height="1116" alt="image" src="https://github.com/user-attachments/assets/81b81d66-2bdb-4322-b301-cd0fbf9e7538" />
+This screenshot shows the unescaped input in the html.
+
