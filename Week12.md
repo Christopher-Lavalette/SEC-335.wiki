@@ -68,4 +68,6 @@ Screenshot showing the contents of `/studentdoc/` a directory containing 5 diffe
 
 Screenshot showing the `/studentpic/` directory containing four (4) pictures of the students. 
 
+<img width="1618" height="965" alt="image" src="https://github.com/user-attachments/assets/92cb6534-0781-41f7-834b-b52e05cf93d2" />
 
+Screenshot showing the contents of the `/studentproof/` directory containing 6 files:  a directory containing 5 different files: `4th_Sem_TT_CSE.pdf` a file containing time tables for the 2014 - 2015 period. `Module-3.pdf` JavaScript Pages - Student Classwork . `singature.png` a png image with an image of a singature. `Thank-you-blue-banner.png` an image of a blue banner with white words saying "THANK YOU". `boolean_algebra.pdf` is a pdf file of algebra math homework. `thank-you-blue-ring-banner-horizontal-image-text-over-white-background-41258632.jpg` is an image file showing blue text saying "Thank You" in cursive, with blue circles ranging in various sizes next to the text. 
