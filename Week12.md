@@ -63,3 +63,7 @@ Screenshot showing the `install-notes.txt` file, a left over file containing the
 <img width="1043" height="853" alt="image" src="https://github.com/user-attachments/assets/3078e2ec-ee7f-42eb-8a83-ad6823e0c5d5" />
 
 Screenshot showing the contents of `/studentdoc/` a directory containing 5 different files: `4th_Sem_TT_CSE.pdf` a file containing time tables for the 2014 - 2015 period. `CSE_Batch_SYLLABUS.pdf` containing class registration and syllabus information. `Module-2.pdf` Web Application Basics - Student Classwork. `Module-3.pdf` JavaScript Pages - Student Classwork . `cse_4thyear.pdf` containing class registration and syllabus information for the 4th years.
+
+<img width="1330" height="794" alt="image" src="https://github.com/user-attachments/assets/e0c1919a-5515-4b2f-9080-c18fa973a65a" />
+
+Screenshot showing four (4) pictures of the students. 
