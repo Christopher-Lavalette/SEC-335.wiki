@@ -59,3 +59,7 @@ Screenshot showing the `192.168.77.90/robots.txt` file. Inside the file is a ref
 <img width="1080" height="780" alt="image" src="https://github.com/user-attachments/assets/1b6a832e-48c6-4335-9273-08654f67ad5e" />
 
 Screenshot showing the `install-notes.txt` file, a left over file containing the login credentials for multiple accounts, including, `Admission manager  : AD00000001 / admin`, `Assistant manager  : AD00002   / QCoxFrwx`, and ` Database: MySQL on localhost - user: root  password: (none) - schema: oas`
+
+<img width="1043" height="853" alt="image" src="https://github.com/user-attachments/assets/3078e2ec-ee7f-42eb-8a83-ad6823e0c5d5" />
+
+Screenshot showing the contents of `/studentdoc/` a directory containing 5 different files: `4th_Sem_TT_CSE.pdf` a file containing time tables for the 2014 - 2015 period. `CSE_Batch_SYLLABUS.pdf` containing class registration and syllabus information. `Module-2.pdf` Web Application Basics - Student Classwork. `Module-3.pdf` JavaScript Pages - Student Classwork . `cse_4thyear.pdf` containing class registration and syllabus information for the 4th years.
