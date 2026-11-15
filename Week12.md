@@ -81,3 +81,7 @@ Screenshot showing the contents of the `/studentproof/` directory containing 6 f
 
 Picture showing the confirmation page accessed when entering accepted information into the sign up page.
 Notice the given user ID of `CUTM00016` and password of `RVtI6yj5`
+
+<img width="1090" height="1086" alt="image" src="https://github.com/user-attachments/assets/7a65e6dd-a167-49ba-b88b-bef376f238d7" />
+
+Screenshot showing the `/admsnform.php` accessed when logging in with the previously obtained credentials. 
