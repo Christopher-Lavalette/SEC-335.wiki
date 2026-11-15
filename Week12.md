@@ -84,4 +84,8 @@ Notice the given user ID of `CUTM00016` and password of `RVtI6yj5`
 
 <img width="1090" height="1086" alt="image" src="https://github.com/user-attachments/assets/7a65e6dd-a167-49ba-b88b-bef376f238d7" />
 
-Screenshot showing the `/admsnform.php` accessed when logging in with the previously obtained credentials. 
+Screenshot showing the `/admsnform.php` accessed when logging in with the previously obtained credentials. *I noticed when entering in information into the webpages fields, there did not appear to be an actual check for the boxes, it gave me a popup, however the page continued with false information such as phone numbers being listed as 12, which casued a pop-up stating to check the phone number format before accepting it regardless. *
+
+<img width="1518" height="1059" alt="image" src="https://github.com/user-attachments/assets/8d8262ce-1a31-4af0-9575-e210be18be01" />
+
+Screenshot of `documents.php` a webpage accessed from entering in accepted information into `/admsnform.php`. 
