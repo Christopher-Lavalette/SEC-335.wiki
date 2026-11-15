@@ -1,0 +1,53 @@
+```Bash
+
+champuser㉿WIN-ECJNAPU3F11)-[~]
+└─$ nikto -host 192.168.77.90                                                                                                
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          192.168.77.90
++ Target Hostname:    192.168.77.90
++ Target Port:        80
++ Platform:           Linux/Unix
++ Start Time:         2026-11-15 17:24:07 (GMT-5)
+---------------------------------------------------------------------------
++ Server: Apache/2.4.67 (Debian)
++ [000029] /: Cookie PHPSESSID created without the httponly flag. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies
++ [750500] /studentdoc/: Directory indexing found. See: CWE-548
++ [999997] /robots.txt: Entry '/studentdoc/' is returned a non-forbidden or redirect HTTP code (200). See: https://portswigger.net/kb/issues/00600600_robots-txt-file
++ [999997] /robots.txt: Entry '/install-notes.txt' is returned a non-forbidden or redirect HTTP code (200). See: https://portswigger.net/kb/issues/00600600_robots-txt-file
++ [750500] /studentpic/: Directory indexing found. See: CWE-548
++ [999997] /robots.txt: Entry '/studentpic/' is returned a non-forbidden or redirect HTTP code (200). See: https://portswigger.net/kb/issues/00600600_robots-txt-file
++ [750500] /studentproof/: Directory indexing found. See: CWE-548
++ [999997] /robots.txt: Entry '/studentproof/' is returned a non-forbidden or redirect HTTP code (200). See: https://portswigger.net/kb/issues/00600600_robots-txt-file
++ [999996] /robots.txt: contains 4 entries which should be manually viewed. See: https://developer.mozilla.org/en-US/docs/Glossary/Robots.txt
++ No CGI Directories found (use '-C all' to force check all possible dirs). CGI tests skipped.
++ [999967] /: Web Server returns a valid response with junk HTTP methods which may cause false positives.
++ [600050] Apache/2.4.67 appears to be outdated (current is at least 2.4.68).
++ [999979] /images: RFC-1918 IP address found in the 'location' header. The IP is "10.0.2.100". See: https://portswigger.net/kb/issues/00600300_private-ip-addresses-disclosed
++ [999988] /images: The web server may reveal its internal or real IP in the Location header via a request to with HTTP/1.0. The value is "10.0.2.100". See: https://nvd.nist.gov/vuln/detail/CVE-2000-0649
++ [013587] /: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy
++ [013587] /: Suggested security header missing: permissions-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
++ [013587] /: Suggested security header missing: strict-transport-security. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
++ [013587] /: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
++ [013587] /: Suggested security header missing: x-content-type-options. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
++ [001082] /admin.php?en_log_id=0&action=config: EasyNews version 4.3 allows remote admin access. This PHP file should be protected. See: https://nvd.nist.gov/vuln/detail/CVE-2006-5412
++ [001083] /admin.php?en_log_id=0&action=users: EasyNews version 4.3 allows remote admin access. This PHP file should be protected. See: https://nvd.nist.gov/vuln/detail/CVE-2006-5412
++ [001548] /admin.php: This might be interesting.
++ [750500] /css/: Directory indexing found. See: CWE-548
++ [001631] /css/: This might be interesting.
++ [750500] /mail/: Directory indexing found. See: CWE-548
++ [001742] /mail/: This might be interesting.
++ [750500] /images/: Directory indexing found. See: CWE-548
++ [007224] /.gitignore: .gitignore file found. It is possible to grasp the directory structure.
++ [007279] /.dockerignore: .dockerignore file found. It may be possible to grasp the directory structure and learn more about the site.
++ [007342] /: X-Frame-Options header is deprecated and was replaced with the Content-Security-Policy HTTP header with the frame-ancestors directive. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options
++ [007352] /: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/
++ 8066 requests: 0 errors and 30 items reported on the remote host
++ End Time:           2026-11-15 17:31:17 (GMT-5) (430 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested
+
+
+
+
+```
