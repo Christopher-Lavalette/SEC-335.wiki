@@ -58,4 +58,4 @@ Screenshot showing the `192.168.77.90/robots.txt` file. Inside the file is a ref
 
 <img width="1080" height="780" alt="image" src="https://github.com/user-attachments/assets/1b6a832e-48c6-4335-9273-08654f67ad5e" />
 
-Screenshot showing the `install-notes.txt` file, a left over file containing the login credentials for multiple accounts, including, `Admission manager  : AD00000001 / admin`, and `Assistant manager  : AD00002   / QCoxFrwx`, and ` Database: MySQL on localhost - user: root  password: (none) - schema: oas`
+Screenshot showing the `install-notes.txt` file, a left over file containing the login credentials for multiple accounts, including, `Admission manager  : AD00000001 / admin`, `Assistant manager  : AD00002   / QCoxFrwx`, and ` Database: MySQL on localhost - user: root  password: (none) - schema: oas`
