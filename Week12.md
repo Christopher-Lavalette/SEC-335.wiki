@@ -54,6 +54,9 @@ champuser㉿WIN-ECJNAPU3F11)-[~]
 
 ```
 
+
+
+
 <img width="1058" height="520" alt="image" src="https://github.com/user-attachments/assets/ada2a638-e94d-43b5-89e4-6d7a408351f7" />
 
 Screenshot showing the `192.168.77.90/robots.txt` file. Inside the file is a reference to `/install-notes.txt`, `/studnetdoc/`, `/studentpic/`, and `/studentproof/`
