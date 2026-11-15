@@ -66,4 +66,6 @@ Screenshot showing the contents of `/studentdoc/` a directory containing 5 diffe
 
 <img width="1330" height="794" alt="image" src="https://github.com/user-attachments/assets/e0c1919a-5515-4b2f-9080-c18fa973a65a" />
 
-Screenshot showing four (4) pictures of the students. 
+Screenshot showing the `/studentpic/` directory containing four (4) pictures of the students. 
+
+
