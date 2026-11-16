@@ -149,4 +149,6 @@ The created admin account can then be logged into, USER ID = `SEC-335` & Passwor
 
 <img width="1574" height="1114" alt="image" src="https://github.com/user-attachments/assets/1d653a1a-1bf2-4b4e-8431-a6c1ec93c8a9" />
 
-You can then view the newely created manager account as created previously. *Note, the AD00009 - SEC-335 account was made accidentally without a `txtid=` being entered, only a single account will be created as entered.*
+You can then view the newely created manager account as created previously. 
+
+*Note, the AD00009 - SEC-335 account was made accidentally without a `txtid=` being entered, only a single account will be created as entered.*
