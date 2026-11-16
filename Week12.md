@@ -74,7 +74,7 @@ champuser㉿WIN-ECJNAPU3F11)-[~]
 
 | Discovery | Detail |
 |---|---|
-| `robots.txt` disclosure | Lists `/studentdoc/`, `/studentpic/`, `/studentproof/`, and `/install-notes.txt` :intended to be hidden, but their existence is advertised in `robots.txt` |
+| `robots.txt` disclosure | Lists `/studentdoc/`, `/studentpic/`, `/studentproof/`, and `/install-notes.txt`: intended to be hidden, but their existence is advertised in `robots.txt` |
 | Directory indexing enabled | `/studentdoc/`, `/studentpic/`, `/studentproof/`, `/css/`, `/mail/`, `/images/` all list their full contents |
 | Leftover install file | `/install-notes.txt` contains live credentials (see below) |
 
@@ -99,19 +99,19 @@ champuser㉿WIN-ECJNAPU3F11)-[~]
 
 <img width="1758" height="1030" alt="studentproof directory listing" src="https://github.com/user-attachments/assets/92cb6534-0781-41f7-834b-b52e05cf93d2" />
 
-*`/studentproof/` :open directory exposing `4th_Sem_TT_CSE.pdf`, `Module-3.pdf`, `signature.png`, `Thank-you-blue-banner.png`, `boolean_algebra.pdf`, and a "Thank You" banner image.*
+*`/studentproof/`: open directory exposing `4th_Sem_TT_CSE.pdf`, `Module-3.pdf`, `signature.png`, `Thank-you-blue-banner.png`, `boolean_algebra.pdf`, and a "Thank You" banner image.*
 
 A test account was then registered through the public sign-up form to study the application's ID scheme:
 
 <img width="1758" height="1030" alt="sign-up confirmation" src="https://github.com/user-attachments/assets/f25302bf-4dc2-4b73-aac3-8f3ea23e6721" />
 
-*Confirmation page showing the issued credentials `CUTM00016` / `RVtI6yj5`. The `CUTM#####` format increments sequentially :meaning every account below `CUTM00016` is a predictable, guessable ID. This observation is the basis for Finding 4.*
+*Confirmation page showing the issued credentials `CUTM00016` / `RVtI6yj5`. The `CUTM#####` format increments sequentially: meaning every account below `CUTM00016` is a predictable, guessable ID. This observation is the basis for Finding 4.*
 
 <img width="1090" height="1086" alt="admission form" src="https://github.com/user-attachments/assets/7a65e6dd-a167-49ba-b88b-bef376f238d7" />
 
 *`/admsnform.php`, reached after logging in with the newly created account.*
 
-> Note: form validation is purely client-side :e.g., entering `12` as a phone number triggers a JS popup warning, but the form still submits the invalid data to the server.
+> Note: form validation is purely cosmetic: e.g., entering `12` as a phone number triggers a JS popup warning, but the form still submits the invalid data to the server and is accepted.
 
 <img width="1518" height="1059" alt="documents.php" src="https://github.com/user-attachments/assets/8d8262ce-1a31-4af0-9575-e210be18be01" />
 
@@ -127,19 +127,19 @@ A test account was then registered through the public sign-up form to study the 
 
 <img width="1286" height="958" alt="adminlogin.php" src="https://github.com/user-attachments/assets/4b3ed150-c7ca-4cb0-bef1-df65696710ba" />
 
-*`/adminlogin.php` :the admin login portal. Input fields appear to be sanitized here. Both leaked credential pairs from `install-notes.txt` (`AD00000001`/`admin` and `AD00002`/`QCoxFrwx`) authenticate successfully.*
+*`/adminlogin.php`: the admin login portal. Input fields appear to be sanitized here. Both leaked credential pairs from `install-notes.txt` (`AD00000001`/`admin` and `AD00002`/`QCoxFrwx`) authenticate successfully.*
 
 <img width="1522" height="889" alt="admin dashboard" src="https://github.com/user-attachments/assets/eedf70f5-ac3d-4b0c-93f2-34bc1ddc84c7" />
 
-*Authenticated admin dashboard :supports viewing applications, entering OMR/marks, creating new manager accounts, and running network diagnostics by IP.*
+*Authenticated admin dashboard: supports viewing applications, entering OMR/marks, creating new manager accounts, and running network diagnostics by IP.*
 
----
+***
 
 ## Stage Two :Vulnerability Exploitation
 
-### Finding 1 :OS Command Injection (Admin Diagnostic Tool)
+### Finding 1: OS Command Injection (Admin Diagnostic Tool)
 
-**Entry point:** `/tools.php` :"diagnostic" / ping utility, reachable even **without** admin authentication.
+**Entry point:** `/tools.php`: "diagnostic" / ping utility, reachable even **without** admin authentication.
 
 **Discovery:** The leaked `install-notes.txt` credentials granted admin access, surfacing a built-in network diagnostic tool that pings an arbitrary attacker-supplied IP address. Unauthenticated access to the same page was also confirmed by browsing directly to `/tools.php`.
 
@@ -163,9 +163,9 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 
 **Impact:** Full remote code execution as the web server user (`www-data`). An attacker can read/write files the web server can access, pivot to the database (root/no password, per recon), or use the box as a foothold into the rest of the network :and because `/tools.php` requires no authentication, this is exploitable by anyone who can reach the host.
 
----
+***
 
-### Finding 2 :Reflected Cross-Site Scripting (XSS)
+### Finding 2: Reflected Cross-Site Scripting (XSS)
 
 **Entry point:** "Track Application" input field on the public landing page.
 
@@ -187,9 +187,9 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 
 **Impact:** Combined with the missing `HttpOnly` flag on `PHPSESSID` (also flagged by Nikto), this is a direct path to session hijacking: an attacker who gets a victim to click a crafted link can steal their session cookie and impersonate them, including admin sessions if an admin follows the link.
 
----
+***
 
-### Finding 3 :Unauthenticated Admin Account Creation (Broken Access Control / Missing Authorization)
+### Finding 3: Unauthenticated Admin Account Creation (Broken Access Control / Missing Authorization)
 
 **Entry point:** Admin "create manager account" POST request.
 
@@ -247,9 +247,9 @@ txtpwd=123
 
 > *Note: an extra account, `AD00009`, was created by accident during testing when `txtid=` was left blank in an earlier attempt :only the `SEC-335` account above was created intentionally.*
 
----
+***
 
-### Finding 4 :Insecure Direct Object Reference (IDOR) via Predictable Sequential IDs
+### Finding 4: Insecure Direct Object Reference (IDOR) via Predictable Sequential IDs
 
 **Entry point:** Login `u_id` POST parameter.
 
@@ -258,10 +258,10 @@ txtpwd=123
 **Steps performed:**
 1. Logged in normally with `CUTM00016` / `RVtI6yj5`, with Burp Suite intercept **on**.
 2. Intercepted the login POST request before it reached the server.
-3. Changed only the `u_id` parameter from `CUTM00016` to `CUTM00010` :**the password field was left untouched.**
+3. Changed only the `u_id` parameter from `CUTM00016` to `CUTM00010`: **the password field was left untouched.**
 4. Forwarded the request and turned intercept off.
 
-**Response / effect:** The server authenticated the request and returned the full application record for `CUTM00010` :a different student's data :without ever validating that the submitted password belonged to that account.
+**Response / effect:** The server authenticated the request and returned the full application record for `CUTM00010`, a different student's data, without ever validating that the submitted password belonged to that account.
 
 <img width="1800" height="1108" alt="Login form before tampering" src="https://github.com/user-attachments/assets/950151c9-cad2-458b-9da9-01dd2f7af1f6" />
 
@@ -281,7 +281,7 @@ txtpwd=123
 
 **Impact:** Any authenticated user can view any other applicant's personal data :a textbook IDOR :and because IDs are sequential, an attacker can script enumeration across the entire ID space to harvest every applicant's record without needing to guess or know a single password.
 
----
+***
 
 ## Summary
 
@@ -290,4 +290,4 @@ txtpwd=123
 | 1 | OS Command Injection | CWE-78 | `/tools.php` diagnostic/ping tool | No |
 | 2 | Reflected XSS | CWE-79 | "Track Application" input | No |
 | 3 | Broken Access Control: unauthenticated privileged account creation | CWE-862 | Admin "create manager" POST endpoint | No (session not validated server-side) |
-| 4 | IDOR via predictable sequential IDs | CWE-639 | Login `u_id` parameter | No |
+| 4 | IDOR via predictable sequential IDs | CWE-639 | Login `u_id` parameter | No (u_id schema needs to be understood) |
