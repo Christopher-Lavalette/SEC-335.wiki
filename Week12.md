@@ -110,7 +110,7 @@ Both the `Admission manager  : AD00000001 / admin` and `Assistant manager  : AD0
 
 Screenshot showing the admin view once logged in. `Admin.php` allows for the view of applications, the entering of OMR, the entering of marks, the ability to create a new manager account, and the ability to perform diagnostics by entering an IP address to test for pings. 
 
-## Vulnerability 1 - OS Command Injection / Missing Authorization
+## Vulnerability 1 - OS Command Injection 
 <img width="1502" height="842" alt="image" src="https://github.com/user-attachments/assets/fd061413-e1fa-47df-b079-f3af024f2bb9" />
 
 This screenshot shows the `diagnostic` tool being used that is accessed through an admin account. With the admin accounts being easily accessible and easily obtainable, this vulnerability is even worse. The website has the ability to ping other hosts for testing purposes. This can be easily exploited by adding a semicolon after the IP address to perform other commands in the OS. In this instance the `id` command was used is seen giving the expected `www-data` output. This shows commands ran in the input run with the same permissions as the server itself. `/tools.php` can also be accessed without admin credentials or login.
@@ -118,3 +118,9 @@ This screenshot shows the `diagnostic` tool being used that is accessed through 
 ## Vulnerability 2 - Reflected XSS
 <img width="1376" height="1021" alt="image" src="https://github.com/user-attachments/assets/e9f2351d-34aa-4960-aa4a-a9ade1dec2e1" />
 When accessing the website, one of the options on the default landing page is track application. The input field for this is not properly sanitized as visible in the screenshot. The screenshot shows `<script>alert(document.cookie)</script>` being entered and displayed by the website in a popup message showing the PHPSESSID.
+
+## Vulnerability 3 - Unauthenticated Admin Account Creation - Missing Authorization
+
+<img width="1545" height="1023" alt="image" src="https://github.com/user-attachments/assets/20ba03d0-22f1-4bb5-99d9-bb123e579b35" />
+
+To start, an admin account will first be created using the `Admission manager  : AD00000001 / admin` account credentials. This account will be named `test5` with an email of `test5@oas-lab.test` 
