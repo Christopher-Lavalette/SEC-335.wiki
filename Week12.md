@@ -256,6 +256,8 @@ txtpwd=123
 <img width="1800" height="1108" alt="Login form before tampering" src="https://github.com/user-attachments/assets/950151c9-cad2-458b-9da9-01dd2f7af1f6" />
 
 *Logging in with the legitimately owned `CUTM00016` account, Burp Suite intercept enabled.*
+* `Note` This can be done without knowing a password as well, the legitimate account password I entered is NOT required and any valid input will lead to same results *
+
 
 <img width="1336" height="1022" alt="u_id parameter changed in Burp Suite" src="https://github.com/user-attachments/assets/1076ce40-70ee-48c4-bc10-655192d01583" />
 
@@ -278,6 +280,4 @@ txtpwd=123
 | 1 | OS Command Injection | CWE-78 | `/tools.php` diagnostic/ping tool | No |
 | 2 | Reflected XSS | CWE-79 | "Track Application" input | No |
 | 3 | Broken Access Control — unauthenticated privileged account creation | CWE-862 | Admin "create manager" POST endpoint | No (session not validated server-side) |
-| 4 | IDOR via predictable sequential IDs | CWE-639 | Login `u_id` parameter | Partially — valid password required, but for *any* account, not the target one |
-
-**Contributing recon findings:** leftover `install-notes.txt` disclosing live admin/DB credentials, directory indexing on `/studentdoc/`, `/studentpic/`, `/studentproof/`, missing security headers (CSP, HSTS, X-Content-Type-Options), and a `PHPSESSID` cookie issued without `HttpOnly`, which compounds the impact of Finding 2.
+| 4 | IDOR via predictable sequential IDs | CWE-639 | Login `u_id` parameter | No |
