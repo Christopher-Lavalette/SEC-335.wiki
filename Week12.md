@@ -80,7 +80,7 @@ Screenshot showing the contents of the `/studentproof/` directory containing 6 f
 <img width="1758" height="1030" alt="image" src="https://github.com/user-attachments/assets/f25302bf-4dc2-4b73-aac3-8f3ea23e6721" />
 
 Picture showing the confirmation page accessed when entering accepted information into the sign up page.
-Notice the given user ID of `CUTM00016` and password of `RVtI6yj5`
+Notice the given user ID of `CUTM00016` and password of `RVtI6yj5`. The Account User ID is particularly interesting, as it appears that the format of `CUTM***** ` is used and accounts are created sequentially, meaning there are possibly 15 other accounts with predictable IDs. (Likely less as another account was created in the recon process before the `CUTM00016` account was made.)
 
 <img width="1090" height="1086" alt="image" src="https://github.com/user-attachments/assets/7a65e6dd-a167-49ba-b88b-bef376f238d7" />
 
