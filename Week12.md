@@ -163,7 +163,9 @@ Account credentials will be added into their proper inputs. The `CUTM00016` acco
 
 The u_id tag should then be changed from the actual account ID: `CUTM00016` - Into another account ID. With the accounts being created in sequential order as discovered in the recon phase, meaning, any ID below `CUTM00016` appears to be valid. For this instance, the u_id will be `CUTM00010`. 
 
-The 
+The intercepter should be forwarded and then turned off. 
+
+*Importantly, the password did not need to be changed!*
 
 
 
