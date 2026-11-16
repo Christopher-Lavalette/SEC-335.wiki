@@ -285,7 +285,7 @@ txtpwd=123
 
 ## Summary
 
-| # | Vulnerability | Class | Entry Point | Auth Required? |
+| # | Vulnerability |   Class   | Entry Point | Auth Required? |
 |---|---|---|---|---|
 | 1 | OS Command Injection | CWE-78 | `/tools.php` diagnostic/ping tool | No |
 | 2 | Reflected XSS | CWE-79 | "Track Application" input | No |
