@@ -126,5 +126,9 @@ When accessing the website, one of the options on the default landing page is tr
 To start, an admin account will first be created using the `Admission manager  : AD00000001 / admin` account credentials. This account will be named `test5` with an email of `test5@oas-lab.test`. Burp Suite should be on and intercepting as shown below - Burp Suite in this instance is set as a proxy for Firefox, so all web traffic will go through Burp Suite:
 
 <img width="1642" height="648" alt="image" src="https://github.com/user-attachments/assets/c5824cd1-e139-43a1-8c18-cde9c1ebcd76" />
+
 Intercept is turned `on` inside Burp Suite.
+
+<img width="1283" height="793" alt="image" src="https://github.com/user-attachments/assets/6615202d-b122-439f-9553-5c1c8a74bfcf" />
+
 
