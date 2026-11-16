@@ -139,7 +139,7 @@ Inside the website the `test5` account should have been successfully created. Th
 
 <img width="1409" height="810" alt="image" src="https://github.com/user-attachments/assets/842bef7d-69ad-47fd-8f8a-1edde12bade0" />
 
-Now that the packet is in Burp Suite's `repeater`, the session cookie can be deleted, and the row making the account in the bottom will be changed to `txtname=SEC-335` instead of test5, and the email `txteml=unsecure@madewithout.acookie`. An admin ID will be created with `txtid=SEC-335`, as well as a password will be given by adding it to the `txtpwd=123` part of the POST request. 
+Now that the packet is in Burp Suite's `repeater`, the session cookie can be deleted, and the row making the account in the bottom will be changed to `txtname=SEC-335` instead of test5, and the email `txteml=unsecure5%20madewithout.acookie`. An admin ID will be created with `txtid=SEC-335`, as well as a password will be given by adding it to the `txtpwd=123` part of the POST request. 
 
 Then clicking `send` in repeater will create the account with the password 
 
