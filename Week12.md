@@ -87,15 +87,15 @@ champuser㉿WIN-ECJNAPU3F11)-[~]
 *`install-notes.txt`, a leftover deployment file exposing admin and database credentials:*
 - *Admission manager: `AD00000001` / `admin`*
 - *Assistant manager: `AD00002` / `QCoxFrwx`*
-- *Database: MySQL on localhost :user `root`, password *(none)*, schema `oas`*
+- *Database: MySQL on localhost: user `root`, password *(none)*, schema `oas`*
 
 <img width="1043" height="853" alt="studentdoc directory listing" src="https://github.com/user-attachments/assets/3078e2ec-ee7f-42eb-8a83-ad6823e0c5d5" />
 
-*`/studentdoc/` :open directory exposing `4th_Sem_TT_CSE.pdf`, `CSE_Batch_SYLLABUS.pdf`, `Module-2.pdf`, `Module-3.pdf`, and `cse_4thyear.pdf`.*
+*`/studentdoc/`: open directory exposing `4th_Sem_TT_CSE.pdf`, `CSE_Batch_SYLLABUS.pdf`, `Module-2.pdf`, `Module-3.pdf`, and `cse_4thyear.pdf`.*
 
 <img width="1618" height="965" alt="studentpic directory listing" src="https://github.com/user-attachments/assets/e0c1919a-5515-4b2f-9080-c18fa973a65a" />
 
-*`/studentpic/` :open directory exposing four student photographs.*
+*`/studentpic/`: open directory exposing four student photographs.*
 
 <img width="1758" height="1030" alt="studentproof directory listing" src="https://github.com/user-attachments/assets/92cb6534-0781-41f7-834b-b52e05cf93d2" />
 
@@ -163,7 +163,7 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 
 **Root cause:** User-controlled input is concatenated into a shell command (likely `shell_exec()`/`exec()` wrapping `ping`) with no input validation, no allow-listing of IP format, and no escaping of shell metacharacters.
 
-**Impact:** Full remote code execution as the web server user (`www-data`). An attacker can read/write files the web server can access, pivot to the database (root/no password, per recon), or use the box as a foothold into the rest of the network :and because `/tools.php` requires no authentication, this is exploitable by anyone who can reach the host.
+**Impact:** Full remote code execution as the web server user (`www-data`). An attacker can read/write files the web server can access, pivot to the database (root/no password, per recon), or use the box as a foothold into the rest of the network: and because `/tools.php` requires no authentication, this is exploitable by anyone who can reach the host.
 
 ***
 
@@ -187,7 +187,7 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 
 **Root cause:** The application reflects the "Track Application" input directly into the HTML response without output encoding/escaping and without any Content-Security-Policy to mitigate inline script execution (confirmed missing by Nikto in Stage One).
 
-**Impact:** Combined with the missing `HttpOnly` flag on `PHPSESSID` (also flagged by Nikto), this is a direct path to session hijacking: an attacker who gets a victim to click a crafted link can steal their session cookie and impersonate them, including admin sessions if an admin follows the link.
+**Impact:** Combined with the missing `HttpOnly` flag on `PHPSESSID` (also flagged by Nikto), this is a direct path to session hijacking. An example of possible impacts would be if an attacker gets a victim to click a crafted link. This can be used to steal their session cookie and impersonate them, including admin sessions if an admin follows the link.
 
 ***
 
@@ -213,7 +213,7 @@ txtpwd=123
 
 6. Clicked **Send**: the account was created with no valid session attached to the request at all.
 
-**Response / effect:** The server returned a success response and created a new fully-privileged manager account: `SEC-335` / password `123`: despite the request carrying no authentication cookie.
+**Response / effect:** The server returned a success response and created a new fully-privileged manager account - `SEC-335` / password `123` - despite the request carrying no authentication cookie.
 
 <img width="1545" height="1023" alt="Account creation intercepted in Burp Suite" src="https://github.com/user-attachments/assets/20ba03d0-22f1-4bb5-99d9-bb123e579b35" />
 
@@ -237,17 +237,17 @@ txtpwd=123
 
 <img width="1421" height="893" alt="Logging into new unauthorized admin account" src="https://github.com/user-attachments/assets/911f1035-972f-47d6-bbd2-1dfe6afd9759" />
 
-*Successful login as `SEC-335` / `123`: an admin account created with no authenticated session.*
+*Successful login as `SEC-335` / `123` - the admin account created with no authenticated session.*
 
 <img width="1574" height="1114" alt="SEC-335 account visible in manager list" src="https://github.com/user-attachments/assets/1d653a1a-1bf2-4b4e-8431-a6c1ec93c8a9" />
 
 *The new `SEC-335` manager account visible in the admin account list, alongside the legitimately created `test5` account.*
 
-**Root cause:** The server-side handler for the "create manager" endpoint performs no session/role check :authorization is enforced only by the UI hiding the form from unauthenticated users, not by the backend that processes the request.
+**Root cause:** The server-side handler for the "create manager" endpoint performs no session/role check. Authorization is enforced only by the UI hiding the form from unauthenticated users, not by the backend that processes the request.
 
 **Impact:** Complete authentication bypass for privilege escalation. Anyone who knows (or discovers, e.g., via a proxy history, a shared link, or source inspection) the raw POST parameters for this endpoint can mint an arbitrary number of fully privileged admin accounts with no credentials and no session at all.
 
-> *Note: an extra account, `AD00009`, was created by accident during testing when `txtid=` was left blank in an earlier attempt :only the `SEC-335` account above was created intentionally.*
+> *Note: an extra account, `AD00009`, was created by accident during testing when `txtid=` was left blank in an earlier attempt. Only the `SEC-335` account above was created intentionally.*
 
 ***
 
@@ -268,7 +268,7 @@ txtpwd=123
 <img width="1800" height="1108" alt="Login form before tampering" src="https://github.com/user-attachments/assets/950151c9-cad2-458b-9da9-01dd2f7af1f6" />
 
 *Logging in with the legitimately owned `CUTM00016` account, Burp Suite intercept enabled.*
-* `Note` This can be done without knowing a password as well, the legitimate account password I entered is NOT required and any valid input will lead to same results!
+* `Note` This can be done without knowing a password as well, the legitimate account password entered is NOT required and any valid input will lead to same results!
 
 
 <img width="1336" height="1022" alt="u_id parameter changed in Burp Suite" src="https://github.com/user-attachments/assets/1076ce40-70ee-48c4-bc10-655192d01583" />
@@ -277,11 +277,11 @@ txtpwd=123
 
 <img width="1608" height="1113" alt="Unauthorized access to another student's application" src="https://github.com/user-attachments/assets/240eb350-21a8-4841-9e4e-fd9681182aa2" />
 
-*The server returns `CUTM00010`'s full application record :personal and academic data belonging to a different student, accessed with someone else's password.*
+*The server returns `CUTM00010`'s full application record personal and academic data belonging to a different student, accessed with someone else's password.*
 
 **Root cause:** Two compounding flaws: (1) the login handler trusts the client-supplied `u_id` parameter to select which record to authenticate against and display, rather than deriving identity solely from a validated credential pair on the server side; and (2) account IDs are assigned sequentially and are therefore trivially enumerable.
 
-**Impact:** Any authenticated user can view any other applicant's personal data: a textbook IDOR: and because IDs are sequential, an attacker can script enumeration across the entire ID space to harvest every applicant's record without needing to guess or know a single password.
+**Impact:** Any authenticated user can view any other applicant's personal data, a textbook IDOR, and because IDs are sequential, an attacker can script enumeration across the entire ID space to harvest every applicant's record without needing to guess or know a single password.
 
 ***
 
