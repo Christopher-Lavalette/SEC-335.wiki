@@ -131,4 +131,8 @@ Intercept is turned `on` inside Burp Suite.
 
 <img width="1283" height="793" alt="image" src="https://github.com/user-attachments/assets/6615202d-b122-439f-9553-5c1c8a74bfcf" />
 
-The create button is then selected to create an account. This will 
+The create button is then selected to create an account. This will cause a POST request to appear in Burp Suite, the packet will then be right-clicked and sent to repeater. Intercept will then be turned off. 
+
+<img width="1616" height="989" alt="image" src="https://github.com/user-attachments/assets/df5b1d65-c024-4537-b83b-a57f673c2815" />
+
+Inside the website the `test5` account should have been successfully created.
