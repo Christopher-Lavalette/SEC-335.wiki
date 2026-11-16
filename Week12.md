@@ -106,6 +106,6 @@ Screenshot showing the `/adminlogin.php` webpage where admin login is possible. 
 
 Both the `Admission manager  : AD00000001 / admin` and `Assistant manager  : AD00002   / QCoxFrwx` account are accesible with the credentials obtained from the `install-notes.txt` webpage'
 
-<img width="1523" height="875" alt="image" src="https://github.com/user-attachments/assets/fb0996fe-8425-43ca-ab4b-2d7dcb12e518" />
+<img width="1522" height="889" alt="image" src="https://github.com/user-attachments/assets/eedf70f5-ac3d-4b0c-93f2-34bc1ddc84c7" />
 
 Screenshot showing the admin view once logged in. 
