@@ -103,6 +103,8 @@ champuser㉿WIN-ECJNAPU3F11)-[~]
 
 A test account was then registered through the public sign-up form to study the application's ID scheme:
 
+<img width="1228" height="962" alt="image" src="https://github.com/user-attachments/assets/877c3e78-2da3-4fd9-ad71-f5e0860d936b" />
+
 <img width="1758" height="1030" alt="sign-up confirmation" src="https://github.com/user-attachments/assets/f25302bf-4dc2-4b73-aac3-8f3ea23e6721" />
 
 *Confirmation page showing the issued credentials `CUTM00016` / `RVtI6yj5`. The `CUTM#####` format increments sequentially: meaning every account below `CUTM00016` is a predictable, guessable ID. This observation is the basis for Finding 4.*
@@ -135,7 +137,7 @@ A test account was then registered through the public sign-up form to study the 
 
 ***
 
-## Stage Two :Vulnerability Exploitation
+## Stage Two: Vulnerability Exploitation
 
 ### Finding 1: OS Command Injection (Admin Diagnostic Tool)
 
