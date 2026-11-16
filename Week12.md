@@ -154,6 +154,16 @@ You can then view the newely created manager account as created previously.
 *Note, the AD00009 - SEC-335 account was made accidentally without a `txtid=` being entered, only a single account will be created as entered.*
 
 ## Vulnerability 4 - Unauthorized Access to Student Applications through ID manipulation.
-This vulnerability will use the flaw with accounts being created sequentially to view previously made accounts. 
+This vulnerability will use the vulnerability flaw found with accounts being created sequentially to view previously made accounts. 
+
+<img width="1800" height="1108" alt="image" src="https://github.com/user-attachments/assets/950151c9-cad2-458b-9da9-01dd2f7af1f6" />
+Account credentials will be added into their proper inputs. The `CUTM00016` account with the password of `RVtI6yj5` was previously created as part of the recon process. Inside Burp Suite, intercept will be turned on, and `login` should then be clicked on the website.
+
+<img width="1336" height="1022" alt="image" src="https://github.com/user-attachments/assets/1076ce40-70ee-48c4-bc10-655192d01583" />
+The u_id tag should then be changed from the actual account ID: `CUTM00016` - Into another account ID. With the accounts being created in sequential order as discovered in the recon phase, meaning, any ID below `CUTM00016` appears to be valid. For this instance 
+
+
+
+
 
 
