@@ -11,7 +11,7 @@
 **Date:** 11/15/2026
 
 
-> Stage One: Reconnaissance can be considered as multiple vulnerabilities as well, student information and login credentials for accounts should NOT be accessible through skimming webpages, the `install-notes.txt` page should have been deleted and should not be publicly accessible as well as the other discoveries shown below.
+> Stage One: Reconnaissance can be considered as multiple vulnerabilities as well. Student information and login credentials for accounts should NOT be accessible through skimming webpages, the `install-notes.txt` page should have been deleted and should not be publicly accessible as well as the other discoveries shown below.
 
 
 ***
