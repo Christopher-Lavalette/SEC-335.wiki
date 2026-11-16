@@ -99,3 +99,7 @@ A screenshot showing a third-wall breaking message about keeping student VPN inf
 <img width="1031" height="577" alt="image" src="https://github.com/user-attachments/assets/8f36c824-f1fb-434f-8b65-ff8799e64784" />
 
 Screenshot showing the `admin.php` a way to gain entry to admin logins as reported from the Nikto identification. 
+
+<img width="1286" height="958" alt="image" src="https://github.com/user-attachments/assets/4b3ed150-c7ca-4cb0-bef1-df65696710ba" />
+
+Screenshot showing the `/adminlogin.php` webpage where admin login is possible. The inputs do not appear to be sanitized. 
