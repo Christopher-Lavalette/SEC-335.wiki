@@ -131,4 +131,4 @@ Intercept is turned `on` inside Burp Suite.
 
 <img width="1283" height="793" alt="image" src="https://github.com/user-attachments/assets/6615202d-b122-439f-9553-5c1c8a74bfcf" />
 
-
+The create button is then selected to create an account. This will 
