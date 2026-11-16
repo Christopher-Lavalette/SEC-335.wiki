@@ -1,4 +1,4 @@
-# SEC-335 — Online Admission System: Web Application Penetration Test
+# SEC-335 :Online Admission System: Web Application Penetration Test
 
 **Target:** `http://192.168.77.90`
 **Application:** Online Admission System (OAS)
@@ -7,7 +7,7 @@
 
 ---
 
-## Stage One — Reconnaissance
+## Stage One :Reconnaissance
 
 Initial recon was performed with Nikto to fingerprint the server and surface low-hanging issues before manual testing began.
 
@@ -64,7 +64,7 @@ champuser㉿WIN-ECJNAPU3F11)-[~]
 
 | Discovery | Detail |
 |---|---|
-| `robots.txt` disclosure | Lists `/studentdoc/`, `/studentpic/`, `/studentproof/`, and `/install-notes.txt` — intended to be hidden, but their existence is advertised in `robots.txt` |
+| `robots.txt` disclosure | Lists `/studentdoc/`, `/studentpic/`, `/studentproof/`, and `/install-notes.txt` :intended to be hidden, but their existence is advertised in `robots.txt` |
 | Directory indexing enabled | `/studentdoc/`, `/studentpic/`, `/studentproof/`, `/css/`, `/mail/`, `/images/` all list their full contents |
 | Leftover install file | `/install-notes.txt` contains live credentials (see below) |
 
@@ -77,31 +77,31 @@ champuser㉿WIN-ECJNAPU3F11)-[~]
 *`install-notes.txt`, a leftover deployment file exposing admin and database credentials:*
 - *Admission manager: `AD00000001` / `admin`*
 - *Assistant manager: `AD00002` / `QCoxFrwx`*
-- *Database: MySQL on localhost — user `root`, password *(none)*, schema `oas`*
+- *Database: MySQL on localhost :user `root`, password *(none)*, schema `oas`*
 
 <img width="1043" height="853" alt="studentdoc directory listing" src="https://github.com/user-attachments/assets/3078e2ec-ee7f-42eb-8a83-ad6823e0c5d5" />
 
-*`/studentdoc/` — open directory exposing `4th_Sem_TT_CSE.pdf`, `CSE_Batch_SYLLABUS.pdf`, `Module-2.pdf`, `Module-3.pdf`, and `cse_4thyear.pdf`.*
+*`/studentdoc/` :open directory exposing `4th_Sem_TT_CSE.pdf`, `CSE_Batch_SYLLABUS.pdf`, `Module-2.pdf`, `Module-3.pdf`, and `cse_4thyear.pdf`.*
 
 <img width="1618" height="965" alt="studentpic directory listing" src="https://github.com/user-attachments/assets/e0c1919a-5515-4b2f-9080-c18fa973a65a" />
 
-*`/studentpic/` — open directory exposing four student photographs.*
+*`/studentpic/` :open directory exposing four student photographs.*
 
 <img width="1758" height="1030" alt="studentproof directory listing" src="https://github.com/user-attachments/assets/92cb6534-0781-41f7-834b-b52e05cf93d2" />
 
-*`/studentproof/` — open directory exposing `4th_Sem_TT_CSE.pdf`, `Module-3.pdf`, `signature.png`, `Thank-you-blue-banner.png`, `boolean_algebra.pdf`, and a "Thank You" banner image.*
+*`/studentproof/` :open directory exposing `4th_Sem_TT_CSE.pdf`, `Module-3.pdf`, `signature.png`, `Thank-you-blue-banner.png`, `boolean_algebra.pdf`, and a "Thank You" banner image.*
 
 A test account was then registered through the public sign-up form to study the application's ID scheme:
 
 <img width="1758" height="1030" alt="sign-up confirmation" src="https://github.com/user-attachments/assets/f25302bf-4dc2-4b73-aac3-8f3ea23e6721" />
 
-*Confirmation page showing the issued credentials `CUTM00016` / `RVtI6yj5`. The `CUTM#####` format increments sequentially — meaning every account below `CUTM00016` is a predictable, guessable ID. This observation is the basis for Finding 4.*
+*Confirmation page showing the issued credentials `CUTM00016` / `RVtI6yj5`. The `CUTM#####` format increments sequentially :meaning every account below `CUTM00016` is a predictable, guessable ID. This observation is the basis for Finding 4.*
 
 <img width="1090" height="1086" alt="admission form" src="https://github.com/user-attachments/assets/7a65e6dd-a167-49ba-b88b-bef376f238d7" />
 
 *`/admsnform.php`, reached after logging in with the newly created account.*
 
-> Note: form validation is purely client-side — e.g., entering `12` as a phone number triggers a JS popup warning, but the form still submits the invalid data to the server.
+> Note: form validation is purely client-side :e.g., entering `12` as a phone number triggers a JS popup warning, but the form still submits the invalid data to the server.
 
 <img width="1518" height="1059" alt="documents.php" src="https://github.com/user-attachments/assets/8d8262ce-1a31-4af0-9575-e210be18be01" />
 
@@ -117,19 +117,19 @@ A test account was then registered through the public sign-up form to study the 
 
 <img width="1286" height="958" alt="adminlogin.php" src="https://github.com/user-attachments/assets/4b3ed150-c7ca-4cb0-bef1-df65696710ba" />
 
-*`/adminlogin.php` — the admin login portal. Input fields appear to be sanitized here. Both leaked credential pairs from `install-notes.txt` (`AD00000001`/`admin` and `AD00002`/`QCoxFrwx`) authenticate successfully.*
+*`/adminlogin.php` :the admin login portal. Input fields appear to be sanitized here. Both leaked credential pairs from `install-notes.txt` (`AD00000001`/`admin` and `AD00002`/`QCoxFrwx`) authenticate successfully.*
 
 <img width="1522" height="889" alt="admin dashboard" src="https://github.com/user-attachments/assets/eedf70f5-ac3d-4b0c-93f2-34bc1ddc84c7" />
 
-*Authenticated admin dashboard — supports viewing applications, entering OMR/marks, creating new manager accounts, and running network diagnostics by IP.*
+*Authenticated admin dashboard :supports viewing applications, entering OMR/marks, creating new manager accounts, and running network diagnostics by IP.*
 
 ---
 
-## Stage Two — Vulnerability Exploitation
+## Stage Two :Vulnerability Exploitation
 
-### Finding 1 — OS Command Injection (Admin Diagnostic Tool)
+### Finding 1 :OS Command Injection (Admin Diagnostic Tool)
 
-**Entry point:** `/tools.php` — "diagnostic" / ping utility, reachable even **without** admin authentication.
+**Entry point:** `/tools.php` :"diagnostic" / ping utility, reachable even **without** admin authentication.
 
 **Discovery:** The leaked `install-notes.txt` credentials granted admin access, surfacing a built-in network diagnostic tool that pings an arbitrary attacker-supplied IP address. Unauthenticated access to the same page was also confirmed by browsing directly to `/tools.php`.
 
@@ -151,11 +151,11 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 
 **Root cause:** User-controlled input is concatenated into a shell command (likely `shell_exec()`/`exec()` wrapping `ping`) with no input validation, no allow-listing of IP format, and no escaping of shell metacharacters.
 
-**Impact:** Full remote code execution as the web server user (`www-data`). An attacker can read/write files the web server can access, pivot to the database (root/no password, per recon), or use the box as a foothold into the rest of the network — and because `/tools.php` requires no authentication, this is exploitable by anyone who can reach the host.
+**Impact:** Full remote code execution as the web server user (`www-data`). An attacker can read/write files the web server can access, pivot to the database (root/no password, per recon), or use the box as a foothold into the rest of the network :and because `/tools.php` requires no authentication, this is exploitable by anyone who can reach the host.
 
 ---
 
-### Finding 2 — Reflected Cross-Site Scripting (XSS)
+### Finding 2 :Reflected Cross-Site Scripting (XSS)
 
 **Entry point:** "Track Application" input field on the public landing page.
 
@@ -179,7 +179,7 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 
 ---
 
-### Finding 3 — Unauthenticated Admin Account Creation (Broken Access Control / Missing Authorization)
+### Finding 3 :Unauthenticated Admin Account Creation (Broken Access Control / Missing Authorization)
 
 **Entry point:** Admin "create manager account" POST request.
 
@@ -199,9 +199,9 @@ txtid=SEC-335
 txtpwd=123
 ```
 
-6. Clicked **Send** — the account was created with no valid session attached to the request at all.
+6. Clicked **Send** :the account was created with no valid session attached to the request at all.
 
-**Response / effect:** The server returned a success response and created a new fully-privileged manager account — `SEC-335` / password `123` — despite the request carrying no authentication cookie.
+**Response / effect:** The server returned a success response and created a new fully-privileged manager account :`SEC-335` / password `123` :despite the request carrying no authentication cookie.
 
 <img width="1545" height="1023" alt="Account creation intercepted in Burp Suite" src="https://github.com/user-attachments/assets/20ba03d0-22f1-4bb5-99d9-bb123e579b35" />
 
@@ -225,21 +225,21 @@ txtpwd=123
 
 <img width="1421" height="893" alt="Logging into new unauthorized admin account" src="https://github.com/user-attachments/assets/911f1035-972f-47d6-bbd2-1dfe6afd9759" />
 
-*Successful login as `SEC-335` / `123` — an admin account created with no authenticated session.*
+*Successful login as `SEC-335` / `123` :an admin account created with no authenticated session.*
 
 <img width="1574" height="1114" alt="SEC-335 account visible in manager list" src="https://github.com/user-attachments/assets/1d653a1a-1bf2-4b4e-8431-a6c1ec93c8a9" />
 
 *The new `SEC-335` manager account visible in the admin account list, alongside the legitimately created `test5` account.*
 
-**Root cause:** The server-side handler for the "create manager" endpoint performs no session/role check — authorization is enforced only by the UI hiding the form from unauthenticated users, not by the backend that processes the request.
+**Root cause:** The server-side handler for the "create manager" endpoint performs no session/role check :authorization is enforced only by the UI hiding the form from unauthenticated users, not by the backend that processes the request.
 
 **Impact:** Complete authentication bypass for privilege escalation. Anyone who knows (or discovers, e.g., via a proxy history, a shared link, or source inspection) the raw POST parameters for this endpoint can mint an arbitrary number of fully privileged admin accounts with no credentials and no session at all.
 
-> *Note: an extra account, `AD00009`, was created by accident during testing when `txtid=` was left blank in an earlier attempt — only the `SEC-335` account above was created intentionally.*
+> *Note: an extra account, `AD00009`, was created by accident during testing when `txtid=` was left blank in an earlier attempt :only the `SEC-335` account above was created intentionally.*
 
 ---
 
-### Finding 4 — Insecure Direct Object Reference (IDOR) via Predictable Sequential IDs
+### Finding 4 :Insecure Direct Object Reference (IDOR) via Predictable Sequential IDs
 
 **Entry point:** Login `u_id` POST parameter.
 
@@ -248,15 +248,15 @@ txtpwd=123
 **Steps performed:**
 1. Logged in normally with `CUTM00016` / `RVtI6yj5`, with Burp Suite intercept **on**.
 2. Intercepted the login POST request before it reached the server.
-3. Changed only the `u_id` parameter from `CUTM00016` to `CUTM00010` — **the password field was left untouched.**
+3. Changed only the `u_id` parameter from `CUTM00016` to `CUTM00010` :**the password field was left untouched.**
 4. Forwarded the request and turned intercept off.
 
-**Response / effect:** The server authenticated the request and returned the full application record for `CUTM00010` — a different student's data — without ever validating that the submitted password belonged to that account.
+**Response / effect:** The server authenticated the request and returned the full application record for `CUTM00010` :a different student's data :without ever validating that the submitted password belonged to that account.
 
 <img width="1800" height="1108" alt="Login form before tampering" src="https://github.com/user-attachments/assets/950151c9-cad2-458b-9da9-01dd2f7af1f6" />
 
 *Logging in with the legitimately owned `CUTM00016` account, Burp Suite intercept enabled.*
-* `Note` This can be done without knowing a password as well, the legitimate account password I entered is NOT required and any valid input will lead to same results *
+* `Note` This can be done without knowing a password as well, the legitimate account password I entered is NOT required and any valid input will lead to same results!
 
 
 <img width="1336" height="1022" alt="u_id parameter changed in Burp Suite" src="https://github.com/user-attachments/assets/1076ce40-70ee-48c4-bc10-655192d01583" />
@@ -265,11 +265,11 @@ txtpwd=123
 
 <img width="1608" height="1113" alt="Unauthorized access to another student's application" src="https://github.com/user-attachments/assets/240eb350-21a8-4841-9e4e-fd9681182aa2" />
 
-*The server returns `CUTM00010`'s full application record — personal and academic data belonging to a different student, accessed with someone else's password.*
+*The server returns `CUTM00010`'s full application record :personal and academic data belonging to a different student, accessed with someone else's password.*
 
 **Root cause:** Two compounding flaws: (1) the login handler trusts the client-supplied `u_id` parameter to select which record to authenticate against and display, rather than deriving identity solely from a validated credential pair on the server side; and (2) account IDs are assigned sequentially and are therefore trivially enumerable.
 
-**Impact:** Any authenticated user can view any other applicant's personal data — a textbook IDOR — and because IDs are sequential, an attacker can script enumeration across the entire ID space to harvest every applicant's record without needing to guess or know a single password.
+**Impact:** Any authenticated user can view any other applicant's personal data :a textbook IDOR :and because IDs are sequential, an attacker can script enumeration across the entire ID space to harvest every applicant's record without needing to guess or know a single password.
 
 ---
 
@@ -279,5 +279,5 @@ txtpwd=123
 |---|---|---|---|---|
 | 1 | OS Command Injection | CWE-78 | `/tools.php` diagnostic/ping tool | No |
 | 2 | Reflected XSS | CWE-79 | "Track Application" input | No |
-| 3 | Broken Access Control — unauthenticated privileged account creation | CWE-862 | Admin "create manager" POST endpoint | No (session not validated server-side) |
+| 3 | Broken Access Control: unauthenticated privileged account creation | CWE-862 | Admin "create manager" POST endpoint | No (session not validated server-side) |
 | 4 | IDOR via predictable sequential IDs | CWE-639 | Login `u_id` parameter | No |
