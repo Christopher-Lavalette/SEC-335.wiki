@@ -157,7 +157,9 @@ You can then view the newely created manager account as created previously.
 This vulnerability will use the vulnerability flaw found with accounts being created sequentially to view previously made accounts. 
 
 <img width="1800" height="1108" alt="image" src="https://github.com/user-attachments/assets/950151c9-cad2-458b-9da9-01dd2f7af1f6" />
-Account credentials will be added into their proper inputs. The `CUTM00016` account with the password of `RVtI6yj5` was previously created as part of the recon process. Inside Burp Suite, intercept will be turned on, and `login` should then be clicked on the website.
+Account credentials will be added into their proper inputs. The `CUTM00016` account with the password of `RVtI6yj5` was previously created as part of the recon process. The `Sign Up` option can be selected to create an account, and information relating to do this is viewable in the Recon Stage.
+
+Inside Burp Suite, intercept will be turned on, and `login` should then be clicked on the website.
 
 <img width="1336" height="1022" alt="image" src="https://github.com/user-attachments/assets/1076ce40-70ee-48c4-bc10-655192d01583" />
 
