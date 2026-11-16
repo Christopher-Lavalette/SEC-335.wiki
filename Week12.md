@@ -211,9 +211,9 @@ txtid=SEC-335
 txtpwd=123
 ```
 
-6. Clicked **Send** :the account was created with no valid session attached to the request at all.
+6. Clicked **Send**: the account was created with no valid session attached to the request at all.
 
-**Response / effect:** The server returned a success response and created a new fully-privileged manager account :`SEC-335` / password `123` :despite the request carrying no authentication cookie.
+**Response / effect:** The server returned a success response and created a new fully-privileged manager account: `SEC-335` / password `123`: despite the request carrying no authentication cookie.
 
 <img width="1545" height="1023" alt="Account creation intercepted in Burp Suite" src="https://github.com/user-attachments/assets/20ba03d0-22f1-4bb5-99d9-bb123e579b35" />
 
@@ -237,7 +237,7 @@ txtpwd=123
 
 <img width="1421" height="893" alt="Logging into new unauthorized admin account" src="https://github.com/user-attachments/assets/911f1035-972f-47d6-bbd2-1dfe6afd9759" />
 
-*Successful login as `SEC-335` / `123` :an admin account created with no authenticated session.*
+*Successful login as `SEC-335` / `123`: an admin account created with no authenticated session.*
 
 <img width="1574" height="1114" alt="SEC-335 account visible in manager list" src="https://github.com/user-attachments/assets/1d653a1a-1bf2-4b4e-8431-a6c1ec93c8a9" />
 
