@@ -160,7 +160,10 @@ This vulnerability will use the vulnerability flaw found with accounts being cre
 Account credentials will be added into their proper inputs. The `CUTM00016` account with the password of `RVtI6yj5` was previously created as part of the recon process. Inside Burp Suite, intercept will be turned on, and `login` should then be clicked on the website.
 
 <img width="1336" height="1022" alt="image" src="https://github.com/user-attachments/assets/1076ce40-70ee-48c4-bc10-655192d01583" />
-The u_id tag should then be changed from the actual account ID: `CUTM00016` - Into another account ID. With the accounts being created in sequential order as discovered in the recon phase, meaning, any ID below `CUTM00016` appears to be valid. For this instance 
+
+The u_id tag should then be changed from the actual account ID: `CUTM00016` - Into another account ID. With the accounts being created in sequential order as discovered in the recon phase, meaning, any ID below `CUTM00016` appears to be valid. For this instance, the u_id will be `CUTM00010`. 
+
+The 
 
 
 
