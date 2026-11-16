@@ -95,3 +95,7 @@ Screenshot of `documents.php` a webpage accessed from entering in accepted infor
 <img width="1090" height="591" alt="image" src="https://github.com/user-attachments/assets/544903d8-8f0f-44e3-b62e-d760d51239c5" />
 
 A screenshot showing a third-wall breaking message about keeping student VPN information out of the lab in `/.dockerignore/`
+
+<img width="1031" height="577" alt="image" src="https://github.com/user-attachments/assets/8f36c824-f1fb-434f-8b65-ff8799e64784" />
+
+Screenshot showing the `admin.php` a way to gain entry to admin logins as reported from the Nikto identification. 
