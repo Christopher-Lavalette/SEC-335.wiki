@@ -114,3 +114,7 @@ Screenshot showing the admin view once logged in. `Admin.php` allows for the vie
 <img width="1502" height="842" alt="image" src="https://github.com/user-attachments/assets/fd061413-e1fa-47df-b079-f3af024f2bb9" />
 
 This screenshot shows the `diagnostic` tool being used that is accessed through an admin account. With the admin accounts being easily accessible and easily obtainable, this vulnerability is even worse. The website has the ability to ping other hosts for testing purposes. This can be easily exploited by adding a semicolon after the IP address to perform other commands in the OS. In this instance the `id` command was used is seen giving the expected `www-data` output. This shows commands ran in the input run with the same permissions as the server itself. `/tools.php` can also be accessed without admin credentials or login.
+
+## Vulnerability 2 - Reflected XSS
+<img width="1376" height="1021" alt="image" src="https://github.com/user-attachments/assets/e9f2351d-34aa-4960-aa4a-a9ade1dec2e1" />
+When accessing the website, one of the options on the default landing page is track application. The input field for this is not properly sanitized as visible in the screenshot. The screenshot shows `<script>alert(document.cookie)</script>` being entered and displayed by the website in a popup message showing the PHPSESSID.
