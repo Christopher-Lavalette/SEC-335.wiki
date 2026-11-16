@@ -104,4 +104,8 @@ Screenshot showing the `admin.php` a way to gain entry to admin logins as report
 
 Screenshot showing the `/adminlogin.php` webpage where admin login is possible. The inputs appear to be sanitized. 
 
-Both the `Admission manager  : AD00000001 / admin` and `Assistant manager  : AD00002   / QCoxFrwx` account are accesible with the credentials obtained from the `install-notes.txt` webpage
+Both the `Admission manager  : AD00000001 / admin` and `Assistant manager  : AD00002   / QCoxFrwx` account are accesible with the credentials obtained from the `install-notes.txt` webpage'
+
+<img width="1523" height="875" alt="image" src="https://github.com/user-attachments/assets/fb0996fe-8425-43ca-ab4b-2d7dcb12e518" />
+
+Screenshot showing the admin view once logged in. 
