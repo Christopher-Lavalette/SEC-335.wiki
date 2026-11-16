@@ -2,14 +2,19 @@
 
 **Target:** `http://192.168.77.90`
 **Application:** Online Admission System (OAS)
+**Name:** Christopher Lavalette
+**Class:** SEC-335
+**Date:** 11/15/2026
 
-> Attribution: This lab application is a modified version of a project originally published by [projectworlds.com](https://projectworlds.com/free-projects/php-projects/). The code was intentionally altered to introduce the vulnerabilities documented below for coursework purposes.
+> Stage One: Reconnaissance .
 
----
 
-## Stage One :Reconnaissance
+***
 
-Initial recon was performed with Nikto to fingerprint the server and surface low-hanging issues before manual testing began.
+
+## Stage One: Reconnaissance
+
+Initial recon was performed with `Nikto` to fingerprint the server and surface low-hanging issues before manual testing began.
 
 ```Bash
 champuser㉿WIN-ECJNAPU3F11)-[~]
