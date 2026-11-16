@@ -1,4 +1,4 @@
-# SEC-335 :Online Admission System: Web Application Penetration Test
+# SEC-335 - Online Admission System: Web Application Penetration Test
 
 **Target:** `http://192.168.77.90`
 
