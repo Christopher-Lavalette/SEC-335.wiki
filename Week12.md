@@ -91,3 +91,7 @@ Screenshot showing the `/admsnform.php` accessed when logging in with the previo
 <img width="1518" height="1059" alt="image" src="https://github.com/user-attachments/assets/8d8262ce-1a31-4af0-9575-e210be18be01" />
 
 Screenshot of `documents.php` a webpage accessed from entering in accepted information into `/admsnform.php`. 
+
+<img width="1090" height="591" alt="image" src="https://github.com/user-attachments/assets/544903d8-8f0f-44e3-b62e-d760d51239c5" />
+
+A screenshot showing a third-wall breaking message about keeping student VPN information out of the lab in `/.dockerignore/`
