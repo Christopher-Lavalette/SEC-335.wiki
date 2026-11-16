@@ -115,7 +115,7 @@ Screenshot showing the admin view once logged in. `Admin.php` allows for the vie
 
 This screenshot shows the `diagnostic` tool being used that is accessed through an admin account. With the admin accounts being easily accessible and easily obtainable, this vulnerability is even worse. The website has the ability to ping other hosts for testing purposes. This can be easily exploited by adding a semicolon after the IP address to perform other commands in the OS. In this instance the `id` command was used is seen giving the expected `www-data` output. This shows commands ran in the input run with the same permissions as the server itself. `/tools.php` can also be accessed without admin credentials or login.
 
-## Vulnerability 2 - Reflected XSS
+## Vulnerability 2 - Reflected XSS / Javascript 
 <img width="1376" height="1021" alt="image" src="https://github.com/user-attachments/assets/e9f2351d-34aa-4960-aa4a-a9ade1dec2e1" />
 When accessing the website, one of the options on the default landing page is track application. The input field for this is not properly sanitized as visible in the screenshot. The screenshot shows `<script>alert(document.cookie)</script>` being entered and displayed by the website in a popup message showing the PHPSESSID.
 
@@ -152,3 +152,8 @@ The created admin account can then be logged into, USER ID = `SEC-335` & Passwor
 You can then view the newely created manager account as created previously. 
 
 *Note, the AD00009 - SEC-335 account was made accidentally without a `txtid=` being entered, only a single account will be created as entered.*
+
+## Vulnerability 4 - Unauthorized Access to Student Applications through ID manipulation.
+This vulnerability will use the flaw with accounts being created sequentially to view previously made accounts. 
+
+
