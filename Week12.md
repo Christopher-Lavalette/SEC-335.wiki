@@ -110,7 +110,7 @@ Both the `Admission manager  : AD00000001 / admin` and `Assistant manager  : AD0
 
 Screenshot showing the admin view once logged in. `Admin.php` allows for the view of applications, the entering of OMR, the entering of marks, the ability to create a new manager account, and the ability to perform diagnostics by entering an IP address to test for pings. 
 
-## Vulnerability 1 - OS Injection
+## Vulnerability 1 - OS Command Injection
 <img width="1502" height="842" alt="image" src="https://github.com/user-attachments/assets/fd061413-e1fa-47df-b079-f3af024f2bb9" />
 
 This screenshot shows the `diagnostic` tool being used that is accessed through an admin account. With the admin accounts being easily accessible and easily obtainable, this vulnerability is even worse. The website has the ability to ping other hosts for testing purposes. This can be easily exploited by adding a semicolon after the IP address to perform other commands in the OS. 
