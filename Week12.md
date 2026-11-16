@@ -191,3 +191,93 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 3. Sent the captured POST request to **Repeater** and turned intercept off.
 4. Confirmed `test5` was created successfully, then **logged out** of the admin session entirely.
 5. In Repeater, **deleted the session cookie header** from the request and modified the body parameters:
+
+```
+txtname=SEC-335
+txteml=unsecure5%40madewithout.acookie
+txtid=SEC-335
+txtpwd=123
+```
+
+6. Clicked **Send** — the account was created with no valid session attached to the request at all.
+
+**Response / effect:** The server returned a success response and created a new fully-privileged manager account — `SEC-335` / password `123` — despite the request carrying no authentication cookie.
+
+<img width="1545" height="1023" alt="Account creation intercepted in Burp Suite" src="https://github.com/user-attachments/assets/20ba03d0-22f1-4bb5-99d9-bb123e579b35" />
+
+*Legitimate admin-authenticated account creation, intercepted in Burp Suite before being sent to Repeater.*
+
+<img width="1642" height="648" alt="Burp Suite intercept enabled" src="https://github.com/user-attachments/assets/c5824cd1-e139-43a1-8c18-cde9c1ebcd76" />
+
+*Burp Suite intercept toggled on, proxying all Firefox traffic.*
+
+<img width="1283" height="793" alt="create button triggering POST" src="https://github.com/user-attachments/assets/6615202d-b122-439f-9553-5c1c8a74bfcf" />
+
+*The "Create" action captured as a POST request, sent to Repeater.*
+
+<img width="1616" height="989" alt="test5 account created" src="https://github.com/user-attachments/assets/df5b1d65-c024-4537-b83b-a57f673c2815" />
+
+*Confirmation that the `test5` account was created successfully via the legitimate, authenticated flow.*
+
+<img width="1409" height="810" alt="Repeater request with cookie removed" src="https://github.com/user-attachments/assets/842bef7d-69ad-47fd-8f8a-1edde12bade0" />
+
+*The same request in Repeater with the session cookie deleted and the body parameters changed to `txtname=SEC-335`, `txteml=unsecure5%40madewithout.acookie`, `txtid=SEC-335`, `txtpwd=123`.*
+
+<img width="1421" height="893" alt="Logging into new unauthorized admin account" src="https://github.com/user-attachments/assets/911f1035-972f-47d6-bbd2-1dfe6afd9759" />
+
+*Successful login as `SEC-335` / `123` — an admin account created with no authenticated session.*
+
+<img width="1574" height="1114" alt="SEC-335 account visible in manager list" src="https://github.com/user-attachments/assets/1d653a1a-1bf2-4b4e-8431-a6c1ec93c8a9" />
+
+*The new `SEC-335` manager account visible in the admin account list, alongside the legitimately created `test5` account.*
+
+**Root cause:** The server-side handler for the "create manager" endpoint performs no session/role check — authorization is enforced only by the UI hiding the form from unauthenticated users, not by the backend that processes the request.
+
+**Impact:** Complete authentication bypass for privilege escalation. Anyone who knows (or discovers, e.g., via a proxy history, a shared link, or source inspection) the raw POST parameters for this endpoint can mint an arbitrary number of fully privileged admin accounts with no credentials and no session at all.
+
+> *Note: an extra account, `AD00009`, was created by accident during testing when `txtid=` was left blank in an earlier attempt — only the `SEC-335` account above was created intentionally.*
+
+---
+
+### Finding 4 — Insecure Direct Object Reference (IDOR) via Predictable Sequential IDs
+
+**Entry point:** Login `u_id` POST parameter.
+
+**Discovery:** Stage One's sign-up test produced account ID `CUTM00016`, revealing that user IDs are assigned sequentially in the format `CUTM#####`. This means any ID numbered lower than one's own is very likely a valid, pre-existing account.
+
+**Steps performed:**
+1. Logged in normally with `CUTM00016` / `RVtI6yj5`, with Burp Suite intercept **on**.
+2. Intercepted the login POST request before it reached the server.
+3. Changed only the `u_id` parameter from `CUTM00016` to `CUTM00010` — **the password field was left untouched.**
+4. Forwarded the request and turned intercept off.
+
+**Response / effect:** The server authenticated the request and returned the full application record for `CUTM00010` — a different student's data — without ever validating that the submitted password belonged to that account.
+
+<img width="1800" height="1108" alt="Login form before tampering" src="https://github.com/user-attachments/assets/950151c9-cad2-458b-9da9-01dd2f7af1f6" />
+
+*Logging in with the legitimately owned `CUTM00016` account, Burp Suite intercept enabled.*
+
+<img width="1336" height="1022" alt="u_id parameter changed in Burp Suite" src="https://github.com/user-attachments/assets/1076ce40-70ee-48c4-bc10-655192d01583" />
+
+*Intercepted login request with `u_id` changed from `CUTM00016` to `CUTM00010`. The password parameter is unchanged.*
+
+<img width="1608" height="1113" alt="Unauthorized access to another student's application" src="https://github.com/user-attachments/assets/240eb350-21a8-4841-9e4e-fd9681182aa2" />
+
+*The server returns `CUTM00010`'s full application record — personal and academic data belonging to a different student, accessed with someone else's password.*
+
+**Root cause:** Two compounding flaws: (1) the login handler trusts the client-supplied `u_id` parameter to select which record to authenticate against and display, rather than deriving identity solely from a validated credential pair on the server side; and (2) account IDs are assigned sequentially and are therefore trivially enumerable.
+
+**Impact:** Any authenticated user can view any other applicant's personal data — a textbook IDOR — and because IDs are sequential, an attacker can script enumeration across the entire ID space to harvest every applicant's record without needing to guess or know a single password.
+
+---
+
+## Summary
+
+| # | Vulnerability | Class | Entry Point | Auth Required? |
+|---|---|---|---|---|
+| 1 | OS Command Injection | CWE-78 | `/tools.php` diagnostic/ping tool | No |
+| 2 | Reflected XSS | CWE-79 | "Track Application" input | No |
+| 3 | Broken Access Control — unauthenticated privileged account creation | CWE-862 | Admin "create manager" POST endpoint | No (session not validated server-side) |
+| 4 | IDOR via predictable sequential IDs | CWE-639 | Login `u_id` parameter | Partially — valid password required, but for *any* account, not the target one |
+
+**Contributing recon findings:** leftover `install-notes.txt` disclosing live admin/DB credentials, directory indexing on `/studentdoc/`, `/studentpic/`, `/studentproof/`, missing security headers (CSP, HSTS, X-Content-Type-Options), and a `PHPSESSID` cookie issued without `HttpOnly`, which compounds the impact of Finding 2.
