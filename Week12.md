@@ -167,7 +167,9 @@ The intercepter should be forwarded and then turned off.
 
 *Importantly, the password did not need to be changed!*
 
+<img width="1608" height="1113" alt="image" src="https://github.com/user-attachments/assets/240eb350-21a8-4841-9e4e-fd9681182aa2" />
 
+The website should then direct you to the altered u_id webpage. The `CUTM00010` qqapplication account as shown in the screenshot above, is visible without any password, this is another extreme vulnerability.   
 
 
 
