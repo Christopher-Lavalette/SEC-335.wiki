@@ -108,4 +108,4 @@ Both the `Admission manager  : AD00000001 / admin` and `Assistant manager  : AD0
 
 <img width="1522" height="889" alt="image" src="https://github.com/user-attachments/assets/eedf70f5-ac3d-4b0c-93f2-34bc1ddc84c7" />
 
-Screenshot showing the admin view once logged in. 
+Screenshot showing the admin view once logged in. `Admin.php` allows for the view of applications, the entering of OMR, the entering of marks, the ability to create a new manager account, and the ability to perform diagnostics by entering an IP address to test for pings. 
