@@ -279,7 +279,7 @@ txtpwd=123
 
 **Root cause:** Two compounding flaws: (1) the login handler trusts the client-supplied `u_id` parameter to select which record to authenticate against and display, rather than deriving identity solely from a validated credential pair on the server side; and (2) account IDs are assigned sequentially and are therefore trivially enumerable.
 
-**Impact:** Any authenticated user can view any other applicant's personal data :a textbook IDOR :and because IDs are sequential, an attacker can script enumeration across the entire ID space to harvest every applicant's record without needing to guess or know a single password.
+**Impact:** Any authenticated user can view any other applicant's personal data: a textbook IDOR: and because IDs are sequential, an attacker can script enumeration across the entire ID space to harvest every applicant's record without needing to guess or know a single password.
 
 ***
 
