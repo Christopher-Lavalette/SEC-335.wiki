@@ -110,7 +110,7 @@ Both the `Admission manager  : AD00000001 / admin` and `Assistant manager  : AD0
 
 Screenshot showing the admin view once logged in. `Admin.php` allows for the view of applications, the entering of OMR, the entering of marks, the ability to create a new manager account, and the ability to perform diagnostics by entering an IP address to test for pings. 
 
-# Stage 2 Vulnerability Exploitation
+# Stage Two -  Vulnerability Exploitation
 
 ## Vulnerability 1 - OS Command Injection 
 <img width="1502" height="842" alt="image" src="https://github.com/user-attachments/assets/fd061413-e1fa-47df-b079-f3af024f2bb9" />
