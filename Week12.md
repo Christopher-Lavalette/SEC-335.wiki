@@ -288,6 +288,6 @@ txtpwd=123
 | # | Vulnerability |   Class   | Entry Point | Auth Required? |
 |---|---|---|---|---|
 | 1 | OS Command Injection | CWE-78 | `/tools.php` diagnostic/ping tool | No |
-| 2 | Reflected XSS | CWE-79 | "Track Application" input | No |
+| 2 | Reflected XSS |  CWE-79  | "Track Application" input | No |
 | 3 | Broken Access Control: unauthenticated privileged account creation | CWE-862 | Admin "create manager" POST endpoint | No (session not validated server-side) |
 | 4 | IDOR via predictable sequential IDs | CWE-639 | Login `u_id` parameter | No (u_id schema needs to be understood) |
