@@ -28,6 +28,7 @@ Screenshot showing the SVC_backup inside the domain admin group.
 
 <img width="1765" height="868" alt="image" src="https://github.com/user-attachments/assets/81bfae6e-a937-4b93-b0e8-1f59ecaa8d4b" />
 The given command did not work without a Windows Active Directory Module, so a backup command was to use Window's built-in setspn utility.
+
 ```bash
 
 setspn -T ws08.local -Q */*
