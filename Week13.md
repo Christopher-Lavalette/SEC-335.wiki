@@ -13,6 +13,8 @@ The PAC (Privilege Attribute Certificate) contains the user's identity informati
 Creating the update.exe RAT.
 
 <img width="1197" height="211" alt="image" src="https://github.com/user-attachments/assets/d45e7a0c-a3e6-41bb-ad47-e28e9ffd8c26" />
+Using SMB to share update.exe to the Windows workstation
 
-
+<img width="1411" height="763" alt="image" src="https://github.com/user-attachments/assets/c0caab99-ae5e-4ae9-b5c1-dd811933ac95" />
+Update.exe on the Windows workstation
 
