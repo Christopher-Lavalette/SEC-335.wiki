@@ -20,3 +20,4 @@ Update.exe on the Windows workstation
 
 <img width="1778" height="156" alt="image" src="https://github.com/user-attachments/assets/2296c8ed-db34-4012-8fc0-2165d3e03c08" />
 
+<img width="1668" height="989" alt="image" src="https://github.com/user-attachments/assets/72bc8e2a-1c34-4762-ab2d-2531aa1391a9" />
