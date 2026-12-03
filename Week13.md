@@ -6,3 +6,10 @@
 ## Task 2 Prerequisite
 <img width="1036" height="920" alt="image" src="https://github.com/user-attachments/assets/49747317-722d-40ad-87d0-6f13b70344b5" />
 The PAC (Privilege Attribute Certificate) contains the user's identity information, including their RID, group memberships, and ticket validity, and is digitally signed by the KDC using the krbtgt key.
+
+## Task 3 Initial Access RAT 
+
+<img width="1248" height="292" alt="image" src="https://github.com/user-attachments/assets/721fd5a9-62b6-434a-bbeb-d75e60e23c95" />
+Creating the update.exe RAT.
+
+
