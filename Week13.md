@@ -36,7 +36,14 @@ setspn -T ws08.local -Q */*
 ```
 
 <img width="1252" height="1054" alt="image" src="https://github.com/user-attachments/assets/a1d4b4d9-f0c7-4189-8630-91097d7a43e2" />
+
 This screenshot shows the three SPN registrations.
+
+``` bash
+svc_sql
+svc_iis
+svc_backup
+```
 
 What This Is Worth to an Attacker:
 
