@@ -18,3 +18,5 @@ Using SMB to share update.exe to the Windows workstation
 <img width="1411" height="763" alt="image" src="https://github.com/user-attachments/assets/c0caab99-ae5e-4ae9-b5c1-dd811933ac95" />
 Update.exe on the Windows workstation
 
+<img width="1778" height="156" alt="image" src="https://github.com/user-attachments/assets/2296c8ed-db34-4012-8fc0-2165d3e03c08" />
+
