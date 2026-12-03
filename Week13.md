@@ -18,6 +18,19 @@ Using SMB to share update.exe to the Windows workstation
 <img width="1411" height="763" alt="image" src="https://github.com/user-attachments/assets/c0caab99-ae5e-4ae9-b5c1-dd811933ac95" />
 Update.exe on the Windows workstation
 
-<img width="1778" height="156" alt="image" src="https://github.com/user-attachments/assets/2296c8ed-db34-4012-8fc0-2165d3e03c08" />
-
 <img width="1668" height="989" alt="image" src="https://github.com/user-attachments/assets/72bc8e2a-1c34-4762-ab2d-2531aa1391a9" />
+Successful RAT-ed connection from the Kali VM to the Windows workstation.
+
+## Task 4 Recon From the Metasploit Foothold
+
+<img width="1856" height="699" alt="image" src="https://github.com/user-attachments/assets/14d0356b-3f3a-48fe-831d-0fe2a728c09d" />
+Screenshot showing the SVC_backup inside the domain admin group. 
+
+<img width="1765" height="868" alt="image" src="https://github.com/user-attachments/assets/81bfae6e-a937-4b93-b0e8-1f59ecaa8d4b" />
+The given command did not work without a Windows Active Directory Module, so a backup command was to use Window's built-in setspn utility.
+```bash
+
+setspn -T ws08.local -Q */*
+
+```
+
