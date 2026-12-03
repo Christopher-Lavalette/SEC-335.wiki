@@ -45,7 +45,7 @@ svc_iis
 svc_backup
 ```
 
-What This Is Worth to an Attacker:
+### What This Is Worth to an Attacker:
 
 The reconnaissance revealed a significant misconfiguration in the Active Directory environment. The svc_backup account is a member of the Domain Admins group, giving it extensive privileges across the domain. The SPN enumeration also identified three service accounts: svc_sql, associated with the SQL Server service, svc_iis, associated with the intranet web service, and svc_backup, associated with the backup web service. These accounts are potential Kerberoasting targets because their registered SPNs allow authenticated domain users to request service tickets that can be examined through offline password guessing. The svc_backup account is especially concerning because compromising its credentials could provide an attacker with Domain Administrator privileges. This demonstrates how excessive permissions assigned to service accounts can turn an otherwise ordinary service account into a significant security risk.
 
