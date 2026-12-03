@@ -12,4 +12,7 @@ The PAC (Privilege Attribute Certificate) contains the user's identity informati
 <img width="1248" height="292" alt="image" src="https://github.com/user-attachments/assets/721fd5a9-62b6-434a-bbeb-d75e60e23c95" />
 Creating the update.exe RAT.
 
+<img width="1197" height="211" alt="image" src="https://github.com/user-attachments/assets/d45e7a0c-a3e6-41bb-ad47-e28e9ffd8c26" />
+
+
 
