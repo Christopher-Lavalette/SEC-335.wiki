@@ -1,4 +1,4 @@
-## Task 1 Prerequisite
+## Task 1Prerequisite
 <img width="1117" height="936" alt="image" src="https://github.com/user-attachments/assets/dadcc58e-5ac5-430e-a395-69933e7efaba" />
 
 <img width="701" height="1110" alt="image" src="https://github.com/user-attachments/assets/a2f77fc8-e7b2-43d1-99b0-0f64424af134" />
@@ -7,7 +7,7 @@
 <img width="1036" height="920" alt="image" src="https://github.com/user-attachments/assets/49747317-722d-40ad-87d0-6f13b70344b5" />
 The PAC (Privilege Attribute Certificate) contains the user's identity information, including their RID, group memberships, and ticket validity, and is digitally signed by the KDC using the krbtgt key.
 
-## Task 3 Initial Access RAT 
+## Initial Access RAT 
 
 <img width="1248" height="292" alt="image" src="https://github.com/user-attachments/assets/721fd5a9-62b6-434a-bbeb-d75e60e23c95" />
 Creating the update.exe RAT.
@@ -21,7 +21,7 @@ Update.exe on the Windows workstation
 <img width="1668" height="989" alt="image" src="https://github.com/user-attachments/assets/72bc8e2a-1c34-4762-ab2d-2531aa1391a9" />
 Successful RAT-ed connection from the Kali VM to the Windows workstation.
 
-## Task 4 Recon From the Metasploit Foothold
+## Recon From the Metasploit Foothold
 
 <img width="1856" height="699" alt="image" src="https://github.com/user-attachments/assets/14d0356b-3f3a-48fe-831d-0fe2a728c09d" />
 Screenshot showing the SVC_backup inside the domain admin group, whoami, nltest, and net group commands. 
@@ -51,7 +51,7 @@ The reconnaissance revealed a significant misconfiguration in the Active Directo
 
 ## Task 5 Kerberoasting
 <img width="1138" height="804" alt="image" src="https://github.com/user-attachments/assets/61748aa8-93f0-41db-8a8e-02df19cf888f" />
-Rubeus did not appear in the /Tools directory as it should have. Impact was attempted to be used instead, however due to time sync issues between kali and the AD, as well as the seemingly outdated nature of Impact, this task was not able to be completed. 
+Rubeus did not appear in the /Tools directory as it should have. Impact was attempted to be used instead, however due to time sync issues between kali and the AD, as well as the seemingly outdated nature of Impact, this task was not able to be completed. After some other technical issues, the rest of the lab was completed in a partner's environment, which should explain the changes. 
 
 <html>
 <body>
