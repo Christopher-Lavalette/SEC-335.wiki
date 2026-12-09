@@ -6,16 +6,13 @@
 ## Task 2 Prerequisite
 
 Setup
-image
-All three ports required for the lab are open. Port 88 allows for TGT/TGS attacks: roasting, Golden and Silver Tickets. Port 389 allows for directory enumeration: users, SPNs, and group membership. Port 445 allows for file shares, command execution (smbexec/psexec), and payload staging.
 
-image
-The Kali machine is correctly configured with the mesh IP.
+<img width="549" height="110" alt="image" src="https://github.com/user-attachments/assets/36cc13d9-6b4f-4a57-8045-534be08ea312" />
 
-image
 Map of the network
 
-image
+<img width="565" height="288" alt="image" src="https://github.com/user-attachments/assets/652cc6b1-1564-412d-9b69-2b9e8d442014" />
+
 This diagram above shows the AS/TGS exchange. The PAC claims the identity of the user, and is signed by the KDC.
 
 image
