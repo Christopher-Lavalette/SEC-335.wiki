@@ -4,8 +4,25 @@
 <img width="701" height="1110" alt="image" src="https://github.com/user-attachments/assets/a2f77fc8-e7b2-43d1-99b0-0f64424af134" />
 
 ## Task 2 Prerequisite
-<img width="1036" height="920" alt="image" src="https://github.com/user-attachments/assets/49747317-722d-40ad-87d0-6f13b70344b5" />
-The PAC (Privilege Attribute Certificate) contains the user's identity information, including their RID, group memberships, and ticket validity, and is digitally signed by the KDC using the krbtgt key.
+
+Setup
+image
+All three ports required for the lab are open. Port 88 allows for TGT/TGS attacks: roasting, Golden and Silver Tickets. Port 389 allows for directory enumeration: users, SPNs, and group membership. Port 445 allows for file shares, command execution (smbexec/psexec), and payload staging.
+
+image
+The Kali machine is correctly configured with the mesh IP.
+
+image
+Map of the network
+
+image
+This diagram above shows the AS/TGS exchange. The PAC claims the identity of the user, and is signed by the KDC.
+
+image
+Map of the network
+
+image
+This diagram above shows the AS/TGS exchange. The PAC claims the identity of the user, and is signed by the KDC.
 
 ## Initial Access RAT 
 
